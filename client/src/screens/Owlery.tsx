@@ -29,6 +29,7 @@ import { forgetOpened, initialOpened, replaceAddress, useOpened } from '../navig
 import { saysGone } from '../read-failure.ts';
 import { Masthead, SHORT_DATE } from '../ui.tsx';
 import { Icon } from '../icons.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 // The ink pad's pure rules live in one file, shared with the family's note on the kitchen wall (wall/note/).
 import {
   beginInkGesture,
@@ -660,7 +661,7 @@ export function postDay(value: string): string {
   const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value);
   if (Number.isNaN(date.getTime())) return '';
   return date
-    .toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+    .toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' })
     .replace(',', '');
 }
 

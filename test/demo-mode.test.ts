@@ -73,7 +73,7 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
         branding: { houseName: string; dailyTitle: string; coinName: string };
         blocks: Record<string, any>;
       };
-      expect(body.branding.houseName).toBe('The Burrow');
+      expect(body.branding.houseName).toBe('La Madriguera');
 
       for (const id of ['scriptorium', 'owlery', 'grocery', 'calendar', 'pensieve', 'tasks', 'map']) {
         expect(body.blocks).toHaveProperty(id);
@@ -263,7 +263,7 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
     expect(result.issued.length).toBe(6);
 
     const credsText = readFileSync(result.credentialsPath, 'utf8');
-    expect(credsText).toContain('The Burrow — first-run sign-ins');
+    expect(credsText).toContain('La Madriguera — first-run sign-ins');
     expect(credsText).toContain('Wall PINs:');
     expect(credsText).toContain('1111');
   });

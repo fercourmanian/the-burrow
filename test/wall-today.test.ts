@@ -13,7 +13,7 @@ import type { CalendarDayView, CalendarEvent, CalendarFeed } from '../client/src
 import { todayCard, TODAY_BUDGET } from '../client/src/wall/home/today.ts';
 import { TodayCard } from '../client/src/wall/home/TodayCard.tsx';
 
-const NOW = new Date('2026-11-21T20:30:00Z'); // 2:30 PM in the house's zone
+const NOW = new Date('2026-11-21T20:30:00Z'); // 14:30 in the house's zone
 
 function timed(id: string, startIso: string, endIso: string, title: string, label: string): CalendarEvent {
   return {
@@ -41,9 +41,9 @@ function view(events: CalendarEvent[], feeds: CalendarFeed[] = [FRESH], stale = 
   };
 }
 
-const MORNING = timed('a', '2026-11-21T14:45:00Z', '2026-11-21T15:30:00Z', 'Swim lessons', '8:45 AM');
-const LUNCH = timed('b', '2026-11-21T18:00:00Z', '2026-11-21T19:00:00Z', 'Lunch with Grandma', '12:00 PM');
-const DINNER = timed('c', '2026-11-22T00:30:00Z', '2026-11-22T02:30:00Z', 'Family movie night', '6:30 PM');
+const MORNING = timed('a', '2026-11-21T14:45:00Z', '2026-11-21T15:30:00Z', 'Swim lessons', '08:45');
+const LUNCH = timed('b', '2026-11-21T18:00:00Z', '2026-11-21T19:00:00Z', 'Lunch with Grandma', '12:00');
+const DINNER = timed('c', '2026-11-22T00:30:00Z', '2026-11-22T02:30:00Z', 'Family movie night', '18:30');
 
 describe('wall Today · order', () => {
   test('time order, past struck and smaller, the next one marked "Next up"', () => {
@@ -62,12 +62,12 @@ describe('wall Today · order', () => {
   });
 
   test('an event already under way shows as underway while the first future event still carries "Next up"', () => {
-    const under = timed('d', '2026-11-21T20:00:00Z', '2026-11-21T21:00:00Z', 'Piano', '2:00 PM');
+    const under = timed('d', '2026-11-21T20:00:00Z', '2026-11-21T21:00:00Z', 'Piano', '14:00');
     const card = todayCard(view([MORNING, under, DINNER]), NOW);
     expect(card.rows.map((row) => [row.title, row.kind, row.time, row.flag])).toEqual([
-      ['Swim lessons', 'past', '8:45 AM', null],
+      ['Swim lessons', 'past', '08:45', null],
       ['Piano', 'later', 'Now', null],
-      ['Family movie night', 'next', '6:30 PM', 'Next up'],
+      ['Family movie night', 'next', '18:30', 'Next up'],
     ]);
     expect(card.usedPx).toBeLessThanOrEqual(TODAY_BUDGET);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING, under, DINNER]), now: NOW }));
@@ -79,9 +79,9 @@ describe('wall Today · order', () => {
 
 describe('wall Today · start order', () => {
   test('start order: a running 9:00 event stays above a finished 10:00 one', () => {
-    const at = new Date('2026-11-21T16:30:00Z'); // 10:30 AM in the house's zone
-    const running = timed('r', '2026-11-21T15:00:00Z', '2026-11-21T17:00:00Z', 'Co-op', '9:00 AM');
-    const finished = timed('f', '2026-11-21T16:00:00Z', '2026-11-21T16:15:00Z', 'Dentist call', '10:00 AM');
+    const at = new Date('2026-11-21T16:30:00Z'); // 10:30 in the house's zone
+    const running = timed('r', '2026-11-21T15:00:00Z', '2026-11-21T17:00:00Z', 'Co-op', '09:00');
+    const finished = timed('f', '2026-11-21T16:00:00Z', '2026-11-21T16:15:00Z', 'Dentist call', '10:00');
     const card = todayCard(view([finished, running]), at);
     expect(card.rows.map((row) => [row.title, row.kind])).toEqual([['Co-op', 'next'], ['Dentist call', 'past']]);
     expect(card.rows[0]!.flag).toBe('Happening now');
@@ -90,7 +90,7 @@ describe('wall Today · start order', () => {
 
 describe('wall Today · all-day', () => {
   test('all-day events list first and are never struck through as past', () => {
-    const late = new Date('2026-11-22T05:00:00Z'); // 11 PM: every timed event is past
+    const late = new Date('2026-11-22T05:00:00Z'); // 23:00: every timed event is past
     const card = todayCard(view([MORNING, allDay('z', 'Thanksgiving week'), DINNER]), late);
     expect(card.rows[0]).toMatchObject({ title: 'Thanksgiving week', kind: 'allday', time: 'All day' });
     expect(card.rows.slice(1).map((row) => row.kind)).toEqual(['past', 'past']);
@@ -103,16 +103,16 @@ describe('wall Today · all-day', () => {
 describe('wall Today · overflow', () => {
   test('twelve events: the next ones are kept, a "+N more" line counts the rest, and the rows fit the budget', () => {
     const many = Array.from({ length: 12 }, (_, i) => {
-      const hour = 9 + i; // 9 AM .. 8 PM, house time (UTC-6)
+      const hour = 9 + i; // 09:00 .. 20:00, house time (UTC-6)
       const start = new Date(Date.UTC(2026, 10, 21, hour + 6, 0));
       const end = new Date(start.getTime() + 30 * 60_000);
-      return timed(`m${i}`, start.toISOString(), end.toISOString(), `Thing ${i + 1}`, `${hour % 12 || 12}:00 ${hour < 12 ? 'AM' : 'PM'}`);
+      return timed(`m${i}`, start.toISOString(), end.toISOString(), `Thing ${i + 1}`, `${String(hour).padStart(2, '0')}:00`);
     });
     const card = todayCard(view(many), NOW);
     const shown = card.rows.map((row) => row.title);
     expect(shown.length).toBeGreaterThan(1);
     expect(shown.length).toBeLessThan(12);
-    // 2:30 PM: Thing 7 (3 PM) is next, and it is always on the card.
+    // 14:30: Thing 7 (15:00) is next, and it is always on the card.
     expect(card.rows.find((row) => row.kind === 'next')!.title).toBe('Thing 7');
     expect(card.hidden).toBe(12 - shown.length);
     expect(card.more).toMatch(/^\+\d+ more/);
@@ -150,7 +150,7 @@ describe('wall Today · another house day', () => {
   test('Monday\'s calendar held overnight never lists its events under Tuesday\'s date', () => {
     // The reviewer's order: the wall read Saturday's events, then lost the house
     // overnight; the header has moved on to Sunday in the house's zone.
-    const sunday = new Date('2026-11-22T15:00:00Z'); // 9:00 AM Sunday in the house
+    const sunday = new Date('2026-11-22T15:00:00Z'); // 09:00 Sunday in the house
     const card = todayCard(view([MORNING, LUNCH, DINNER]), sunday);
     expect(card.rows).toEqual([]);
     expect(card.hidden).toBe(0);
@@ -163,8 +163,8 @@ describe('wall Today · another house day', () => {
     expect(html).toContain('Not sure what is on today');
   });
 
-  test('the house day is the header\'s: 11:30 PM in the house is still the calendar\'s day, wherever UTC has got to', () => {
-    const lateSaturday = new Date('2026-11-22T05:30:00Z'); // 11:30 PM Saturday in the house, Sunday in UTC
+  test('the house day is the header\'s: 23:30 in the house is still the calendar\'s day, wherever UTC has got to', () => {
+    const lateSaturday = new Date('2026-11-22T05:30:00Z'); // 23:30 Saturday in the house, Sunday in UTC
     const card = todayCard(view([MORNING, LUNCH, DINNER]), lateSaturday);
     expect(card.rows.map((row) => row.title)).toContain('Family movie night');
     expect(card.empty).toBeNull();
@@ -187,7 +187,7 @@ describe('wall Today · stale', () => {
     const staleFamily: CalendarFeed = { ...FRESH, last_synced_at: '2026-11-21T15:40:00Z', stale: true };
     const both = todayCard(view([], [staleFamily, work], true), NOW);
     expect(both.notices).toEqual([
-      'Family calendar last checked 9:40 AM',
+      'Family calendar last checked 09:40',
       'Dad · work calendar is not connected',
     ]);
     expect(both.empty).toBe('Not sure what is on today');
@@ -202,7 +202,7 @@ describe('wall Today · stale', () => {
     expect(crowded.rows.length + crowded.hidden).toBe(3);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING], [staleFamily, work], true), now: NOW }));
     expect(html).toContain('data-today-notice');
-    expect(html.replace(/<[^>]+>/g, '')).toContain('Family calendar last checked 9:40 AM');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('Family calendar last checked 09:40');
     const longFeed: CalendarFeed = {
       ...FRESH, id: 'work', label: 'Very Long Family Calendar Name That Should Ellipsize Cleanly', state: 'disconnected',
       last_synced_at: null, stale: true,

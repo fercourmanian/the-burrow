@@ -72,7 +72,7 @@ const ROOT = join(import.meta.dir, '..');
 const source = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 const CSS = () => source('client/src/wall/views/week/wall-week.css');
 
-/** Tuesday 24 November 2026, 2:34 PM in the house's zone (CST, UTC-6). */
+/** Tuesday 24 November 2026, 14:34 in the house's zone (CST, UTC-6). */
 const NOW = Date.parse('2026-11-24T20:34:00Z');
 const ZONE = 'America/Chicago';
 
@@ -114,7 +114,7 @@ const model = (events: CalendarEvent[], opts: { failed?: boolean; person?: strin
   buildWeek({ from: '2026-11-22', data: opts.data === null ? null : week(events, opts.data ?? {}), now: opts.now ?? NOW, failed: opts.failed ?? false, person: opts.person ?? null, people: PEOPLE });
 const withFaces = (node: ReactNode, people: WallPerson[] = PEOPLE) => renderToStaticMarkup(createElement(WallFacesProvider, { people, children: node }));
 
-/** A geometry: 1 px per minute from 9 AM, so every number is a minute. */
+/** A geometry: 1 px per minute from 09:00, so every number is a minute. */
 const Y = (minutes: number) => minutes - DAY_FROM;
 const words = (h = 40) => () => h;
 
@@ -287,7 +287,7 @@ describe('now: a line at the current time on today\'s column (ISC-22)', () => {
     // WallDayDoor ticks its `now` every MONTH_CLOCK_MS (startMonthClock), which the page draws the line from.
     expect(MONTH_CLOCK_MS).toBeLessThanOrEqual(60_000);
     expect(source('client/src/wall/views/WallDayDoor.tsx')).toContain('<WallWeek panel={panel} now={now} visible={page === \'week\'} />');
-    // The hours reach to cover now when the week needs them (7 AM to 10 PM), and there is no line outside them.
+    // The hours reach to cover now when the week needs them (07:00 to 22:00), and there is no line outside them.
     const evening = model([], { now: Date.parse('2026-11-25T03:10:00Z') });
     expect(evening.now).toEqual({ column: 2, minutes: 21 * 60 + 10 });
     expect(evening.hours.to).toBeGreaterThanOrEqual(22 * 60);
@@ -321,7 +321,7 @@ describe('all day: one bar per event across its days (ISC-24)', () => {
 });
 
 describe('outside: an event outside the hours is named on its day (ISC-25)', () => {
-  test('outside hours: before 7 AM in an earlier line, after 10 PM in a later line, none dropped', () => {
+  test('outside hours: before 07:00 in an earlier line, after 22:00 in a later line, none dropped', () => {
     const events = [
       timed('2026-11-26', '6:30', '7:00', 'Turkey in: Papa'), timed('2026-11-26', '6:00', '6:15', 'Feed the dog'),
       timed('2026-11-24', '21:30', '23:00', 'Movie'), timed('2026-11-24', '10:00', '11:00', 'Library'),
@@ -417,20 +417,20 @@ describe('cannot tell: a failed or stale read says so in words (ISC-28)', () => 
     expect(held.cover).toBeNull();
     expect(held.corner.warn).toBe(true);
     expect(held.corner.lines[0]).toBe('not read');
-    expect(held.corner.lines[1]).toMatch(/^since 2:31$/);
+    expect(held.corner.lines[1]).toMatch(/^since 14:31$/);
     const empty = model([], { failed: true });
     expect(empty.cover?.title).toBe('The family calendar could not be read');
-    expect(empty.cover?.since).toBe('2:31 PM');
+    expect(empty.cover?.since).toBe('14:31');
   });
 
   test('cannot tell: a stale feed says when it was last read; nothing connected says so; fresh says up to date', () => {
     const stale = model([], { data: { feeds: [feed('family', { stale: true, last_synced_at: new Date(NOW - 3 * 3_600_000).toISOString() })], synced_at: new Date(NOW - 3 * 3_600_000).toISOString() } });
-    expect(stale.corner).toEqual({ warn: true, lines: ['last read', '11:34 AM'] });
+    expect(stale.corner).toEqual({ warn: true, lines: ['last read', '11:34'] });
     expect(stale.cover?.title).toBe('The family calendar could not be read');
     const none = model([], { data: { feeds: [feed('family', { state: 'not_connected' }), feed('work', { state: 'not_connected' })] } });
     expect(none.cover?.title).toBe('The calendar is not connected yet');
     const fresh = model([]);
-    expect(fresh.corner).toEqual({ warn: false, lines: ['2:31', 'calendar', 'up to date'] });
+    expect(fresh.corner).toEqual({ warn: false, lines: ['14:31', 'calendar', 'up to date'] });
     expect(fresh.cover).toBeNull();
   });
 
@@ -455,8 +455,8 @@ describe('sheet: an event opened large, closed in one tap (ISC-29)', () => {
     const m = model([event]);
     const html = withFaces(createElement(WeekEventSheet, { model: m, data: week([event]), id: event.id, day: '2026-11-25', now: NOW, people: PEOPLE, weather: undefined, dinner: [{ day: '2026-11-25', dish: 'Pancakes' }], onClose: () => {} }));
     expect(html).toContain(`<h2>Fern&#x27;s checkup with Papa</h2>`);
-    expect(html).toContain('Tomorrow, 3:30 PM to 4:30 PM');
-    expect(html).toContain('1 hour');
+    expect(html).toContain('Tomorrow, 15:30 to 16:30');
+    expect(html).toContain('1 hora');
     expect(html).toContain('Dr. Lane&#x27;s office, Elm Street');
     expect(html).toContain('<span>Papa</span>');
     expect(html.match(/data-week-close=""/g)).toHaveLength(1);
@@ -506,7 +506,7 @@ describe('sheet: an event opened large, closed in one tap (ISC-29)', () => {
     const events = [timed('2026-11-25', '13:30', '15:30', 'Bake the pies'), timed('2026-11-25', '9:00', '9:15', 'Team standup', 'work'), timed('2026-11-25', '16:00', '17:00', "Alma's choir")];
     const m = model(events, { person: 'u-bea' });
     const card = weekDayCard('2026-11-25', m, week(events), NOW, 'u-bea', PEOPLE);
-    expect(card.rows.map((r) => [r.time, r.title])).toEqual([['1:30 PM', 'Bake the pies']]);
+    expect(card.rows.map((r) => [r.time, r.title])).toEqual([['13:30', 'Bake the pies']]);
     expect(card.sub).toBe('1 thing · Beatrix and the whole family');
     // Everyone's day lists the work event, wearing its person's face (found in the pixels: it wore the family's).
     const all = weekDayCard('2026-11-25', model(events), week(events), NOW, null, PEOPLE);
@@ -525,10 +525,10 @@ describe('short: every block at least 64 px tall with its time on it (ISC-104)',
       expect(block!.kind === 'event' ? block!.realHeight : NaN).toBe(minutes);
     }
     expect(BLOCK_MIN).toBe(64);
-    expect(rangeClock(600, 615)).toBe('10–10:15 AM');
-    expect(rangeClock(660, 720)).toBe('11 AM–12 PM');
-    expect(shortClock(540)).toBe('9:00');
-    expect(clockWords(1290)).toBe('9:30 PM');
+    expect(rangeClock(600, 615)).toBe('10:00–10:15');
+    expect(rangeClock(660, 720)).toBe('11:00–12:00');
+    expect(shortClock(540)).toBe('09:00');
+    expect(clockWords(1290)).toBe('21:30');
     const page = source('client/src/wall/views/week/WallWeek.tsx');
     expect(page).toContain('<time>{shortClock(part.start)}</time>');
     expect(page).toContain('<time>{rangeClock(part.start, part.end)}</time>');
@@ -583,11 +583,11 @@ describe('the lane is on, and its page is the wall\'s own', () => {
   });
 
   test('fall DST rollback timed events stay visible in splitWeek, count and day facts', () => {
-    // Sunday 1 November 2026: 1:45 AM CDT (06:45Z) to 1:15 AM CST (07:15Z) is 30 real minutes across rollback.
+    // Sunday 1 November 2026: 01:45 CDT (06:45Z) to 01:15 CST (07:15Z) is 30 real minutes across rollback.
     const dstEvent: CalendarEvent = {
       id: 'family:dst-1', feed: 'family', title: 'Early flight', location: null, all_day: false,
       start: '2026-11-01T06:45:00Z', end: '2026-11-01T07:15:00Z',
-      start_date: null, end_date: null, days: ['2026-11-01'], start_label: '1:45 AM', end_label: '1:15 AM',
+      start_date: null, end_date: null, days: ['2026-11-01'], start_label: '01:45', end_label: '01:15',
     };
     const m = buildWeek({
       from: '2026-11-01',
@@ -601,8 +601,8 @@ describe('the lane is on, and its page is the wall\'s own', () => {
     expect(m.earlier[0]?.first.event.id).toBe('family:dst-1');
     expect(m.earlier[0]!.first.end).toBeGreaterThan(m.earlier[0]!.first.start);
     expect(eventFacts(dstEvent, '2026-11-01', '2026-11-01', ZONE, 'Papa')).toMatchObject({
-      when: 'Today, 1:45 AM to 1:15 AM',
-      length: '30 minutes',
+      when: 'Today, 01:45 to 01:15',
+      length: '30 minutos',
     });
   });
 

@@ -3,7 +3,7 @@
  * wall-kit F6). Every state is said in words, never by a
  * colour alone (Alex is colourblind), and every count is a number in words.
  */
-import { houseClock } from '../home/header.ts';
+import { clockWords, houseClock } from '../home/header.ts';
 import type { NoteBoardState } from './board.ts';
 
 /** The wall stays on the note board this long after a line is finished (ISC-116). */
@@ -25,7 +25,7 @@ export function savingWords(state: Pick<NoteBoardState, 'saving' | 'owed' | 'sav
     case 'saved': {
       if (!state.savedAt) return { line: 'Saved', sub: 'kept when a finger lifts', saved: true };
       const clock = houseClock(new Date(state.savedAt));
-      return { line: `Saved · ${clock.time} ${clock.half}`, sub: 'kept when a finger lifts', saved: true };
+      return { line: `Guardado · ${clockWords(clock)}`, sub: 'kept when a finger lifts', saved: true };
     }
   }
 }

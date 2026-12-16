@@ -19,6 +19,7 @@ import { TasksWallList } from './TasksWallList.tsx';
 import { TaskPersonMark } from './TaskMarks.tsx';
 import { houseTimeZone } from '../wall/home/header.ts';
 import '../tasks.css';
+import { LOCALE } from '../../../shared/locale.ts';
 type WallSession={token:string;parent:boolean;user:string};
 
 /**
@@ -142,7 +143,7 @@ export function TasksWall({initial,initialAsked=0,compact=false,onZoneScreen,hos
   const [session,setSession]=useState<WallSession|null>(null),[edit,setEdit]=useState(false),[left,setLeft]=useState(60),[problem,setProblem]=useState('');
   // zoneParent: a parent's wall session that works the zone controls in the scoreboard's footer, with no overlay.
   const [zoneParent,setZoneParent]=useState(false),[zoneBusy,setZoneBusy]=useState(false),[zoneProblem,setZoneProblem]=useState('');
-  const [clock,setClock]=useState(()=>new Date().toLocaleTimeString('en-US',{timeZone:houseTimeZone(),hour:'numeric',minute:'2-digit'}));
+  const [clock,setClock]=useState(()=>new Date().toLocaleTimeString(LOCALE,{timeZone:houseTimeZone(),hourCycle:'h23',hour:'numeric',minute:'2-digit'}));
   const current=useRef<WallSession|null>(null),idle=useRef<ReturnType<typeof createWallIdleLock>|null>(null),mounted=useRef(true);
   const [tasks]=useState(()=>createWallTaskState<TasksBoard>({read:api.panelTasksToday,show:setBoard,problem:setProblem,live:()=>mounted.current},initialAsked));
   const own=useZoneMode(api.panelZoneMode,!shared),zone=shared??own;
@@ -166,7 +167,7 @@ export function TasksWall({initial,initialAsked=0,compact=false,onZoneScreen,hos
   // made before any session (the home board is not shown while one runs), so a board that names her only during one spends it.
   const focused=useRef<string|null>(chosen&&chosen.id===focusPerson?focusPerson:null);
   useEffect(()=>{if(!focusPerson){focused.current=null;return;}if(focused.current===focusPerson)return;const person=focusTarget(board,focusPerson);if(!person)return;focused.current=focusPerson;if(zoneOn)return;setParentEntry(undefined);setChosen(person);},[focusPerson,board,zoneOn]);
-  useEffect(()=>{const timer=setInterval(()=>setClock(new Date().toLocaleTimeString('en-US',{timeZone:houseTimeZone(),hour:'numeric',minute:'2-digit'})),30000);return()=>clearInterval(timer);},[]);
+  useEffect(()=>{const timer=setInterval(()=>setClock(new Date().toLocaleTimeString(LOCALE,{timeZone:houseTimeZone(),hourCycle:'h23',hour:'numeric',minute:'2-digit'})),30000);return()=>clearInterval(timer);},[]);
   useEffect(()=>{mounted.current=true;if(!initial)void tasks.read();const timer=setInterval(()=>{if(!current.current)void tasks.read();},60000);return()=>{mounted.current=false;clearInterval(timer);};},[]);
   const request=useMemo(()=>wallSessionTransport({current:()=>current.current,live:()=>!!idle.current&&idle.current.left()>0,close,send:<T,>(opened:{token:string},path:string,method:string,body?:unknown)=>api.tasksWall<T>(path,opened.token,method,body)}),[session,close]);
   useLayoutEffect(()=>{if(!session)return;setLeft(60);const timer=createWallIdleLock({now:Date.now,schedule:(fn,ms)=>window.setTimeout(fn,ms),cancel:id=>window.clearTimeout(id),onLock:close,onTick:setLeft,onKeepalive:()=>{void request('/touch','POST').catch(()=>{});}});idle.current=timer;const visible=()=>timer.check();document.addEventListener('visibilitychange',visible);window.addEventListener('pageshow',visible);return()=>{timer.stop();document.removeEventListener('visibilitychange',visible);window.removeEventListener('pageshow',visible);if(current.current===session){current.current=null;void api.tasksWall('/close',session.token,'DELETE').catch(()=>{});}};},[session,close,request]);

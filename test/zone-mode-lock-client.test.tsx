@@ -159,6 +159,6 @@ describe('C45 the kitchen wall', () => {
     const html = wall(buzzer(LOCK), END + 30_000);
     expect(html).toContain(`${ZONE_LOCK_LINE}.`);
     expect(html).not.toContain('The wall goes back to normal');
-    expect(wall(buzzer(undefined), END + 30_000)).toContain('The wall goes back to normal at 7:42.');
+    expect(wall(buzzer(undefined), END + 30_000)).toContain('The wall goes back to normal at 07:42.');
   });
 });

@@ -160,7 +160,7 @@ describe('owlery registry and schema', () => {
     const registered = MODULES.find((module) => module.id === 'owlery');
     expect(registered).toBe(owlery);
     expect(registered?.title).toBe('The Owlery');
-    expect(owlery.nav).toEqual({ label: 'The Owlery', glyph: '✉', href: '/owlery', order: 40 });
+    expect(owlery.nav).toEqual({ label: 'La Lechucería', glyph: '✉', href: '/owlery', order: 40 });
     expect(navigation().some((entry) => entry.href === '/owlery')).toBe(true);
     expect(owlery.migrations.map((migration) => migration.name)).toEqual([
       'owlery/001_schema.sql',
@@ -1899,7 +1899,7 @@ describe('owlery client surface contract', () => {
     expect(home).toContain('planDay({ role: me.role, userId: me.id, widgets');
     expect(plan).toContain('lettersLine(widgets.owlery)');
     expect(plan).toContain('if (!widget || widget.sealed <= 0) return {};');
-    expect(plan).toContain("one ? 'A letter is waiting for you' : `${widget.sealed} letters are waiting for you`");
+    expect(plan).toContain("one ? 'Tenés una carta esperándote' : `Tenés ${widget.sealed} cartas esperándote`");
     expect(plan).not.toMatch(/letters[^\n]*done:/);
     expect(plan).not.toContain('opened_at');
 

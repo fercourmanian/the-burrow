@@ -7,6 +7,7 @@
 import { call } from '../../../api.ts';
 import { houseTimeZone } from '../../../wall/home/header.ts';
 import { randomKoinKey } from '../../../wall/koin/koin-wall.ts';
+import { LOCALE } from '../../../../../shared/locale.ts';
 
 export type KoinEntryKind = 'earn' | 'take_back' | 'give' | 'take' | 'hold' | 'refund' | 'spend';
 export type KoinEntry = { seq: number; kind: KoinEntryKind; amount: number; at: string; day: string | null; task_name: string | null; reason: string | null };
@@ -40,7 +41,7 @@ export function answerReplyWords(reply: AnswerReply, item: string, girl: string)
 
 /** An answered request in a line: "Yes, Sam, 3:50 PM" or "Sent back by Alex". */
 export function answeredWords(a: KoinAnswered): string {
-  const at = new Date(a.at).toLocaleTimeString('en-US', { timeZone: houseTimeZone(), hour: 'numeric', minute: '2-digit' });
+  const at = new Date(a.at).toLocaleTimeString(LOCALE, { timeZone: houseTimeZone(), hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
   if (a.outcome === 'yes') return `Yes, ${a.by ?? 'a parent'}, ${at}`;
   if (a.outcome === 'no') return `Sent back by ${a.by ?? 'a parent'}, ${at}`;
   return `Given back when a task was taken back, ${at}`;

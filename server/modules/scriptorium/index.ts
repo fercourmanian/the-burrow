@@ -1181,7 +1181,7 @@ export const scriptorium: BurrowModule = {
   // fresh clone hides this because all three apply legitimately.
   id: 'scriptorium',
   title: 'The Remembrall',
-  nav: { label: 'Remembrall', glyph: '📖', href: '/remembrall', order: 20 },
+  nav: { label: 'La Recordadora', glyph: '📖', href: '/remembrall', order: 20 },
 
   // FROZEN FOREVER: this id and the migration name strings below must
   // never be renamed. `migrate()` snapshots applied names into a Set before

@@ -84,8 +84,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-01'],
-    start_label: '2:00 PM',
-    end_label: '3:00 PM',
+    start_label: '14:00',
+    end_label: '15:00',
   },
   {
     id: 'family:fall-break',
@@ -126,8 +126,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-07', '2026-11-08'],
-    start_label: '10:30 PM',
-    end_label: '12:30 AM',
+    start_label: '22:30',
+    end_label: '00:30',
   },
   ...Array.from({ length: 4 }, (_, index): CalendarEvent => ({
     id: `work:busy-${index}`,
@@ -140,8 +140,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-05'],
-    start_label: `${index + 8}:00 AM`,
-    end_label: `${index + 8}:30 AM`,
+    start_label: `${index + 8}:00:00`,
+    end_label: `${index + 8}:06:00`,
   })),
 ];
 
@@ -273,7 +273,7 @@ describe('The Calendar — the month page', () => {
     expect(html).toContain('data-feed="family"');
     expect(html).toContain('data-feed="work"');
     expect(dst).toContain('data-feed="work"');
-    expect(dst).toContain('>2:00 PM</span>');
+    expect(dst).toContain('>14:00</span>');
     expect(dst).toContain('>Dad · work · </span>');
     expect(cellFor(html, '2026-11-02')).not.toContain('Dad · work');
     // The legend sits under the masthead, one row per feed, on the ground.
@@ -314,7 +314,7 @@ describe('The Calendar — the month page', () => {
     const quiet = monthHtml(RANGE, { selected: '2026-11-09' });
 
     expect(html).toContain('data-cal-detail="2026-11-07"');
-    expect(html).toContain('class="cal-detail-time">10:30 PM – 12:30 AM<');
+    expect(html).toContain('class="cal-detail-time">22:30 – 00:30<');
     expect(html).toContain('class="cal-detail-where">I-30<');
     expect(html).toContain('aria-label="Close this day"');
     // A backdrop exists only on glass; the desk shows the same node as a column.
@@ -322,12 +322,12 @@ describe('The Calendar — the month page', () => {
     expect(quiet).toContain('Nothing on this day.');
 
     const work = monthHtml(RANGE, { selected: '2026-11-01' });
-    expect(work).toContain('class="cal-detail-time">2:00 PM – 3:00 PM<');
+    expect(work).toContain('class="cal-detail-time">14:00 – 15:00<');
     expect(work).toContain('class="cal-detail-feed">Dad · work · <');
     expect(monthHtml(RANGE, { selected: '2026-11-02' }))
       .toContain('class="cal-detail-time">All day<');
     expect(eventTimeLabel(EVENTS[1]!)).toBe('All day');
-    expect(eventTimeLabel(EVENTS[0]!)).toBe('2:00 PM – 3:00 PM');
+    expect(eventTimeLabel(EVENTS[0]!)).toBe('14:00 – 15:00');
   });
 
   test('the day detail only exists when a day is open', () => {
@@ -374,7 +374,7 @@ describe('The Calendar — four honest connection states', () => {
     {
       name: 'stale',
       kind: 'stale',
-      text: 'last checked 8:40 AM — may be out of date',
+      text: 'last checked 08:40 — may be out of date',
       input: {
         feeds: [{ ...FAMILY, last_synced_at: '2026-11-05T14:40:00.000Z', stale: true }],
         synced_at: '2026-11-05T14:40:00.000Z',
@@ -501,8 +501,8 @@ describe("The Calendar — the Keeper's desk", () => {
     expect(html).toContain('Last error: invalid_grant — Google refused the refresh token');
     expect(html).toContain('data-state="disconnected"');
     expect(html).toContain('>disconnected</span>');
-    expect(html).toContain('8:56 AM · 4 min ago');
-    expect(lastSyncedWord(FAMILY, NOW, 'America/Chicago')).toBe('8:56 AM · 4 min ago');
+    expect(html).toContain('08:56 · 4 min ago');
+    expect(lastSyncedWord(FAMILY, NOW, 'America/Chicago')).toBe('08:56 · 4 min ago');
     expect(html).toContain('Nothing here writes back to Google.');
   });
 

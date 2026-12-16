@@ -22,8 +22,8 @@ function walkFiles(dir: string): string[] {
 describe('ISC-13 configurable house branding and zero hardcoded legacy branding', () => {
   test('readBranding returns defaults from data/family.json and supports custom overrides', async () => {
     expect(readBranding()).toEqual({
-      houseName: 'The Burrow',
-      dailyTitle: 'The Daily Burrow',
+      houseName: 'La Madriguera',
+      dailyTitle: 'El Diario de la Madriguera',
       coinName: 'Burrow Koin',
     });
 

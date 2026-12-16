@@ -14,6 +14,7 @@ import { Masthead } from '../ui.tsx';
 import { back } from '../navigation.ts';
 import { familyLine, formatBirthday } from './Family.tsx';
 import { LayeredLetter, letterLayers, positionedTextReadingOrder, postDay, voiceLength } from './Owlery.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 
 export type ProfileLetter = {
   direction: 'from' | 'to';
@@ -279,5 +280,5 @@ export function formatJoined(value: string | null | undefined): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  return date.toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' });
 }

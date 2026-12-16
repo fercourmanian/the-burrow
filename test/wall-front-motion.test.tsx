@@ -14,7 +14,7 @@ import { CLIP_LOAD_MS, CLIP_RETRY_AFTER_MS, CLIP_STALL_MS, refusedClips } from '
 import { LeadPhoto, type LeadEntry } from '../client/src/wall/front/LeadPhoto.tsx';
 
 const MOTION = '/api/panel/m/pensieve/motion/made-up-clip-one';
-const slide = (n: number): PensieveSlide => ({ year: 2019, ago: '7 years ago', people: ['Wren'], place: null, src: `/api/panel/m/pensieve/asset/00000000-0000-4000-8000-00000000000${n}/preview` });
+const slide = (n: number): PensieveSlide => ({ year: 2019, ago: 'hace 7 años', people: ['Wren'], place: null, src: `/api/panel/m/pensieve/asset/00000000-0000-4000-8000-00000000000${n}/preview` });
 const LIVE: LeadEntry = { slide: slide(1), motion: MOTION };
 const STILL: LeadEntry = { slide: slide(2), motion: null };
 

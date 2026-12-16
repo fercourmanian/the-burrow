@@ -147,7 +147,7 @@ describe('her own story behind her PIN (ISC-87)', () => {
     expect(html).toContain('Daddy sent back Kitchen zone. It had paid 10. So your newest ask came back first: A board game. You owe 5.');
     expect(html).toContain('<b>+61</b>');
     expect(html).toContain('<b>−25</b>');
-    expect(html.indexOf('Today · Sunday, November 22')).toBeLessThan(html.indexOf('Yesterday · Saturday, November 21'));
+    expect(html.indexOf('Hoy · domingo, 22 de noviembre')).toBeLessThan(html.indexOf('Ayer · sábado, 21 de noviembre'));
     expect([...html.matchAll(/data-kind="(\w+)"/g)].map((m) => m[1])).toEqual(['refund', 'take_back', 'earn', 'give']);
     expect(html).toContain('A board game<small>given back when Kitchen zone was taken back</small>');
     expect(html).toContain('Kitchen zone<small>Daddy sent it back</small>');

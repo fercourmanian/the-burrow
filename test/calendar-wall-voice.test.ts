@@ -151,7 +151,7 @@ describe('the voice door (ISC-142)', () => {
     const res = await h.say(spoken(61, { start: '23:59', title: 'Late reminder' }));
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body).toMatchObject({ state: 'saved', event: { title: 'Late reminder', start_label: '11:59 PM' } });
+    expect(body).toMatchObject({ state: 'saved', event: { title: 'Late reminder', start_label: '23:59' } });
     expect(body.say).toContain('at 11:59 PM');
   });
 });

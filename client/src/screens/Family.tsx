@@ -14,6 +14,7 @@ import {
 import { kept } from '../kept.ts';
 import { Masthead } from '../ui.tsx';
 import { owlCornerCopy } from './Owlery.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 
 const ORDINAL = ['the first', 'the second', 'the third', 'the fourth', 'the fifth', 'the littlest'];
 
@@ -193,7 +194,7 @@ export function wellnessChips(days: readonly WellnessDay[]): {
 export function FamilyWellness({ name, days }: { name: string; days: readonly WellnessDay[] }) {
   const snapshot = wellnessChips(days);
   if (!snapshot) return null;
-  const day = new Date(`${snapshot.day}T12:00:00`).toLocaleDateString('en-GB', {
+  const day = new Date(`${snapshot.day}T12:00:00`).toLocaleDateString(LOCALE, {
     day: 'numeric',
     month: 'long',
   });
@@ -317,5 +318,5 @@ export function formatBirthday(b: string | null | undefined): string {
   if (!b) return '—';
   const d = new Date(`${b}T12:00:00`);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  return d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' });
 }

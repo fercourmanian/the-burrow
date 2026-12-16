@@ -28,6 +28,7 @@ import { pensieveSrc } from '../../pensieve.ts';
 import { HOUSE_TZ, houseDay } from '../home/header.ts';
 import { todayCard, type TodayRow } from '../home/today.ts';
 import { clipMayTry, clipWanted, refusedClips } from './clip.ts';
+import { LOCALE, numberWords } from '../../../../shared/locale.ts';
 
 /** Five quiet minutes bring the front page up (ISC-40). */
 export const FRONT_IDLE_MS = 5 * 60_000;
@@ -123,8 +124,8 @@ export function inNightHours(now: Date, rest: { from: string; to: string }): boo
 
 // ---------------------------------------------------------------- the masthead
 
-const DATE = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-const CLOCK = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, hour: 'numeric', minute: '2-digit' });
+const DATE = new Intl.DateTimeFormat(LOCALE, { timeZone: HOUSE_TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const CLOCK = new Intl.DateTimeFormat(LOCALE, { timeZone: HOUSE_TZ, hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
 
 /** "Sunday, November 22, 2026" in the house's zone. */
 export const frontDate = (now: Date) => DATE.format(now);
@@ -162,41 +163,33 @@ export function frontIssue(now: Date): string {
 
 // ---------------------------------------------------------------- the lead photograph
 
-const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
-  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-
-/** A count in words, as a newspaper sets it: "eight", "twenty-one". Past 99 it is the number. */
+/** A count in words, as a newspaper sets it: "ocho", "veintiuno". Past 99 it is the number. */
 export function countWords(value: number): string {
-  if (!Number.isInteger(value) || value < 0 || value > 99) return String(value);
-  if (value < 20) return UNITS[value]!;
-  const unit = value % 10;
-  return `${TENS[Math.floor(value / 10)]}${unit ? `-${UNITS[unit]}` : ''}`;
+  return numberWords(value);
 }
 
-const title = (words: string) => words.replace(/(^|[\s-])([a-z])/g, (_, gap: string, letter: string) => `${gap}${letter.toUpperCase()}`);
 
 /** How long ago a year of this day was, in words: "eight years ago", "a year ago". */
 export function agoWords(year: number, now: Date): string {
   const years = Number(houseDay(now).slice(0, 4)) - year;
-  if (years <= 0) return 'earlier this year';
-  return years === 1 ? 'a year ago' : `${countWords(years)} years ago`;
+  if (years <= 0) return 'a principios de este año';
+  return `hace ${numberWords(years, true)} ${years === 1 ? 'año' : 'años'}`;
 }
 
 /** The lead's headline: "Eight Years Ago Today". */
 export function leadHeadline(year: number, now: Date): string {
   const years = Number(houseDay(now).slice(0, 4)) - year;
-  if (years <= 0) return 'Earlier This Year';
-  return years === 1 ? 'One Year Ago Today' : `${title(countWords(years))} Years Ago Today`;
+  if (years <= 0) return 'Este año';
+  return `Hoy hace ${numberWords(years, true)} ${years === 1 ? 'año' : 'años'}`;
 }
 
 /** Names as a sentence: "Cora", "Mama and Cora", "Papa, Mama and Cora". */
 export function inWords(names: readonly string[]): string {
   if (names.length <= 1) return names[0] ?? '';
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
 }
 
-const MONTH_DAY = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, month: 'long', day: 'numeric' });
+const MONTH_DAY = new Intl.DateTimeFormat(LOCALE, { timeZone: HOUSE_TZ, month: 'long', day: 'numeric' });
 
 /**
  * The caption under the lead (ISC-44, ISC-130): who is in it, as the Pensieve's
@@ -206,7 +199,7 @@ const MONTH_DAY = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, month: 
  */
 export function leadCaption(slide: PensieveSlide, now: Date): { who: string | null; when: string } {
   const who = slide.people.length ? inWords(slide.people) : null;
-  const when = [`${MONTH_DAY.format(now)}, ${slide.year}`, agoWords(slide.year, now), slide.place].filter(Boolean).join(' · ');
+  const when = [`${MONTH_DAY.format(now)} de ${slide.year}`, agoWords(slide.year, now), slide.place].filter(Boolean).join(' · ');
   return { who, when };
 }
 
@@ -273,8 +266,8 @@ export function dayAhead(calendar: CalendarDayView | null | undefined, now: Date
 
 /** The day ahead's headline: "Three More Things Today". */
 export function aheadHeadline(count: number): string {
-  if (count === 0) return 'Nothing More on the Calendar Today';
-  return count === 1 ? 'One More Thing Today' : `${title(countWords(count))} More Things Today`;
+  if (count === 0) return 'Hoy no hay nada más en el calendario';
+  return count === 1 ? 'Hoy queda una cosa más' : `Hoy quedan ${countWords(count)} cosas más`;
 }
 
 /** Whether the calendar's news can be printed as today's: it is here, it is today's, and every feed is in step. */

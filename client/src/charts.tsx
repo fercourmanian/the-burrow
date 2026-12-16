@@ -1,3 +1,4 @@
+import { LOCALE } from '../../shared/locale.ts';
 const DAY_MS = 86_400_000;
 const WIDTH = 320;
 const HEIGHT = 176;
@@ -29,7 +30,7 @@ function dayNumber(day: string): number | null {
 }
 
 function shortDay(day: string): string {
-  return new Date(`${day}T12:00:00.000Z`).toLocaleDateString('en-US', {
+  return new Date(`${day}T12:00:00.000Z`).toLocaleDateString(LOCALE, {
     month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
@@ -37,7 +38,7 @@ function shortDay(day: string): string {
 }
 
 export function trainingNumberText(value: number): string {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(value);
 }
 
 function coordinate(value: number): string {

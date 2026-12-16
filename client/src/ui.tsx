@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LOCALE } from '../../shared/locale.ts';
 
 /** The four printed corner ornaments. Chrome only — never on a work surface. */
 export function Corners() {
@@ -93,7 +94,7 @@ export function Flourish() {
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export const LONG_DATE = (d: Date) =>
-  d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
 
 export const SHORT_DATE = (d: Date) =>
-  d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
+  d.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'long' });

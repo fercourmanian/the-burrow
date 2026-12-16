@@ -185,7 +185,7 @@ describe('Phase 7 Grocery family surface', () => {
 
   test("groceries reach home only as a Keeper's line, and only while something is on the list", async () => {
     // 2026-09-26 redesign: Groceries left the family's home; a parent sees them
-    // in "For the Keepers" when there is something to order.
+    // in "Para los Guardianes" when there is something to order.
     const { planDay } = await import('../client/src/home-plan.ts');
     const { HomeKeepers } = await import('../client/src/screens/Home.tsx');
     const keepers = (role: 'admin' | 'member', needs: number | null) =>
@@ -193,11 +193,11 @@ describe('Phase 7 Grocery family surface', () => {
 
     const three = keepers('admin', 3);
     expect(three.map(({ key }) => key)).toEqual(['keeper-grocery']);
-    expect(three[0]!.meta).toBe('3 things on the list, ready to order');
-    expect(keepers('admin', 1)[0]!.meta).toBe('1 thing on the list, ready to order');
+    expect(three[0]!.meta).toBe('3 cosas en la lista, listas para pedir');
+    expect(keepers('admin', 1)[0]!.meta).toBe('1 cosa en la lista, lista para pedir');
     const present = renderToStaticMarkup(createElement(HomeKeepers, { items: three, go: NOOP }));
     expect(present).toContain('data-href="/grocery"');
-    expect(present).toContain('For the Keepers');
+    expect(present).toContain('Para los Guardianes');
     expect(present).not.toContain('🧺');
 
     expect(keepers('admin', 0)).toEqual([]);

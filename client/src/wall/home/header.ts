@@ -1,3 +1,4 @@
+import { LOCALE, capitalise } from '../../../../shared/locale.ts';
 /**
  * The house's clock for the wall (ISC-27) and its "lost the house" line (ISC-92).
  * The wall reads the time in the house's zone whatever zone the device is in:
@@ -51,7 +52,7 @@ const dayFormatters = new Map<string, Intl.DateTimeFormat>();
 function getTimeFormatter(zone: string): Intl.DateTimeFormat {
   let fmt = timeFormatters.get(zone);
   if (!fmt) {
-    fmt = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit', hour12: true });
+    fmt = new Intl.DateTimeFormat(LOCALE, { timeZone: zone, hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
     timeFormatters.set(zone, fmt);
   }
   return fmt;
@@ -60,7 +61,7 @@ function getTimeFormatter(zone: string): Intl.DateTimeFormat {
 function getDateFormatter(zone: string): Intl.DateTimeFormat {
   let fmt = dateFormatters.get(zone);
   if (!fmt) {
-    fmt = new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long' });
+    fmt = new Intl.DateTimeFormat(LOCALE, { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long' });
     dateFormatters.set(zone, fmt);
   }
   return fmt;
@@ -84,7 +85,11 @@ export function houseDay(now: Date): string {
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
-export type HouseClock = { time: string; half: 'AM' | 'PM'; date: string };
+/** `half` is empty on the 24-hour clock the house reads (2026-12-16); it stays for a 12-hour house. */
+export type HouseClock = { time: string; half: '' | 'AM' | 'PM'; date: string };
+
+/** The clock as one string: "18:05", or "6:05 PM" on a 12-hour house. */
+export const clockWords = (clock: { time: string; half: string }): string => (clock.half ? `${clock.time} ${clock.half}` : clock.time);
 
 export function houseClock(now: Date): HouseClock {
   const zone = houseTimeZone();
@@ -92,9 +97,8 @@ export function houseClock(now: Date): HouseClock {
   const parts = getTimeFormatter(zone).formatToParts(now);
   const hour = parts.find((part) => part.type === 'hour')?.value ?? '';
   const minute = parts.find((part) => part.type === 'minute')?.value ?? '';
-  const period = (parts.find((part) => part.type === 'dayPeriod')?.value ?? '').toUpperCase();
-  // en-GB writes "Saturday 21 November"; strip the comma some engines put after the weekday.
-  return { time: `${hour}:${minute}`, half: period.startsWith('P') ? 'PM' : 'AM', date: getDateFormatter(zone).format(now).replace(',', '') };
+  // es-AR writes "miércoles, 16 de diciembre"; the wall reads "Miércoles 16 de diciembre".
+  return { time: `${hour}:${minute}`, half: '', date: capitalise(getDateFormatter(zone).format(now).replace(',', '')) };
 }
 
 /**
@@ -107,5 +111,5 @@ export function houseLostLine(heardAt: number | null, openedAt: number, now: num
   if (now - (heardAt ?? openedAt) < LOST_AFTER_MS) return null;
   if (heardAt === null) return 'Never heard from the house';
   const { time, half } = houseClock(new Date(heardAt));
-  return `Lost the house · last heard ${time} ${half}`;
+  return `Lost the house · last heard ${clockWords({ time, half })}`;
 }

@@ -32,6 +32,7 @@ import { GuidedSettings } from '../GuidedSettings.tsx';
 import { KeeperMapArea } from './KeeperMap.tsx';
 import { TasksKeeperArea } from './TasksKeeper.tsx';
 import { MusicKeeperArea } from './Music.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 
 type AdminView = 'people' | 'memory' | 'map' | 'tasks' | 'stats' | 'history' | 'keys' | 'music';
 type PersonForm = {
@@ -289,11 +290,11 @@ export function copyworkWordsPerMinute(
 function formatCopyworkMoment(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'unknown time';
-  return date.toLocaleString('en-GB', {
+  return date.toLocaleString(LOCALE, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-    hour: 'numeric',
+    hourCycle: 'h23', hour: 'numeric',
     minute: '2-digit',
   });
 }
@@ -384,7 +385,7 @@ function activityWeekLabel(start: string): string {
   const date = new Date(`${start}T12:00:00.000Z`);
   return Number.isNaN(date.getTime())
     ? start
-    : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    : date.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
 }
 
 function activityWeekFill(
@@ -2213,7 +2214,7 @@ function suggestedUsername(name: string): string {
 function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'unknown date';
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return date.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 function deviceName(userAgent: string | null): string {

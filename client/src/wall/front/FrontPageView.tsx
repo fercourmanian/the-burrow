@@ -234,7 +234,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const rings = board ? taskRings(board) : [];
   const headline = (
     <div className="wall-front-hl">
-      <span className="wall-front-headline">{lead ? leadHeadline(lead.shown.slide.year, now) : 'No Live Photos Today'}</span>
+      <span className="wall-front-headline">{lead ? leadHeadline(lead.shown.slide.year, now) : 'Hoy no hay fotos'}</span>
       {lead ? <span className="wall-front-byline">from the family album</span> : null}
     </div>
   );
@@ -247,7 +247,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const faces = lead ? captionPeople(lead.shown.slide, people) : [];
 
   return (
-    <div className="wall-front" data-front="layer" data-front-leaving={leaving ? 'true' : undefined} role="region" aria-label="The Daily Burrow">
+    <div className="wall-front" data-front="layer" data-front-leaving={leaving ? 'true' : undefined} role="region" aria-label="El Diario de la Madriguera">
       <div className="wall-front-paper">
         <div className="wall-front-head">
           {weatherHeld ? (
@@ -279,7 +279,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
           <span className="wall-front-dl">{frontIssue(now)}</span>
           <b className="wall-front-dc">{frontDate(now)}</b>
           <span className="wall-front-dr" data-front-held={held ? '' : undefined}>
-            {held ? `${countWords(held)[0]!.toUpperCase()}${countWords(held).slice(1)} ${held === 1 ? 'story' : 'stories'} held · see within` : `${edition} edition`}
+            {held ? `${held === 1 ? 'Una historia guardada' : `${countWords(held)[0]!.toUpperCase()}${countWords(held).slice(1)} historias guardadas`} · ver adentro` : `${edition} edition`}
           </span>
         </div>
 
@@ -391,7 +391,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
 
         <div className="wall-front-foot">
           <span>{lead ? 'Touch the photograph to open the album at this picture' : 'The family album has no Live Photos for today'}</span>
-          <span className="wall-front-mid">The Daily Burrow · Page one</span>
+          <span className="wall-front-mid">El Diario de la Madriguera · Página uno</span>
           <span>Touch anywhere else for the board</span>
         </div>
       </div>

@@ -7,6 +7,8 @@
  * moment, so a parent's mapping shows on the next page load, not the next poll.
  */
 
+import { yearsAgoWords } from '../../../shared/locale.ts';
+
 export type PensieveStatus = 'ok' | 'stale' | 'not_connected' | 'offline';
 
 export type PensieveItem = {
@@ -177,14 +179,9 @@ export function rankYear(items: readonly StoredItem[]): StoredItem[] {
   return video ? [...chosen, video] : chosen;
 }
 
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-
-/** "last year", "seven years ago", "21 years ago". */
+/** "el año pasado", "hace siete años", "hace 121 años". */
 export function agoWords(years: number): string {
-  if (years <= 0) return 'this year';
-  if (years === 1) return 'last year';
-  return `${WORDS[years] ?? String(years)} years ago`;
+  return yearsAgoWords(years);
 }
 
 const MOUNT = '/api/m/pensieve';

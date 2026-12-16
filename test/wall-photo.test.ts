@@ -16,18 +16,18 @@ import { PhotoCard } from '../client/src/wall/home/PhotoCard.tsx';
 const BLOCK: PensievePanelBlock = {
   status: 'ok', asOf: '2026-11-21T12:00:00Z',
   slides: [
-    { year: 2018, ago: 'eight years ago', people: [], place: null, src: '/api/panel/m/pensieve/a' },
-    { year: 2020, ago: 'six years ago', people: [], place: null, src: '/api/panel/m/pensieve/b' },
+    { year: 2018, ago: 'hace ocho años', people: [], place: null, src: '/api/panel/m/pensieve/a' },
+    { year: 2020, ago: 'hace seis años', people: [], place: null, src: '/api/panel/m/pensieve/b' },
   ],
 };
 
 describe('wall photo · caption', () => {
   test('a slide shows with its year and how long ago', () => {
-    expect(photoCard(BLOCK, 0)).toMatchObject({ kind: 'photo', src: '/api/panel/m/pensieve/a', caption: 'On this day, 2018', ago: 'eight years ago' });
+    expect(photoCard(BLOCK, 0)).toMatchObject({ kind: 'photo', src: '/api/panel/m/pensieve/a', caption: 'On this day, 2018', ago: 'hace ocho años' });
     const html = renderToStaticMarkup(createElement(PhotoCard, { block: BLOCK, index: 0 }));
     expect(html).toContain('data-wall-card="photo"');
     expect(html).toContain('On this day, 2018');
-    expect(html).toContain('eight years ago');
+    expect(html).toContain('hace ocho años');
     expect(html).toContain('src="/api/panel/m/pensieve/a"');
   });
 

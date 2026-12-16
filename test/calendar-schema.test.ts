@@ -118,7 +118,7 @@ describe('The Calendar registers, and unregisters, cleanly', () => {
     expect(calendar.id).toBe('calendar');
     expect(calendar.title).toBe('The Calendar');
     expect(calendar.nav).toEqual({
-      label: 'The Calendar',
+      label: 'El Calendario',
       glyph: '🗓',
       href: '/calendar',
       order: 18,
@@ -346,7 +346,7 @@ describe('an unconfigured Calendar is honest, not broken', () => {
     // already refuses to print a username on a family surface — "Not sure about
     // alex" is a login leaked to the kitchen wall — and the Keeper's
     // reason for a broken feed is the same string by another door. The env var
-    // is what the operator has to go and edit anyway.
+    // is what the operator has por hacer and edit anyway.
     expect(work.last_error).toContain('BURROW_CAL_WORK_PERSON');
     expect(work.last_error).not.toContain('nobody.here');
     // The other feed is untouched by the work feed's misconfiguration.

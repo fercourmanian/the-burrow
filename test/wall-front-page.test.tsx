@@ -1,5 +1,5 @@
 /**
- * The Daily Burrow on the wall (run ISA wall-kit F5, lane F,
+ * El Diario de la Madriguera on the wall (run ISA wall-kit F5, lane F,
  * release Fa; approved mockup beats-3-daily-burrow.html): when the front page
  * comes up and goes down (front.ts `frontStep`, on a fake clock), what it says
  * (FrontPageView drawn from made-up panels), and how the shell holds it (the
@@ -43,7 +43,7 @@ const source = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 const FRONT_DIR = 'client/src/wall/front';
 const frontFiles = () => readdirSync(join(ROOT, FRONT_DIR)).map((name) => `${FRONT_DIR}/${name}`);
 
-/** 2:30 PM in the house on a made-up Sunday. */
+/** 14:30 in the house on a made-up Sunday. */
 const NOW = new Date('2026-11-22T20:30:00Z');
 const DAY = '2026-11-22';
 const at = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
@@ -56,9 +56,9 @@ const PEOPLE: WallPerson[] = [
   { id: 'u-delia', name: 'Delia', names: ['Delia', 'Dee'], face: null },
 ];
 const SLIDES: PensieveSlide[] = [
-  { year: 2018, ago: '8 years ago', people: ['Mama', 'Cora', 'Wren'], place: 'Fernhill', src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000001/preview' },
-  { year: 2020, ago: '6 years ago', people: [], place: null, src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000002/preview' },
-  { year: 2024, ago: '2 years ago', people: ['Delia'], place: null, src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000003/preview' },
+  { year: 2018, ago: 'hace 8 años', people: ['Mama', 'Cora', 'Wren'], place: 'Fernhill', src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000001/preview' },
+  { year: 2020, ago: 'hace 6 años', people: [], place: null, src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000002/preview' },
+  { year: 2024, ago: 'hace 2 años', people: ['Delia'], place: null, src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000003/preview' },
 ];
 const FEED: CalendarFeed = { id: 'family', label: 'Family', person: null, state: 'connected', account_email: null, last_synced_at: at(-10).toISOString(), last_error: null, stale: false } as CalendarFeed;
 const event = (id: string, title: string, start: number, minutes = 45): CalendarEvent => ({
@@ -121,10 +121,10 @@ describe('when it is up', () => {
     expect(shell).toContain('<FrontPage panel={panel} now={now} lost={lost} patActive={pat.active} openPhoto={openMemories} />');
     // Up, it carries its masthead, the date and a lead photograph from this day in an earlier year.
     const html = draw();
-    expect(html).toContain('alt="The Daily Burrow"');
-    expect(text(html)).toContain('Sunday, November 22, 2026');
+    expect(html).toContain('alt="El Diario de la Madriguera"');
+    expect(text(html)).toContain('domingo, 22 de noviembre de 2026');
     expect(html).toContain(`src="${SLIDES[0]!.src}"`);
-    expect(text(html)).toContain('Eight Years Ago Today');
+    expect(text(html)).toContain('Hoy hace ocho años');
   });
 
   test('holds off: while Pat is up, a sheet is in use, a timer rings or the night hours run, it never opens; each starts the five minutes over', () => {
@@ -146,7 +146,7 @@ describe('when it is up', () => {
     expect(source(`${FRONT_DIR}/timers-read.ts`)).toContain('ringing: view.alarm || view.missed !== null');
   });
 
-  test('night: inside the night hours the front page never opens; 9 PM to 6 AM until a parent sets them', () => {
+  test('night: inside the night hours the front page never opens; 21:00 to 06:00 until a parent sets them', () => {
     expect(REST_DEFAULT).toEqual(SERVER_REST);
     expect(restHours(undefined)).toEqual({ from: '21:00', to: '06:00' });
     expect(restHours({ rest: { from: '25:00', to: '06:00' }, live: [] })).toEqual({ from: '21:00', to: '06:00' });
@@ -177,7 +177,7 @@ describe('when it is up', () => {
     expect(wallSettingsPage('/wall-settings/night', 'admin')).toBe('night');
     expect(wallSettingsPage('/wall-settings/night', 'member')).toBeNull();
     const page = renderToStaticMarkup(createElement(night.NightHoursView, { page: { rest: { from: '21:00', to: '06:00' }, set: false }, problem: '', busy: false, onStep: () => {}, onBack: () => {} }));
-    for (const words of ['Night hours', 'Rests from', '9:00 PM', 'Wakes at', '6:00 AM', 'The newspaper never opens at night.', 'Timers, Pat and the board still work.', '9 hours']) expect(text(page)).toContain(words);
+    for (const words of ['Night hours', 'Rests from', '21:00', 'Wakes at', '06:00', 'The newspaper never opens at night.', 'Timers, Pat and the board still work.', '9 hours']) expect(text(page)).toContain(words);
     expect(page.match(/<button/g)?.length).toBe(5);
   });
 
@@ -345,7 +345,7 @@ describe('when it is up', () => {
     const state = initialTimersState(T0);
     expect(frontTimerHolds(timersFront(state))).toEqual({ ringing: false, ids: '' });
     expect(frontTimerHolds(timersFront({ ...state, ringing: { timers: [], startedAt: T0, stopAsked: false, stopOwed: false, heard: true, rungByPage: [] } })).ringing).toBe(true);
-    expect(frontTimerHolds({ running: [], alarm: false, missed: { name: 'Pasta timer', when: 'at 2:10 PM' } }).ringing).toBe(true);
+    expect(frontTimerHolds({ running: [], alarm: false, missed: { name: 'Pasta timer', when: 'at 14:10' } }).ringing).toBe(true);
     expect(frontTimerHolds(timersFront({ ...state, timers: [{ id: 'a', name: 'pasta', totalSeconds: 60, endsAt: T0 + 60_000 }] })).ids).toBe('a');
   });
 
@@ -445,7 +445,7 @@ describe('the page and a running timer', () => {
       await wall.second();
       expect(wall.up()).toBe(true);
       expect(wall.left()).toEqual(['14:59left']);
-      expect(wall.text()).toContain('STOP PRESSpasta timer14:59left+1 more');
+      expect(wall.text()).toContain('STOP PRESSTemporizador de pasta14:59left+1 more');
       const risen = wall.counts();
       expect(risen.FrontPageView).toBe(1);
       expect(risen.StopOrHeadline).toBe(1);
@@ -491,14 +491,14 @@ describe('the page and a running timer', () => {
       expect(wall.up()).toBe(false);
       await wall.second({}, [cookies]);
       expect(wall.up()).toBe(true);
-      expect(wall.text()).toContain('STOP PRESScookies timer');
+      expect(wall.text()).toContain('STOP PRESSTemporizador de cookies');
     });
     // The counter saw every second's commit: it counted something, not nothing.
     expect(commits).toBeGreaterThanOrEqual(320);
   });
 
   test('the night: its seconds draw nothing, and the five quiet minutes still count from its last second', async () => {
-    // 5:58 AM in the house, inside the night hours (9 PM to 6 AM), with no timer and no hold of any other kind.
+    // 05:58 in the house, inside the night hours (21:00 to 06:00), with no timer and no hold of any other kind.
     const dawn = Date.parse('2026-11-23T11:58:00Z');
     await stage([], async (wall) => {
       const mounted = wall.counts().FrontPageLayer!;
@@ -533,7 +533,7 @@ describe('what it says', () => {
     const html = draw();
     const words = text(html);
     // The day ahead: only events still to come, next first, at most three, the count in the headline.
-    expect(words).toContain('Four More Things Today');
+    expect(words).toContain('Hoy quedan cuatro cosas más');
     expect(words).toContain("Cora's piano lesson");
     expect(words).toContain('Delia and Mama swim');
     expect(words).toContain('Board game evening');
@@ -560,27 +560,27 @@ describe('what it says', () => {
     // Nothing missing is drawn as an empty item: no dinner, no countdown, no note says so once, in words.
     const bare = text(draw({ panel: panel({ blocks: { grocery: { items: [] }, owlery: { flights: [], broadcasts: [], note: null }, calendar: calendar([]) } }) }));
     expect(bare).toContain('No supper, countdown or note on the board yet');
-    expect(bare).toContain('Nothing More on the Calendar Today');
+    expect(bare).toContain('Hoy no hay nada más en el calendario');
   });
 
   test('caption: the year and how long ago, who is in it when the library knows, and where', () => {
-    expect(leadCaption(SLIDES[0]!, NOW)).toEqual({ who: 'Mama, Cora and Wren', when: 'November 22, 2018 · eight years ago · Fernhill' });
-    expect(leadCaption(SLIDES[1]!, NOW)).toEqual({ who: null, when: 'November 22, 2020 · six years ago' });
-    expect(leadHeadline(2018, NOW)).toBe('Eight Years Ago Today');
-    expect(leadHeadline(2025, NOW)).toBe('One Year Ago Today');
-    expect(leadHeadline(2005, NOW)).toBe('Twenty-One Years Ago Today');
-    expect(agoWords(2025, NOW)).toBe('a year ago');
-    expect(countWords(42)).toBe('forty-two');
+    expect(leadCaption(SLIDES[0]!, NOW)).toEqual({ who: 'Mama, Cora y Wren', when: '22 de noviembre de 2018 · hace ocho años · Fernhill' });
+    expect(leadCaption(SLIDES[1]!, NOW)).toEqual({ who: null, when: '22 de noviembre de 2020 · hace seis años' });
+    expect(leadHeadline(2018, NOW)).toBe('Hoy hace ocho años');
+    expect(leadHeadline(2025, NOW)).toBe('Hoy hace un año');
+    expect(leadHeadline(2005, NOW)).toBe('Hoy hace veintiún años');
+    expect(agoWords(2025, NOW)).toBe('hace un año');
+    expect(countWords(42)).toBe('cuarenta y dos');
     expect(frontIssue(NOW)).toBe('Vol. I · No. 326');
     // Vol. I is 2026, the year the Burrow began; the volume turns on the house's January 1, never UTC's.
     expect(frontIssue(new Date('2026-01-01T06:00:00Z'))).toBe('Vol. I · No. 1'); // midnight, January 1 2026, in the house
     expect(frontIssue(new Date('2027-06-15T17:00:00Z'))).toBe('Vol. II · No. 166');
     expect(frontIssue(new Date('2028-03-01T18:00:00Z'))).toBe('Vol. III · No. 61'); // a leap year counts February 29
-    // 11:59 PM on December 31 in the house is already January 1 in UTC: still Vol. I, day 365.
+    // 23:59 on December 31 in the house is already January 1 in UTC: still Vol. I, day 365.
     expect(frontIssue(new Date('2027-01-01T05:59:00Z'))).toBe('Vol. I · No. 365');
     // A minute later the house has turned the year: Vol. II, No. 1.
     expect(frontIssue(new Date('2027-01-01T06:00:00Z'))).toBe('Vol. II · No. 1');
-    // 7 PM on December 31 in the house: Vol. I, though a UTC reader would see January 1.
+    // 19:00 on December 31 in the house: Vol. I, though a UTC reader would see January 1.
     expect(frontIssue(new Date('2027-01-01T01:00:00Z'))).toBe('Vol. I · No. 365');
     // The rendered dateline carries the same words.
     expect(text(draw())).toContain('Vol. I · No. 326');
@@ -591,8 +591,8 @@ describe('what it says', () => {
     expect(captionPeople(SLIDES[0]!, PEOPLE).map((person) => person.id)).toEqual(['u-mama', 'u-cora']);
     expect(captionPeople(SLIDES[2]!, PEOPLE).map((person) => person.id)).toEqual(['u-delia']);
     const words = text(draw());
-    expect(words).toContain('Mama, Cora and Wren');
-    expect(words).toContain('November 22, 2018 · eight years ago · Fernhill');
+    expect(words).toContain('Mama, Cora y Wren');
+    expect(words).toContain('22 de noviembre de 2018 · hace ocho años · Fernhill');
   });
 
   test('names: the caption is the Pensieve\'s own names, and the wall\'s one name rule gives an outsider her first name only', () => {
@@ -615,14 +615,14 @@ describe('what it says', () => {
     // A Live Photo carrying its own slide outside `SLIDES` is included; non-panel URLs are rejected.
     const extraSlide: PensieveSlide = {
       year: 2017,
-      ago: '9 years ago',
+      ago: 'hace 9 años',
       people: ['Papa'],
       place: 'Porch',
       src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000099/preview',
     };
     const badSlide: PensieveSlide = {
       year: 2016,
-      ago: '10 years ago',
+      ago: 'hace 10 años',
       people: [],
       place: null,
       src: 'https://evil.example/photo.jpg',
@@ -870,14 +870,14 @@ describe('what it says', () => {
   test('wallOpenableSlides includes extra front.live slides and rejects non-panel URLs', () => {
     const extraSlide: PensieveSlide = {
       year: 2017,
-      ago: '9 years ago',
+      ago: 'hace 9 años',
       people: ['Papa'],
       place: 'Porch',
       src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000099/preview',
     };
     const badSlide: PensieveSlide = {
       year: 2016,
-      ago: '10 years ago',
+      ago: 'hace 10 años',
       people: [],
       place: null,
       src: 'https://evil.example/photo.jpg',
@@ -1117,20 +1117,20 @@ describe('what it says', () => {
     expect(words).toContain('Cookies timer');
     expect(words).toContain('7:42 left');
     expect(words).toContain('+1 more');
-    expect(words).not.toContain('Eight Years Ago Today');
+    expect(words).not.toContain('Hoy hace ocho años');
   });
 
   test('lost the house: the front page says so in words, holds the calendar and the weather, and never prints yesterday\'s items as today\'s', () => {
-    const lost = text(draw({ lost: 'Lost the house · last heard 2:10 PM' }));
+    const lost = text(draw({ lost: 'Lost the house · last heard 14:10' }));
     expect(lost).toContain('Not printed');
     expect(lost).toContain('The house has not answered');
     expect(lost).toContain('The Calendar Has Not Called In');
-    expect(lost).toContain('Two stories held · see within');
+    expect(lost).toContain('Dos historias guardadas · ver adentro');
     expect(lost).not.toContain("Cora's piano lesson");
     // A calendar out of step says so too, with when it was last heard.
     const stale = text(draw({ panel: panel({ blocks: { calendar: calendar([event('b', "Cora's piano lesson", 60)], { stale: true }) } }) }));
     expect(stale).toContain('The Calendar Has Not Called In');
-    expect(stale).toContain('One story held · see within');
+    expect(stale).toContain('Una historia guardada · ver adentro');
     // Yesterday's panel, through the wall's one day rule: no event, no dinner, no rings, no weather forecast from it.
     const yesterday = todaysPanel(panel({ today: new Date(NOW.getTime() - 86_400_000).toISOString() }), NOW);
     const held = text(draw({ panel: yesterday }));

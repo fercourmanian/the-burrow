@@ -21,6 +21,7 @@ import type { WallPerson } from '../../../api.ts';
 import { eventFaces, workOf, type EventFaces } from '../../people/match.ts';
 import { PANEL_POLL_MS, PANEL_READ_TIMEOUT_MS } from '../../home/reader.ts';
 import { showsFor } from '../../people/filter.ts';
+import { LOCALE } from '../../../../../shared/locale.ts';
 import {
   addDays,
   calendarHealth,
@@ -94,31 +95,28 @@ export function weekTitle(from: string): string {
 
 // ── clocks ──
 
-/** Minutes after midnight, in words the grid prints: '9 AM', '2:30 PM'; `meridiem` false leaves the AM/PM off. */
-export function clockWords(minutes: number, meridiem = true): string {
+/** Minutes after midnight on the 24-hour clock: '09:00', '14:30'. `meridiem` is kept for callers; a 24-hour clock has none. */
+export function clockWords(minutes: number, _meridiem = true): string {
   const whole = ((minutes % 1440) + 1440) % 1440;
   const hour = Math.floor(whole / 60), minute = whole % 60;
-  const twelve = hour % 12 || 12;
-  return `${twelve}${minute ? `:${String(minute).padStart(2, '0')}` : ''}${meridiem ? (hour >= 12 ? ' PM' : ' AM') : ''}`;
+  return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 }
 
-/** '9–10 AM', '11 AM–12 PM', '10:30–11:30 AM': the meridiem once when both ends share it. */
+/** '09:00–10:00', '10:30–11:30'. */
 export function rangeClock(start: number, end: number): string {
-  const sameHalf = (start % 1440 < 720) === (end % 1440 < 720) && end - start < 720;
-  return sameHalf ? `${clockWords(start, false)}–${clockWords(end)}` : `${clockWords(start)}–${clockWords(end)}`;
+  return `${clockWords(start)}–${clockWords(end)}`;
 }
 
-/** A start on a half-width block: '9:00', '10:45', as the mockup writes a time with no room for its end. */
+/** A start on a half-width block: '09:00', '10:45'. */
 export function shortClock(minutes: number): string {
-  const words = clockWords(minutes, false);
-  return words.includes(':') ? words : `${words}:00`;
+  return clockWords(minutes);
 }
 
-/** '1 hour', '45 minutes', '2 hours 30 minutes'. */
+/** '1 hora', '45 minutos', '2 horas 30 minutos'. */
 export function lengthWords(minutes: number): string {
-  if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
   const hours = Math.floor(minutes / 60), rest = minutes % 60;
-  return `${hours} ${hours === 1 ? 'hour' : 'hours'}${rest ? ` ${rest} minutes` : ''}`;
+  return `${hours} ${hours === 1 ? 'hora' : 'horas'}${rest ? ` ${rest} minutos` : ''}`;
 }
 
 const zoneParts = new Map<string, Intl.DateTimeFormat>();
@@ -253,7 +251,7 @@ function houseClockOf(iso: string | null, zone: string): string | null {
   if (!iso) return null;
   const at = Date.parse(iso);
   if (Number.isNaN(at)) return null;
-  return new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(new Date(at)).replace(/ /g, ' ');
+  return new Intl.DateTimeFormat(LOCALE, { timeZone: zone, hourCycle: 'h23', hour: 'numeric', minute: '2-digit' }).format(new Date(at)).replace(/ /g, ' ');
 }
 
 /** "everyone's week", or "Beatrix + family" while one person's week shows (ISC-17). */

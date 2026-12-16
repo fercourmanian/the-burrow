@@ -219,11 +219,11 @@ describe('the parents\' phone: the asks (ISC-83, ISC-140)', () => {
   test('each request: who asked, what and when, what it costs and what she has left after; one tap says yes or sends it back', () => {
     const asks = { waiting: [{ seq: 41, user_id: 'u-cora', name: 'Cora', item_name: 'A made-up treat', price: 6, at: AT, balance: 10 }], answered_today: [{ seq: 40, user_id: 'u-dot', name: 'Dot', item_name: 'A made-up kite', price: 4, outcome: 'yes' as const, by: 'Sam', at: AT }] };
     const html = render(createElement(AsksView, { asks, saving: null, message: '', onAnswer: noop }));
-    expect(html).toContain('<b>Cora</b> asked for this at the wall, 3:44 PM');
+    expect(html).toContain('<b>Cora</b> asked for this at the wall, 15:44');
     expect(html).toContain('Set aside 6 · left after 10 Koin');
     expect(html).toContain('<button type="button" class="btn koin-send">Approve</button><button type="button" class="btn btn-quiet koin-send">Send back</button>');
-    expect(html).toContain('<b>Dot · A made-up kite</b><span>Yes, Sam, 3:44 PM</span>');
-    expect(answeredWords({ ...asks.answered_today[0]!, outcome: 'no', by: 'Alex' })).toBe('Sent back by Alex, 3:44 PM');
+    expect(html).toContain('<b>Dot · A made-up kite</b><span>Yes, Sam, 15:44</span>');
+    expect(answeredWords({ ...asks.answered_today[0]!, outcome: 'no', by: 'Alex' })).toBe('Sent back by Alex, 15:44');
   });
 
   test('the other parent answered first: the tap says who and how', () => {

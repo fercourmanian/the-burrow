@@ -12,6 +12,7 @@ import { kept } from '../kept.ts';
 import { LONG_DATE, Masthead, plural, SHORT_DATE } from '../ui.tsx';
 import { lockBodyScroll } from '../App.tsx';
 import { Icon } from '../icons.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 
 /**
  * THE CALENDAR — the month.
@@ -99,21 +100,21 @@ export function weekGrid(sunday: string): { from: string; to: string; days: stri
 export function weekTitle(sunday: string): string {
   const first = noonUtc(sunday);
   const last = noonUtc(addDays(sunday, 6));
-  const shortDate = (date: Date) => date.toLocaleDateString('en-US', {
+  const shortDate = (date: Date) => date.toLocaleDateString(LOCALE, {
     month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
   });
   const firstYear = first.getUTCFullYear();
   const lastYear = last.getUTCFullYear();
-
+  // Spanish puts the day first: "1 – 7 nov 2026", "29 nov – 5 dic 2026", "28 dic 2026 – 3 ene 2027".
   if (firstYear !== lastYear) {
-    return `${shortDate(first)}, ${firstYear} – ${shortDate(last)}, ${lastYear}`;
+    return `${shortDate(first)} ${firstYear} – ${shortDate(last)} ${lastYear}`;
   }
   if (first.getUTCMonth() !== last.getUTCMonth()) {
-    return `${shortDate(first)} – ${shortDate(last)}, ${firstYear}`;
+    return `${shortDate(first)} – ${shortDate(last)} ${firstYear}`;
   }
-  return `${shortDate(first)} – ${last.getUTCDate()}, ${firstYear}`;
+  return `${first.getUTCDate()} – ${shortDate(last)} ${firstYear}`;
 }
 
 export function shiftWeek(sunday: string, delta: number): string {
@@ -221,13 +222,13 @@ export function clockLabel(iso: string, tz?: string | null): string {
   const at = new Date(iso);
   if (!Number.isFinite(at.getTime())) return iso;
   try {
-    return at.toLocaleTimeString('en-US', {
-      hour: 'numeric',
+    return at.toLocaleTimeString(LOCALE, {
+      hourCycle: 'h23', hour: 'numeric',
       minute: '2-digit',
       ...(tz ? { timeZone: tz } : {}),
     });
   } catch {
-    return at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return at.toLocaleTimeString(LOCALE, { hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
   }
 }
 

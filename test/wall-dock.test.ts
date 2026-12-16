@@ -239,7 +239,7 @@ const PANEL = {
   season: { name: 'christmas', look: 'fireside' },
   blocks: {
     calendar: { date: '2026-11-21', events: [], pill: { kind: 'free', label: 'Dad', until: null, until_label: null, text: 'Dad is free' }, synced_at: '2026-11-21T15:58:00.000Z', stale: false, feeds: [{ id: 'work', label: 'Dad · work', person: null, state: 'connected', account_email: null, last_synced_at: '2026-11-21T15:58:00.000Z', last_error: null, stale: false }] },
-    pensieve: { status: 'ok', asOf: '2026-11-21T06:00:00.000Z', slides: [{ year: 2018, ago: '8 years ago', people: ['Reeds'], place: null, src: '/api/panel/m/pensieve/asset/sample-1/preview' }] },
+    pensieve: { status: 'ok', asOf: '2026-11-21T06:00:00.000Z', slides: [{ year: 2018, ago: 'hace 8 años', people: ['Reeds'], place: null, src: '/api/panel/m/pensieve/asset/sample-1/preview' }] },
     devotions: { plan: 'Gospel of John', day: 3, of: 21, display: 'John 3', question: 'Who came by night?', faces: [{ id: 'u-nora', name: 'Nora', glyph: '🦊', read: true }], paused: false },
     grocery: { needs: 2 },
     owlery: { flights: [{ to: 'Leo' }], broadcasts: [] },

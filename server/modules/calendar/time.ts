@@ -1,3 +1,4 @@
+import { LOCALE } from '../../../shared/locale.ts';
 /**
  * The family's clock, for a calendar that arrives in UTC.
  *
@@ -47,11 +48,11 @@ function dayFormatter(zone: string): Intl.DateTimeFormat {
 function clockFormatter(zone: string): Intl.DateTimeFormat {
   let fmt = clockFormatters.get(zone);
   if (!fmt) {
-    fmt = new Intl.DateTimeFormat('en-US', {
+    fmt = new Intl.DateTimeFormat(LOCALE, {
       timeZone: zone,
-      hour: 'numeric',
+      hourCycle: 'h23', hour: 'numeric',
       minute: '2-digit',
-      hour12: true,
+
     });
     clockFormatters.set(zone, fmt);
   }

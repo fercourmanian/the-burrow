@@ -169,9 +169,9 @@ describe('a parent\'s phone: the last cleared note, for a day (ISC-55)', () => {
   });
 
   test('when a note was cleared and until when it can come back, in the house\'s words', () => {
-    const now = new Date('2026-11-22T15:00:00.000Z'); // 9:00 AM in the house
-    expect(whenWords('2026-11-22T15:14:00.000Z', now)).toBe('9:14 AM');
-    expect(whenWords('2026-11-23T15:14:00.000Z', now)).toBe('9:14 AM tomorrow');
+    const now = new Date('2026-11-22T15:00:00.000Z'); // 09:00 in the house
+    expect(whenWords('2026-11-22T15:14:00.000Z', now)).toBe('09:14');
+    expect(whenWords('2026-11-23T15:14:00.000Z', now)).toBe('09:14 tomorrow');
   });
 
   test('its Back goes to the hub sections.ts names', async () => {
@@ -188,12 +188,12 @@ describe('a parent\'s phone: the last cleared note, for a day (ISC-55)', () => {
   });
 
   test('whenWords uses calendar day shift across DST fall-back and spring-forward transitions', () => {
-    // Fall back day (Nov 1, 2026 in America/Chicago): 12:30 AM CDT -> 25h day, +86_400_000 ms is still Nov 1 CST.
+    // Fall back day (Nov 1, 2026 in America/Chicago): 00:30 CDT -> 25h day, +86_400_000 ms is still Nov 1 CST.
     const fallBack = new Date('2026-11-01T05:30:00.000Z');
-    expect(whenWords('2026-11-02T15:00:00.000Z', fallBack)).toBe('9:00 AM tomorrow');
+    expect(whenWords('2026-11-02T15:00:00.000Z', fallBack)).toBe('09:00 tomorrow');
     // Spring forward day (Mar 14, 2027 in America/Chicago): 23h day.
     const springForward = new Date('2027-03-14T06:30:00.000Z');
-    expect(whenWords('2027-03-15T14:00:00.000Z', springForward)).toBe('9:00 AM tomorrow');
+    expect(whenWords('2027-03-15T14:00:00.000Z', springForward)).toBe('09:00 tomorrow');
   });
 
   test('NoteSection disables Bring it back once the restore window has expired', async () => {

@@ -16,6 +16,7 @@ import { createAnswerOrder } from '../../answer-order.ts';
 import { houseDay } from '../home/header.ts';
 import { workOf } from '../people/match.ts';
 import { PANEL_POLL_MS, PANEL_READ_TIMEOUT_MS } from '../home/reader.ts';
+import { LOCALE } from '../../../../shared/locale.ts';
 
 // ── days as YYYY-MM-DD, at noon UTC (the same arithmetic as screens/Calendar.tsx) ──
 
@@ -114,7 +115,7 @@ export function wallToday(now: number): string {
   return houseDay(new Date(now));
 }
 
-/** '2:00 PM' reads '2 PM' in a cell, as the mockup writes it; '9:30 AM' stays. */
+/** A cell prints the clock as it comes: '14:00', '09:30' (24-hour, so nothing to shorten). */
 export function compactClock(label: string | null): string {
   return (label ?? '').replace(/:00(?=\s?[AP]M)/, '');
 }
@@ -123,7 +124,7 @@ function houseClock(iso: string | null, zone: string): string | null {
   if (!iso) return null;
   const at = Date.parse(iso);
   if (Number.isNaN(at)) return null;
-  return new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(new Date(at));
+  return new Intl.DateTimeFormat(LOCALE, { timeZone: zone, hourCycle: 'h23', hour: 'numeric', minute: '2-digit' }).format(new Date(at));
 }
 
 /** An event is done once it has ended; one with no end once it has begun (the Today card's rule). */

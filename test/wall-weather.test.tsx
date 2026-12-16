@@ -32,7 +32,7 @@ const DIR = 'client/src/wall/weather';
 const FILES = readdirSync(join(ROOT, DIR)).map((name) => `${DIR}/${name}`);
 const source = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 
-const NOW = new Date('2026-11-22T21:30:00Z'); // 3:30 PM in the house
+const NOW = new Date('2026-11-22T21:30:00Z'); // 15:30 in the house
 const ago = (ms: number) => new Date(NOW.getTime() - ms).toISOString();
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -172,9 +172,9 @@ describe('a day\'s forecast (ISC-31)', () => {
     for (const [weather, day] of [[wx({}, WEEK), '2026-11-30'], [wx({}, WEEK), '2026-11-21'], [undefined, '2026-11-22'], [wx({}, []), '2026-11-22']] as const) {
       expect(html(createElement(DayForecast, { weather, day, now: NOW, on: 'card' }))).toBe('');
     }
-    // Past entries left inside a recently fetched forecast (e.g. fetched 11:30 PM, read at 12:15 AM) are ignored for yesterday.
-    const pastMidnight = new Date('2026-11-23T06:15:00Z'); // 12:15 AM CST on 2026-11-23
-    const fetchedLate = new Date('2026-11-23T05:30:00Z').toISOString(); // 11:30 PM CST on 2026-11-22
+    // Past entries left inside a recently fetched forecast (e.g. fetched 23:30, read at 00:15) are ignored for yesterday.
+    const pastMidnight = new Date('2026-11-23T06:15:00Z'); // 00:15 CST on 2026-11-23
+    const fetchedLate = new Date('2026-11-23T05:30:00Z').toISOString(); // 23:30 CST on 2026-11-22
     expect(forecastFor(wx({}, WEEK, fetchedLate), '2026-11-22', pastMidnight)).toBeNull();
     expect(forecastFor(wx({}, WEEK, fetchedLate), '2026-11-23', pastMidnight)?.word).toBe('Rain');
     // When high is null and only low is present, label the lone low clearly instead of drawing it unmarked.
@@ -310,7 +310,7 @@ describe('the weather steps out of the header for the timers (the rule agreed wi
     }
     return out;
   };
-  const LOST = 'Lost the house · last heard 3:12 PM';
+  const LOST = 'Lost the house · last heard 15:12';
 
   test('the room: the weather while one timer runs at most and no notice stands; the row holds the timers\' as the timers say', () => {
     const InRow = () => createElement('i', null, String(useTimersInHeader()));
@@ -339,16 +339,16 @@ describe('the weather steps out of the header for the timers (the rule agreed wi
   test('none running: the weather in its place and the whole date beside the clock, as today', () => {
     const quiet = header(timers(0), ['weather']);
     expect(parts(quiet)).toEqual(['div.wall-word', 'div.wall-place[weather]', 'div.wall-when']);
-    expect(quiet).toContain('<small>FAMILY PORTAL</small>');
-    expect(quiet).toContain('<div class="wall-date">Sunday 22 November</div>');
+    expect(quiet).toContain('<small>Portal familiar</small>');
+    expect(quiet).toContain('<div class="wall-date">Domingo 22 de noviembre</div>');
     expect(quiet).toContain('class="wall-wx"');
   });
 
-  test('one running: the weather stays, the pill beside it and the date under THE BURROW, as today', () => {
+  test('one running: the weather stays, the pill beside it and the date under La Madriguera, as today', () => {
     const one = header(timers(1), ['weather']);
     expect(parts(one)).toEqual(['div.wall-word', 'div.wall-timer-pills', 'div.wall-place[weather]', 'div.wall-when']);
     expect(one.match(/data-timers="pill"/g)).toHaveLength(1);
-    expect(one).toContain('<small>Sunday 22 November</small>');
+    expect(one).toContain('<small>Domingo 22 de noviembre</small>');
     expect(one).not.toContain('class="wall-date"');
   });
 
@@ -358,8 +358,8 @@ describe('the weather steps out of the header for the timers (the rule agreed wi
       const busy = header(state, ['weather']);
       expect(parts(busy), String(running)).toEqual(['div.wall-word', 'div.wall-timer-pills', 'div.wall-when']);
       expect(busy, String(running)).not.toMatch(/data-place=|wall-wx/);
-      // The date is back beside the clock, short, as the timers draw it; the family's name under THE BURROW.
-      expect(busy, String(running)).toContain('<small>FAMILY PORTAL</small>');
+      // The date is back beside the clock, short, as the timers draw it; the family's name under La Madriguera.
+      expect(busy, String(running)).toContain('<small>Portal familiar</small>');
       expect(busy, String(running)).toContain('class="wall-date"');
       expect(busy, String(running)).toBe(header(state, []));
       expect(busy.match(/data-timers="pill"/g)!.length + (busy.includes('data-timers="more"') ? 1 : 0), String(running)).toBeGreaterThanOrEqual(2);

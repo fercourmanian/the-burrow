@@ -59,17 +59,17 @@ function WallHeaderRow({ now, lost, weather, places = [] }: WallHeaderProps) {
   return (
     <header className="wall-header" data-wall-card="header">
       <div className="wall-word">
-        THE BURROW
+        La Madriguera
         {lost
           ? <small className="wall-lost" role="alert"><span className="wall-lost-mark" aria-hidden="true">!</span>{lost}</small>
-          : <small>{dateUnder ? clock.date : 'FAMILY PORTAL'}</small>}
+          : <small>{dateUnder ? clock.date : 'Portal familiar'}</small>}
       </div>
       {timers ? <TimerPills /> : null}
       {places.includes('timer') ? <div className="wall-place" data-place="timer"><TimerControl /></div> : null}
       {weatherOn ? <div className="wall-place" data-place="weather"><HeaderWeather weather={weather} now={now} /></div> : null}
       <div className="wall-when">
         {dateUnder ? null : <div className="wall-date">{timers ? houseShortDate(now) : clock.date}</div>}
-        <div className="wall-clock">{clock.time}<span>{clock.half}</span></div>
+        <div className="wall-clock">{clock.time}{clock.half ? <span>{clock.half}</span> : null}</div>
       </div>
     </header>
   );

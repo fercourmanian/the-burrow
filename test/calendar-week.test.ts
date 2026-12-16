@@ -73,8 +73,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-01'],
-    start_label: '2:00 PM',
-    end_label: '3:00 PM',
+    start_label: '14:00',
+    end_label: '15:00',
   },
   {
     id: 'family:fall-break',
@@ -115,8 +115,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-07', '2026-11-08'],
-    start_label: '10:30 PM',
-    end_label: '12:30 AM',
+    start_label: '22:30',
+    end_label: '00:30',
   },
   ...Array.from({ length: 4 }, (_, index): CalendarEvent => ({
     id: `work:busy-${index}`,
@@ -129,8 +129,8 @@ const EVENTS: CalendarEvent[] = [
     start_date: null,
     end_date: null,
     days: ['2026-11-05'],
-    start_label: `${index + 8}:00 AM`,
-    end_label: `${index + 8}:30 AM`,
+    start_label: `${index + 8}:00:00`,
+    end_label: `${index + 8}:06:00`,
   })),
 ];
 
@@ -234,9 +234,9 @@ describe('the week helpers', () => {
   });
 
   test('titles weeks within a month, across months, and across years', () => {
-    expect(weekTitle('2026-11-01')).toBe('Nov 1 – 7, 2026');
-    expect(weekTitle('2026-11-29')).toBe('Nov 29 – Dec 5, 2026');
-    expect(weekTitle('2026-12-27')).toBe('Dec 27, 2026 – Jan 2, 2027');
+    expect(weekTitle('2026-11-01')).toBe('1 – 7 nov 2026');
+    expect(weekTitle('2026-11-29')).toBe('29 nov – 5 dic 2026');
+    expect(weekTitle('2026-12-27')).toBe('27 dic 2026 – 2 ene 2027');
   });
 
   test('shifts whole weeks in either direction and leaves zero unchanged', () => {

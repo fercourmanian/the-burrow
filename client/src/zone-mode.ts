@@ -10,6 +10,7 @@
 import type { ZoneModeView } from './api.ts';
 import type { TaskItem } from './api.ts';
 import { houseTimeZone } from './wall/home/header.ts';
+import { LOCALE } from '../../shared/locale.ts';
 
 export type ZoneSession = NonNullable<ZoneModeView['session']>;
 export type ZoneLast = NonNullable<ZoneModeView['last']>;
@@ -46,7 +47,7 @@ export function zoneClockText(seconds: number): string {
 
 /** The house's wall-clock time of an instant, "7:40 PM". */
 export function zoneTime(at: string | number, ampm = true): string {
-  const text = new Date(at).toLocaleTimeString('en-US', { timeZone: houseTimeZone(), hour: 'numeric', minute: '2-digit' });
+  const text = new Date(at).toLocaleTimeString(LOCALE, { timeZone: houseTimeZone(), hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
   return ampm ? text : text.replace(/\s?[AP]M$/i, '');
 }
 

@@ -45,7 +45,8 @@ const SYNCED_AT = '2026-08-29T19:40:00.000Z';
  * is not simply the implementation copied into the assertion, and it stays
  * correct in a CI container running UTC.
  */
-const LOCAL_CLOCK = new Intl.DateTimeFormat('en-US', {
+const LOCAL_CLOCK = new Intl.DateTimeFormat('es-AR', {
+  hourCycle: 'h23',
   hour: 'numeric',
   minute: '2-digit',
   timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -109,8 +110,8 @@ const FAMILY_TIMED: CalendarEvent = {
   start_date: null,
   end_date: null,
   days: ['2026-08-29'],
-  start_label: '5:00 PM',
-  end_label: '6:00 PM',
+  start_label: '17:00',
+  end_label: '18:00',
 };
 
 const WORK_TIMED: CalendarEvent = {
@@ -124,16 +125,16 @@ const WORK_TIMED: CalendarEvent = {
   start_date: null,
   end_date: null,
   days: ['2026-08-29'],
-  start_label: '2:00 PM',
-  end_label: '3:00 PM',
+  start_label: '14:00',
+  end_label: '15:00',
 };
 
 const BUSY: CalendarPill = {
   kind: 'busy',
   label: 'Dad',
   until: '2026-08-29T20:00:00.000Z',
-  until_label: '3:00 PM',
-  text: 'Dad is busy until 3:00 PM',
+  until_label: '15:00',
+  text: 'Dad is busy until 15:00',
 };
 
 const FREE: CalendarPill = {
@@ -149,7 +150,7 @@ const UNKNOWN: CalendarPill = {
   label: 'Dad',
   until: null,
   until_label: null,
-  text: 'Not sure about Dad — last checked 9:40 AM',
+  text: 'Not sure about Dad — last checked 09:40',
 };
 
 /** The events arrive out of order on purpose: the surface must still lead all-day. */
@@ -242,11 +243,11 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
 
     expect(html.length).toBeGreaterThan(0);
     expect(html).toContain('data-href="/calendar"');
-    expect(html).toContain('<span class="home-hk">Today</span>');
+    expect(html).toContain('<span class="home-hk">Hoy</span>');
     expect(html).not.toContain('🗓');
 
     // The pill's sentence is the server's, rendered verbatim and marked by kind.
-    expect(html).toContain('Dad is busy until 3:00 PM');
+    expect(html).toContain('Dad is busy until 15:00');
     expect(html).toContain('data-cal-pill="busy"');
     expect(html).toContain('class="cal-pill cal-pill-card"');
 
@@ -267,8 +268,8 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     expect(html.match(/cal-feed-label/g) ?? []).toHaveLength(1);
 
     // Clock labels are the server's; an all-day event says so instead.
-    expect(html).toContain('>2:00 PM<');
-    expect(html).toContain('>5:00 PM<');
+    expect(html).toContain('>14:00<');
+    expect(html).toContain('>17:00<');
     expect(html).toContain('>all day<');
 
     // A timed event with no clock label makes no claim about when it is —
@@ -309,7 +310,7 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     const free = homeHtml(EMPTY_CONNECTED);
     const unknown = homeHtml({ ...EMPTY_CONNECTED, pill: UNKNOWN });
 
-    expect(busy).toContain('Dad is busy until 3:00 PM');
+    expect(busy).toContain('Dad is busy until 15:00');
     expect(free).toContain('Dad is free');
     expect(unknown).toContain('Not sure about Dad');
     expect(busy).toContain('data-cal-pill="busy"');
@@ -362,7 +363,7 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     expect(stale).toContain('data-cal-stale="true"');
     expect(stale).not.toContain('min ago');
     expect(stale).not.toContain('synced ');
-    expect(expectedClock).toMatch(/^\d{1,2}:\d{2}\s?(AM|PM)$/);
+    expect(expectedClock).toMatch(/^\d{2}:\d{2}$/);
 
     expect(never).toContain('never synced');
     expect(never).not.toContain('last checked');
@@ -401,13 +402,13 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     expect(wall.length).toBeGreaterThan(0);
     expect(wall).toContain('<section class="cal-panel" aria-label="The Calendar">');
     expect(wall).toContain('cal-pill cal-pill-ground');
-    expect(wall).toContain('Dad is busy until 3:00 PM');
+    expect(wall).toContain('Dad is busy until 15:00');
     expect(wall).toContain('Nora turns nine');
     expect(wall).toContain('ThreatLocker sync');
     expect(wall).toContain('Dad · work');
     expect(wall).toContain('synced 4 min ago');
     // The pill is the headline: it precedes every event on the wall.
-    expect(wall.indexOf('Dad is busy until 3:00 PM')).toBeLessThan(
+    expect(wall.indexOf('Dad is busy until 15:00')).toBeLessThan(
       wall.indexOf('Nora turns nine'),
     );
     // Display only. The wall has no login, so it gains no control.
@@ -485,8 +486,8 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
 
     expect(homeWithout.length).toBeGreaterThan(0);
     expect(panelWithout.length).toBeGreaterThan(0);
-    expect(homeWithout).toContain('Read Proverbs 3');
-    expect(homeWithout).toContain('Narration');
+    expect(homeWithout).toContain('Leer Proverbs 3');
+    expect(homeWithout).toContain('Narración');
     expect(homeWithout).not.toContain('data-href="/calendar"');
     // With the calendar present the other lines are untouched; the day is added after them.
     const withCalendar = homeFor(DAY);

@@ -5,6 +5,7 @@ import {
   type CalendarPill,
 } from '../api.ts';
 import '../calendar-today.css';
+import { LOCALE } from '../../../shared/locale.ts';
 
 /**
  * TODAY, in three places: the house card on every family login's home page,
@@ -21,8 +22,8 @@ import '../calendar-today.css';
  */
 
 /** A clock the family reads: 9:40 AM, in the browser's own timezone. */
-const CLOCK = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric',
+const CLOCK = new Intl.DateTimeFormat(LOCALE, {
+  hourCycle: 'h23', hour: 'numeric',
   minute: '2-digit',
 });
 

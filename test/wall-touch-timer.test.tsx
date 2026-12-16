@@ -79,7 +79,7 @@ describe('switched on on the wall (ISC-16..ISC-20)', () => {
   test('the header draws the Timer control, and the control draws its closed button', () => {
     const now = new Date('2026-11-22T20:30:00Z');
     const header = renderToStaticMarkup(createElement(WallHeader, { now, lost: null, places: wallPlacesOn() }));
-    expect(header).toContain('THE BURROW');
+    expect(header).toContain('La Madriguera');
     expect(header).toContain('data-place="timer"');
     expect(header).toContain('data-timer-start="button"');
     expect(renderToStaticMarkup(createElement(control.TimerControl, {}))).toContain('data-timer-start="button"');
@@ -560,11 +560,11 @@ describe('a touch-started timer goes down the same road as a voice one (same as 
     expect(pill).toContain('<span class="wall-timer-name">Dinner</span>');
     expect(pill).toContain('12:00');
     const listed = timersStep(ticking, { kind: 'open-list' }, now).state;
-    expect(renderToStaticMarkup(createElement(TimersLayerView, { state: listed, home: true, onStop: () => {}, onCloseList: () => {}, onPage: () => {}, onTouchList: () => {} }))).toContain('Dinner timer');
+    expect(renderToStaticMarkup(createElement(TimersLayerView, { state: listed, home: true, onStop: () => {}, onCloseList: () => {}, onPage: () => {}, onTouchList: () => {} }))).toContain('Temporizador de Dinner');
     const ringing = step(ticking, frame('timer_ringing', 0), now + 720_000);
     const done = renderToStaticMarkup(createElement(TimersLayerView, { state: ringing, home: true, onStop: () => {}, onCloseList: () => {}, onPage: () => {}, onTouchList: () => {} }));
     expect(done).toContain('data-timers="done"');
-    expect(done).toContain('Dinner timer');
+    expect(done).toContain('Temporizador de Dinner');
     expect(done).toContain('data-timers="stop"');
     // Stop goes out on the feed as for any timer.
     expect(timersStep(ringing, { kind: 'stop', sent: true }, now + 721_000).state.ringing).toBeNull();

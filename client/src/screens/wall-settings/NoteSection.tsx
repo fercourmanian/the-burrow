@@ -11,7 +11,7 @@
 import { useEffect, useState } from 'react';
 import { call, type OwleryNote } from '../../api.ts';
 import { createAnswerOrder } from '../../answer-order.ts';
-import { houseClock, houseDay } from '../../wall/home/header.ts';
+import { clockWords, houseClock, houseDay } from '../../wall/home/header.ts';
 import { readNote } from '../../wall/note/ink.ts';
 import { NoteSheet } from '../../wall/note/NoteSheet.tsx';
 import type { WallSettingsSectionProps } from './sections.ts';
@@ -39,7 +39,7 @@ export function whenWords(iso: string, now: Date): string {
   next.setUTCDate(next.getUTCDate() + 1);
   const tomorrow = next.toISOString().slice(0, 10);
   const suffix = day === today ? '' : day === tomorrow ? ' tomorrow' : ` on ${clock.date}`;
-  return `${clock.time} ${clock.half}${suffix}`;
+  return `${clockWords(clock)}${suffix}`;
 }
 
 export function NoteSection({ go }: WallSettingsSectionProps) {

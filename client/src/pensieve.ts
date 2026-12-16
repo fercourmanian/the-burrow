@@ -1,4 +1,5 @@
 import type { PensieveItem, PensieveLibrary, PensieveStatus, PensieveWidget } from './api.ts';
+import { LOCALE, yearsAgoWords } from '../../shared/locale.ts';
 
 /**
  * PENSIEVE — the words the three surfaces share (run ISA burrow-pensieve, F5).
@@ -9,18 +10,9 @@ import type { PensieveItem, PensieveLibrary, PensieveStatus, PensieveWidget } fr
  * card that has lost the photo server must say so, never go blank.
  */
 
-const WORDS = [
-  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
-  'nineteen', 'twenty',
-];
-
-/** "last year", "seven years ago", "this year" — the server's own words for a year, for items that arrive without them. */
+/** "este año", "el año pasado", "hace siete años": the server's own words for a year, for items that arrive without them. */
 export function agoWords(year: number, nowYear: number): string {
-  const n = nowYear - year;
-  if (n <= 0) return 'this year';
-  if (n === 1) return 'last year';
-  return `${WORDS[n] ?? n} years ago`;
+  return yearsAgoWords(nowYear - year);
 }
 
 /** "Nora", "Nora and Eli", "Sam, Nora and Eli", "Sam, Nora, Eli and 2 more". */
@@ -53,10 +45,10 @@ export function formatAsOf(iso: string | null | undefined, now: Date = new Date(
   if (!iso) return null;
   const at = new Date(iso);
   if (Number.isNaN(at.getTime())) return null;
-  const time = at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const time = at.toLocaleTimeString(LOCALE, { hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
   const sameDay = at.getFullYear() === now.getFullYear() && at.getMonth() === now.getMonth() && at.getDate() === now.getDate();
   if (sameDay) return time;
-  return `${at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
+  return `${at.toLocaleDateString(LOCALE, { month: 'short', day: 'numeric' })}, ${time}`;
 }
 
 /**
@@ -89,7 +81,7 @@ function takenParts(takenAt: string): { y: number; m: number; d: number } | null
 export function takenDateLine(takenAt: string): string {
   const parts = takenParts(takenAt);
   if (!parts) return '';
-  return new Date(Date.UTC(parts.y, parts.m - 1, parts.d)).toLocaleDateString('en-US', {
+  return new Date(Date.UTC(parts.y, parts.m - 1, parts.d)).toLocaleDateString(LOCALE, {
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
   });
 }

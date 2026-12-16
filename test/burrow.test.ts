@@ -379,7 +379,7 @@ describe('module contract', () => {
     const db = freshDb();
     seed(db);
 
-    expect(navigation().some((n) => n.href === '/remembrall' && n.label === 'Remembrall')).toBe(true);
+    expect(navigation().some((n) => n.href === '/remembrall' && n.label === 'La Recordadora')).toBe(true);
     expect(collectExport(db).some((f) => f.path.startsWith('scriptorium/'))).toBe(true);
 
     const without = MODULES.filter((m) => m.id !== 'scriptorium');
@@ -395,7 +395,7 @@ describe('module contract', () => {
     // Admin is viewer chrome, not a registered family module.
     expect(navigation(MODULES, { admin: false }).some((n) => n.href === '/admin')).toBe(false);
     expect(navigation(MODULES, { admin: true })).toContainEqual({
-      label: 'Keeper',
+      label: 'Guardián',
       glyph: '🗝',
       href: '/admin',
       order: 95,

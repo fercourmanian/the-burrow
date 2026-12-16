@@ -38,7 +38,7 @@ export const timeOf = (minutes: number) => {
 export function clockWords(time: string): string {
   const minutes = minutesOf(time);
   const hour = Math.floor(minutes / 60);
-  return `${((hour + 11) % 12) + 1}:${String(minutes % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
+  return `${String(hour).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
 
 /** How long the wall rests each night, in words: "9 hours", "8 hours 30 minutes". */

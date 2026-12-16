@@ -56,13 +56,13 @@ describe('another day', () => {
       grocery: { needs: 2 },
       pensieve: {
         status: 'ok', asOf: '2026-11-21T09:40:00Z',
-        slides: [{ year: 2018, ago: 'eight years ago', people: [], place: null, src: '/api/panel/m/pensieve/asset/11111111-2222-3333-4444-555555555555/preview' }],
+        slides: [{ year: 2018, ago: 'hace ocho años', people: [], place: null, src: '/api/panel/m/pensieve/asset/11111111-2222-3333-4444-555555555555/preview' }],
       },
     },
   } as unknown as WallPanel;
   const SUNDAY = new Date('2026-11-22T15:00:00Z'); // 9:00 AM Sunday in the house
   // Saturday's photo is November 21's "On this day": on Sunday it is not today's either.
-  const YESTERDAY = ['Soccer games', 'Feed the dogs', 'All done!', 'Acts 16', 'Who came by night?', 'has read today', '11111111-2222-3333-4444-555555555555', 'On this day, 2018', 'eight years ago'];
+  const YESTERDAY = ['Soccer games', 'Feed the dogs', 'All done!', 'Acts 16', 'Who came by night?', 'has read today', '11111111-2222-3333-4444-555555555555', 'On this day, 2018', 'hace ocho años'];
   const home = (panel: WallPanel | null, now: Date) => renderToStaticMarkup(createElement(HomeBoard, {
     panel, now, lost: null,
     music: { busy: false, problem: '', onMedia: () => {} },

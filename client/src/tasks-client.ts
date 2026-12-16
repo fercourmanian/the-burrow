@@ -2,6 +2,7 @@ import type { SavedTask, TaskInput, TaskItem, TaskPart, TasksToday } from './api
 import { pictureFor } from '../../shared/tasks-pictures.ts';
 import { validateRule, type TaskRule } from '../../shared/tasks-words.ts';
 import { documentRetired, onRetired } from './kept.ts';
+import { LOCALE } from '../../shared/locale.ts';
 
 /** Smooth pass round 3 (A5): the voice a task speaker owns is released the moment the document retires, so nothing
  *  keeps playing behind the neutral screen. A speaker is listed only while it holds a player or a fetch. */
@@ -50,11 +51,11 @@ export function taskSections(today: TasksToday) {
   return {next:open[0],todo:open.slice(1),done:today.items.filter(item=>item.done)};
 }
 export function taskWeekday(day:string,short=false):string {
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US',{timeZone:'UTC',weekday:short?'short':'long'});
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(LOCALE,{timeZone:'UTC',weekday:short?'short':'long'});
 }
 /** Calendar labels only. Due days, order, turns and streaks always come from the server. */
 export function taskDayLabel(day: string, short=false): string {
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US',{timeZone:'UTC',weekday:short?'short':'long',month:short?undefined:'long',day:'numeric'});
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(LOCALE,{timeZone:'UTC',weekday:short?'short':'long',month:short?undefined:'long',day:'numeric'});
 }
 export function taskDraft(user: string, saved?: SavedTask) {
   return {name:saved?.name??'',picture:saved?.picture??'',parts:saved?.parts??0,

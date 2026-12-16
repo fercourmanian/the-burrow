@@ -58,11 +58,11 @@ export function navigation(
     ...visibleModules.filter(m => !m.parentsOnly || viewer?.admin === true).map((m) => m.nav),
     ...(viewer?.family === false
       ? []
-      : [{ label: 'Family', glyph: '🃏', href: '/family', order: 90 }]),
+      : [{ label: 'Familia', glyph: '🃏', href: '/family', order: 90 }]),
     ...(viewer?.admin
       ? [
-          { label: 'The kitchen wall', glyph: '🖼', href: '/wall-settings', order: 79, adminOnly: true },
-          { label: 'Keeper', glyph: '🗝', href: '/admin', order: 95 },
+          { label: 'La pared de la cocina', glyph: '🖼', href: '/wall-settings', order: 79, adminOnly: true },
+          { label: 'Guardián', glyph: '🗝', href: '/admin', order: 95 },
         ]
       : []),
   ].sort((a, b) => a.order - b.order);

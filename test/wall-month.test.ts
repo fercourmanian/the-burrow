@@ -62,7 +62,7 @@ import { houseDay } from '../client/src/wall/home/header.ts';
 import type { WallPanel } from '../client/src/wall/contract.ts';
 
 const ROOT = join(import.meta.dir, '..');
-/** Saturday 21 November 2026, 2:34 PM in the house's zone (CST, UTC-6). */
+/** Saturday 21 November 2026, 14:34 in the house's zone (CST, UTC-6). */
 const NOW = Date.parse('2026-11-21T20:34:00Z');
 
 const ENV = [
@@ -279,7 +279,7 @@ const feeds = (state: CalendarFeed['state'] = 'connected', stale = false): Calen
 function clockOf(at: number): string {
   const hours = new Date(at).getUTCHours() - 6;
   const h = ((hours % 24) + 24) % 24;
-  return `${((h + 11) % 12) + 1}:${String(new Date(at).getUTCMinutes()).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+  return `${String(h).padStart(2, '0')}:${String(new Date(at).getUTCMinutes()).padStart(2, '0')}`;
 }
 
 /** A made-up timed event at a house clock time on a November day. */
@@ -392,7 +392,7 @@ describe('grid: a month of events in a Sunday-to-Saturday grid (ISC-102)', () =>
   test('grid: each event sits on its own day, timed ones as lines and all-day ones as bars', () => {
     const m = model(answer('2026-11', NOVEMBER));
     const cell = (day: string) => cells(m).find((c) => c.day === day)!;
-    expect(cell('2026-11-04').chips.map((chip) => [chip.time, chip.title])).toEqual([['1 PM', 'Sponsor call'], ['7 PM', 'Small group']]);
+    expect(cell('2026-11-04').chips.map((chip) => [chip.time, chip.title])).toEqual([['13:00', 'Sponsor call'], ['19:00', 'Small group']]);
     expect(cell('2026-11-25').chips.map((chip) => chip.title)).toEqual(['Team standup', 'Grocery run']);
     expect(cell('2026-12-01').chips.map((chip) => chip.title)).toEqual(['Piano lessons']);
     expect(cell('2026-11-05').chips).toEqual([]);
@@ -474,10 +474,10 @@ describe('day: a tap opens the day large and one tap closes it (ISC-105)', () =>
     expect(card.today).toBe(true);
     expect(card.sub).toBe('4 things · 1 on Dad\'s work calendar');
     expect(card.rows.map((row) => [row.time, row.title, row.work, row.done, row.next])).toEqual([
-      ['8:30 AM', 'Pancake breakfast', false, true, false],
-      ['10 AM', 'Edit review', true, true, false],
-      ['11 AM', 'Soccer games', false, true, false],
-      ['4 PM', 'Gingerbread houses', false, false, true],
+      ['08:30', 'Pancake breakfast', false, true, false],
+      ['10:00', 'Edit review', true, true, false],
+      ['11:00', 'Soccer games', false, true, false],
+      ['16:00', 'Gingerbread houses', false, false, true],
     ]);
     expect(dayCard('2026-11-28', answer('2026-11', NOVEMBER), null, NOW, false).rows.map((row) => [row.time, row.nth])).toEqual([['Fri–Sun', 'Day 2 of 3']]);
     expect(dayCard('2026-11-04', answer('2026-11', NOVEMBER), null, NOW, false).sub).toBe('2 things · 1 on Dad\'s work calendar · already past');
@@ -487,7 +487,7 @@ describe('day: a tap opens the day large and one tap closes it (ISC-105)', () =>
     expect(dayCard('2026-11-12', answer('2026-11', NOVEMBER), null, NOW, false).none).toBe('Nothing on the calendar this day.');
     expect(dayCard('2026-09-12', answer('2026-11', NOVEMBER), null, NOW, false).none).toBe('The wall keeps the calendar from 22 October to 20 January. This day is outside it.');
     expect(dayCard('2026-11-12', answer('2026-11', NOVEMBER, { feeds: feeds('connected', true), stale: true }), null, NOW, false).none)
-      .toBe('Not sure what is on: family calendar last checked 8:40 AM · Dad · work calendar last checked 8:40 AM.');
+      .toBe('Not sure what is on: family calendar last checked 08:40 · Dad · work calendar last checked 08:40.');
   });
 
   test('day: the card is a dialog with one CLOSE button and a scrim, each closing it in one tap', () => {
@@ -739,7 +739,7 @@ describe('marks: today, the past, several days and the two calendars, never by c
   });
 
   test('marks: today is the house day the wall\'s header names, whatever zone the read reports', () => {
-    // 9 PM on Saturday 21 November in the house is already Sunday 22 in UTC.
+    // 21:00 on Saturday 21 November in the house is already Sunday 22 in UTC.
     const late = Date.parse('2026-11-22T03:00:00Z');
     expect(houseDay(new Date(late))).toBe('2026-11-21');
     for (const zone of [ZONE, 'UTC', 'Asia/Tokyo']) {
@@ -747,12 +747,12 @@ describe('marks: today, the past, several days and the two calendars, never by c
       expect(cells(m2).filter((c) => c.today).map((c) => c.day), zone).toEqual(['2026-11-21']);
       expect(dayCard('2026-11-21', answer('2026-11', NOVEMBER, { tz: zone }), null, late, false).today, zone).toBe(true);
     }
-    // 9 PM on 30 November in the house is 1 December in UTC: the month is still November.
+    // 21:00 on 30 November in the house is 1 December in UTC: the month is still November.
     expect(thisMonthCursor(Date.parse('2026-12-01T03:00:00Z'))).toEqual(NOV);
   });
 
   test('marks: a month held from yesterday\'s read marks the new day today the moment the house day turns', async () => {
-    // Read at 11:50 PM on Saturday; the house never answers again.
+    // Read at 23:50 on Saturday; the house never answers again.
     const held = answer('2026-11', NOVEMBER, { today: '2026-11-21', now: '2026-11-22T05:50:00.000Z' });
     const turn = Date.parse('2026-11-22T06:00:00Z');
     expect(msToHouseDayTurn(Date.parse('2026-11-22T05:50:00Z'))).toBe(10 * 60_000);
@@ -827,18 +827,18 @@ describe('marks: today, the past, several days and the two calendars, never by c
   });
 
   test('marks: a timed event over several days reads its start on the first day, all day between, and its end on the last', () => {
-    // Monday 23 November at 6 PM until Wednesday 25 November at 9 AM.
+    // Monday 23 November at 18:00 until Wednesday 25 November at 09:00.
     const retreat = { ...ev('r', '2026-11-23', '18:00', 'Retreat', 'family', 39), days: ['2026-11-23', '2026-11-24', '2026-11-25'] };
-    expect(retreat.end_label).toBe('9:00 AM');
+    expect(retreat.end_label).toBe('09:00');
     const data = answer('2026-11', [retreat]);
     const chip = (day: string) => cells(model(data)).find((c) => c.day === day)!.chips.map((c) => c.time);
     const row = (day: string) => dayCard(day, data, null, NOW, false).rows.map((r) => r.time);
-    expect([chip('2026-11-23'), chip('2026-11-24'), chip('2026-11-25')]).toEqual([['6 PM'], ['All day'], ['till 9 AM']]);
-    expect([row('2026-11-23'), row('2026-11-24'), row('2026-11-25')]).toEqual([['6 PM'], ['All day'], ['till 9 AM']]);
+    expect([chip('2026-11-23'), chip('2026-11-24'), chip('2026-11-25')]).toEqual([['18:00'], ['All day'], ['till 09:00']]);
+    expect([row('2026-11-23'), row('2026-11-24'), row('2026-11-25')]).toEqual([['18:00'], ['All day'], ['till 09:00']]);
   });
 
   test('marks: Dad\'s work carries a briefcase on its lines, the DAD mark on its bars, and the key says so in words', () => {
-    expect(html).toMatch(/<div class="wall-month-chip is-work" data-month-chip=""><span><time>1 PM<\/time><svg class="wall-month-case"[^>]*role="img"[^>]*aria-label="Dad&#x27;s work"/);
+    expect(html).toMatch(/<div class="wall-month-chip is-work" data-month-chip=""><span><time>13:00<\/time><svg class="wall-month-case"[^>]*role="img"[^>]*aria-label="Dad&#x27;s work"/);
     expect(html).toContain('Dad’s work</span>');
     expect(html).toContain('>Family</span>');
     expect(html).toContain('All day, or several days');
@@ -933,7 +933,7 @@ describe('fit: what a tile lists is measured, then "+N more" (ISC-103)', () => {
     expect(one.lanes).toBe(1);
     expect(one.bars.map((b) => [b.title, b.lane])).toEqual([[`${long} again`, 0]]);
     const day = (w: typeof week, d: string) => w.days.find((c) => c.day === d)!;
-    expect(day(one, '2027-01-14').chips.map((c) => [c.time, c.title, c.work])).toEqual([['All day', long, false], ['5 PM', 'Piano lessons', false]]);
+    expect(day(one, '2027-01-14').chips.map((c) => [c.time, c.title, c.work])).toEqual([['All day', long, false], ['17:00', 'Piano lessons', false]]);
     expect(day(one, '2027-01-14').listRow).toBe(1);
     expect(day(one, '2027-01-13').chips).toEqual([]);
     drawnOrCounted(one);
@@ -961,10 +961,10 @@ describe('state: a calendar the wall cannot vouch for says so, never an empty mo
     expect(blindHtml).toContain('<b>The calendar is not connected yet</b>');
     expect(blindHtml).not.toContain('wall-month-quiet');
     const stale = model(answer('2026-11', NOVEMBER, { feeds: feeds('connected', true), stale: true }));
-    expect(stale.status).toEqual({ warn: true, text: 'Family calendar last checked 8:40 AM · Dad · work calendar last checked 8:40 AM' });
+    expect(stale.status).toEqual({ warn: true, text: 'Family calendar last checked 08:40 · Dad · work calendar last checked 08:40' });
     expect(stale.blind).toBeNull();
     const fresh = model(answer('2026-11', NOVEMBER));
-    expect(fresh.status).toEqual({ warn: false, text: 'Both calendars up to date · 2:31 PM' });
+    expect(fresh.status).toEqual({ warn: false, text: 'Both calendars up to date · 14:31' });
     expect(fresh.weeks[1]!.quiet).toBe(true);
     expect(fresh.quietWords).toBe('A quiet week: nothing on the calendar');
     expect(calendarHealth(feeds('disconnected'), ZONE).notices).toEqual(['Family calendar is not connected', 'Dad · work calendar is not connected']);
@@ -1089,7 +1089,7 @@ describe('read: the page reads again on the wall\'s cadence and survives a faile
     expect(applied).toEqual(['2026-11']);
     expect(failed).toEqual(['2026-11', '2026-11', '2026-11']);
     // A month on screen through a failure keeps its events and says so, with the time it was read.
-    expect(model(answer('2026-11', NOVEMBER), NOV, true).status).toEqual({ warn: true, text: 'Lost the house · showing November as it was at 2:34 PM' });
+    expect(model(answer('2026-11', NOVEMBER), NOV, true).status).toEqual({ warn: true, text: 'Lost the house · showing November as it was at 14:34' });
     expect(cells(model(answer('2026-11', NOVEMBER), NOV, true)).some((c) => c.chips.length > 0)).toBe(true);
     expect(model(null, NOV, true).status).toEqual({ warn: true, text: 'Could not read November from the house · trying again' });
   });
@@ -1298,22 +1298,22 @@ test('range: an event a year or longer names both years, so it never reads as th
 });
 
 test('range: a timed event a week or longer names both its dates on its tile and in the open day, keeping its start and end times (ISC-199)', () => {
-  // Wednesday 25 November at 6 PM until Thursday 3 December at 9 AM.
+  // Wednesday 25 November at 18:00 until Thursday 3 December at 09:00.
   const days = Array.from({ length: 9 }, (_, i) => addDays('2026-11-25', i));
   const camp = { ...ev('camp', '2026-11-25', '18:00', 'Camp', 'family', 207), days };
-  expect(camp.end_label).toBe('9:00 AM');
+  expect(camp.end_label).toBe('09:00');
   const data = answer('2026-11', [camp]);
   const chip = (day: string) => cells(model(data)).find((c) => c.day === day)!.chips.map((c) => [c.time, c.dates]);
   expect([chip('2026-11-25'), chip('2026-11-29'), chip('2026-12-03')]).toEqual([
-    [['6 PM', '25 Nov–3 Dec']], [['25 Nov–3 Dec', null]], [['till 9 AM', '25 Nov–3 Dec']],
+    [['18:00', '25 Nov–3 Dec']], [['25 Nov–3 Dec', null]], [['till 09:00', '25 Nov–3 Dec']],
   ]);
   const row = (day: string) => dayCard(day, data, null, NOW, false).rows.map((r) => [r.time, r.nth, r.span]);
   expect([row('2026-11-25'), row('2026-11-29'), row('2026-12-03')]).toEqual([
-    [['6 PM', 'Day 1 of 9', '25 Nov–3 Dec']], [['All day', 'Day 5 of 9', '25 Nov–3 Dec']], [['till 9 AM', 'Day 9 of 9', '25 Nov–3 Dec']],
+    [['18:00', 'Day 1 of 9', '25 Nov–3 Dec']], [['All day', 'Day 5 of 9', '25 Nov–3 Dec']], [['till 09:00', 'Day 9 of 9', '25 Nov–3 Dec']],
   ]);
   // The tile and the card draw the dates beside the day's own time, and the card keeps them when the event is next up.
   const tile = renderToStaticMarkup(createElement(WallMonth, { model: model(data), data, kept: null, failed: false, now: NOW, visible: false }));
-  expect(tile).toContain('<div class="wall-month-chip has-dates" data-month-chip=""><span><time>6 PM</time> <time class="wall-month-dates">25 Nov–3 Dec</time> Camp</span>');
+  expect(tile).toContain('<div class="wall-month-chip has-dates" data-month-chip=""><span><time>18:00</time> <time class="wall-month-dates">25 Nov–3 Dec</time> Camp</span>');
   expect(tile).toContain('<time>25 Nov–3 Dec</time>Camp');
   const first = dayCard('2026-11-25', data, null, Date.parse('2026-11-25T18:00:00Z'), false);
   expect(first.rows[0]!.next).toBe(true);
@@ -1328,7 +1328,7 @@ test('range: a timed event a week or longer names both its dates on its tile and
   // Shorter than a week, a timed event reads exactly as before: no dates anywhere.
   const short = { ...ev('r', '2026-11-23', '18:00', 'Retreat', 'family', 39), days: ['2026-11-23', '2026-11-24', '2026-11-25'] };
   const shortData = answer('2026-11', [short]);
-  expect(cells(model(shortData)).filter((c) => c.chips.length).map((c) => [c.chips[0]!.time, c.chips[0]!.dates])).toEqual([['6 PM', null], ['All day', null], ['till 9 AM', null]]);
+  expect(cells(model(shortData)).filter((c) => c.chips.length).map((c) => [c.chips[0]!.time, c.chips[0]!.dates])).toEqual([['18:00', null], ['All day', null], ['till 09:00', null]]);
   expect(dayCard('2026-11-24', shortData, null, NOW, false).rows.map((r) => [r.time, r.nth, r.span])).toEqual([['All day', 'Day 2 of 3', null]]);
 });
 

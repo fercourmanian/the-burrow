@@ -18,7 +18,7 @@ export function musicPerson(ctx: Ctx): string {
   return id;
 }
 export const music: BurrowModule = {
-  id: 'music', title: 'Music', nav: { label: 'Music', glyph: '♫', href: '/music', order: 61 }, migrations,
+  id: 'music', title: 'Music', nav: { label: 'Música', glyph: '♫', href: '/music', order: 61 }, migrations,
   routes: [
     { method: 'GET', path: '/search', scope: 'music:read', handler: async ctx => {
       const { sections, message } = await searchCatalogue(musicPerson(ctx), ctx.url.searchParams.get('q') ?? '', ctx.req.signal); return { sections, message };

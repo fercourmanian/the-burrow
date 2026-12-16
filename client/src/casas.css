@@ -84,3 +84,4 @@
 :root[data-theme="base"] .subline { letter-spacing: .1em; font-weight: 700; font-size: 12px; }
 :root[data-theme="base"] .rule { display: none; }
 :root[data-theme="base"] .side .wordmark .drop { color: var(--house-yellow); }
+:root[data-theme="base"] .side .wordmark { font-size: 24px; }

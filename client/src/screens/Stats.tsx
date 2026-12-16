@@ -4,6 +4,7 @@ import { readSince, saveLanded } from '../draft.ts';
 import { kept } from '../kept.ts';
 import { Masthead, plural } from '../ui.tsx';
 import { GuidedSettings } from '../GuidedSettings.tsx';
+import { LOCALE } from '../../../shared/locale.ts';
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -113,7 +114,7 @@ export function Stats({ me }: { me: Person }) {
           </div>
           <div className="stats-axis" aria-label="Forecast dates">
             {[forecast[0], forecast[Math.floor(forecast.length / 2)], forecast.at(-1)].filter((f) => f !== undefined).map((f, i) => (
-              <time key={`${f.day}-${i}`} dateTime={f.day}>{new Date(`${f.day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</time>
+              <time key={`${f.day}-${i}`} dateTime={f.day}>{new Date(`${f.day}T12:00:00Z`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' })}</time>
             ))}
           </div>
           <div className="row stats-legend">

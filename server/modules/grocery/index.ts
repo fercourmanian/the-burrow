@@ -406,7 +406,7 @@ function restoreGrocery(db: DB, files: readonly ExportFile[], people: RestorePeo
 export const grocery: BurrowModule = {
   id: 'grocery',
   title: 'Groceries',
-  nav: { label: 'Groceries', glyph: '🧺', href: '/grocery', order: 74 },
+  nav: { label: 'Compras', glyph: '🧺', href: '/grocery', order: 74 },
   migrations: [
     {
       name: 'grocery/001_schema.sql',

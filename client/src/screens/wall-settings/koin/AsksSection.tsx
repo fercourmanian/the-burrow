@@ -13,10 +13,11 @@ import { houseTimeZone } from '../../../wall/home/header.ts';
 import type { WallSettingsSectionProps } from '../sections.ts';
 import { KoinHead, KoinWaiting, useKoinFamily } from './KoinParts.tsx';
 import { answeredWords, answerReplyWords, koinWords, sendAnswer, sendFailureWords, type KoinFamily } from './koin-client.ts';
+import { LOCALE } from '../../../../../shared/locale.ts';
 
 export const READY: boolean = true;
 
-const time = (at: string) => new Date(at).toLocaleTimeString('en-US', { timeZone: houseTimeZone(), hour: 'numeric', minute: '2-digit' });
+const time = (at: string) => new Date(at).toLocaleTimeString(LOCALE, { timeZone: houseTimeZone(), hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
 
 export function AsksView({ asks, saving, message, onAnswer }: { asks: KoinFamily['asks']; saving: number | null; message: string; onAnswer: (seq: number, yes: boolean) => void }) {
   return (

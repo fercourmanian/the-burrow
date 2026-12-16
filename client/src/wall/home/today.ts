@@ -1,5 +1,6 @@
 import type { CalendarDayView, CalendarEvent, CalendarFeed } from '../../api.ts';
 import { HOUSE_TZ, houseDay } from './header.ts';
+import { LOCALE } from '../../../../shared/locale.ts';
 
 /**
  * Which of today's events the wall's Today card shows, and what it says about
@@ -54,7 +55,7 @@ export const TODAY_NOTICES_PAD_PX = 8;
 /** The card's height less its padding and its label: 400 - 2 x 26 - 26. */
 export const TODAY_BUDGET = 322;
 
-const CLOCK = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, hour: 'numeric', minute: '2-digit' });
+const CLOCK = new Intl.DateTimeFormat(LOCALE, { timeZone: HOUSE_TZ, hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
 
 function instant(value: string | null): number | null {
   if (!value) return null;

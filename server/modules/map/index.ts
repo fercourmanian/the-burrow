@@ -1587,7 +1587,7 @@ export const map: BurrowModule = {
   id: 'map',
   title: "The Marauder's Map",
   nav: {
-    label: "Marauder's Map",
+    label: 'Mapa del Merodeador',
     glyph: '🗺',
     href: '/map',
     order: 60,

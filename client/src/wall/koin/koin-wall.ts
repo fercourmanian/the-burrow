@@ -8,6 +8,7 @@ import type { TasksKoinBoard } from '../../api.ts';
 import { taskPicture } from '../../../../shared/tasks-pictures.ts';
 import { houseTimeZone } from '../home/header.ts';
 import { KIT, type KitLists, type KitPlace } from '../kit/kit.ts';
+import { LOCALE, capitalise } from '../../../../shared/locale.ts';
 
 /**
  * The kit picture a task draws: what its stored picture draws on every list (shared/tasks-pictures.ts
@@ -89,17 +90,17 @@ export function noticeWords(notice: KoinNotice | null): string | null {
 
 /** The time a row was written, as the kitchen reads it ("3:51 PM"), in the family's time. */
 export function storyTime(at: string): string {
-  return new Date(at).toLocaleTimeString('en-US', { timeZone: houseTimeZone(), hour: 'numeric', minute: '2-digit' });
+  return new Date(at).toLocaleTimeString(LOCALE, { timeZone: houseTimeZone(), hourCycle: 'h23', hour: 'numeric', minute: '2-digit' });
 }
 
 /** A day heading: "Today", "Yesterday", or the weekday, then the date. */
 export function storyDay(day: string, today: string): string {
   const date = new Date(`${day}T12:00:00Z`);
-  const words = date.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+  const words = date.toLocaleDateString(LOCALE, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
   const yesterday = new Date(`${today}T12:00:00Z`); yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-  if (day === today) return `Today · ${words}`;
-  if (day === yesterday.toISOString().slice(0, 10)) return `Yesterday · ${words}`;
-  return words;
+  if (day === today) return `Hoy · ${words}`;
+  if (day === yesterday.toISOString().slice(0, 10)) return `Ayer · ${words}`;
+  return capitalise(words);
 }
 
 // ---------- the shop behind her PIN (release G4: ISC-82, ISC-83, ISC-84, ISC-122, ISC-126) ----------

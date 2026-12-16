@@ -462,7 +462,7 @@ export function App() {
     </HomeDoor>
   );
   const screenKey = `${me.id}|${impersonating?.real.id ?? '-'}|${impersonating?.as.id ?? '-'}|${me.role}|${screenGen}`;
-  const houseName = branding?.houseName ?? 'The Burrow';
+  const houseName = branding?.houseName ?? 'La Madriguera';
 
   return (
     <div className="app">
@@ -473,7 +473,7 @@ export function App() {
       <div className="shell">
         <aside className="side desk-only">
           <p className="wordmark">
-            {houseName === 'The Burrow' ? <>The <span className="drop">Burrow</span></> : houseName}
+            {houseName === 'La Madriguera' ? <>La <span className="drop">Madriguera</span></> : houseName === 'The Burrow' ? <>The <span className="drop">Burrow</span></> : houseName}
           </p>
           <nav aria-label={houseName} ref={sideDoors}>
             {navGroups.map((group) => (
@@ -664,7 +664,7 @@ export function MobileNavigation({
           onClick={() => onOpenChange(!open)}
         >
           <Icon name="menu" className="i ico" />
-          <span className="nm">More</span>
+          <span className="nm">Más</span>
         </button>
       </nav>
 
