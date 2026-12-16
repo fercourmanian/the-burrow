@@ -1530,6 +1530,12 @@ describe('review read 2, disproved: her answer is fitted in the face it is drawn
     }
     expect(source('client/index.html')).not.toContain('@font-face');
     expect(source('design/tokens.css')).not.toContain('@font-face');
-    expect(source('design/tokens.css')).toContain("--wall-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;");
+    // Las Cuatro Casas (2026-12-16): the one face the client brings is Nunito, bundled from
+    // @fontsource-variable (no network), and the first render waits for it to load, so the
+    // wall still fits every word in the face it is drawn in from the first layout.
+    expect(source('design/tokens.css')).toContain("--wall-serif: 'Nunito Variable',");
+    const main = source('client/src/main.tsx');
+    expect(main).toContain("import '@fontsource-variable/nunito/wght.css';");
+    expect(main).toMatch(/faceReady\(\)\.then\(\(\) => root\.render\(/);
   });
 });

@@ -3,11 +3,13 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { documentRetired, onRetired, takeDown, watchDocument } from './kept.ts';
 import { personActed } from './kept.ts';
+import '@fontsource-variable/nunito/wght.css';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';
 import './family-shell.css';
 import './burrow-dropdown.css';
+import './casas.css';
 
 // The theme is the server's: `index.html` arrives with the house season stamped
 // on <html data-theme>, and the session or the wall payload repaints it
@@ -65,8 +67,19 @@ function neutralScreen(reload: () => void): HTMLElement {
   return screen;
 }
 
-root.render(
+// Las Cuatro Casas draws in Nunito, bundled with the client (no network fetch).
+// The wall fits words to the face they are drawn in, so the first render waits
+// for the face to be loaded: it is local, so this is milliseconds, and it is
+// capped so a missing file can never hold the page.
+const FACE_WAIT_MS = 1200;
+function faceReady(): Promise<unknown> {
+  if (typeof document === 'undefined' || !document.fonts?.load) return Promise.resolve();
+  const loads = ['500 20px "Nunito Variable"', '800 20px "Nunito Variable"'].map((f) => document.fonts.load(f));
+  return Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, FACE_WAIT_MS))]).catch(() => undefined);
+}
+
+void faceReady().then(() => root.render(
   <StrictMode>
     <App />
   </StrictMode>,
-);
+));

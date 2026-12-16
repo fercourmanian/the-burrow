@@ -1,0 +1,86 @@
+/* ============================================================
+   LAS CUATRO CASAS — the everyday look (2026-12-16).
+   Loaded last, and every rule is scoped to the base theme, so the seasonal
+   themes keep the Illuminated look until they are redrawn. Colours are
+   tokens only (design/tokens.css); this file changes shape, weight and fill.
+   ============================================================ */
+
+:root[data-theme="base"] body,
+:root:not([data-theme]) body { font-weight: 500; }
+
+:root[data-theme="base"] :is(h1, h2, h3, h4, b, strong) { font-weight: 800; }
+:root[data-theme="base"] h1 { letter-spacing: -.01em; }
+
+/* the woven wallpaper reads as noise on a light ground */
+:root[data-theme="base"] .weave { opacity: .35; }
+
+/* ---------- the desk menu: a house-blue column ---------- */
+:root[data-theme="base"] .side {
+  --bg-2: var(--house-blue);
+  --on-bg: var(--on-house);
+  --on-bg-2: var(--on-house);
+  --on-bg-3: var(--on-house-2);
+  --on-accent: var(--house-yellow);
+  --line: var(--house-veil);
+  --line-soft: var(--house-veil);
+  border-right: 0;
+  border-radius: 0 28px 28px 0;
+  font-weight: 700;
+}
+
+/* ---------- the kitchen wall ---------- */
+:root[data-theme="base"] .wall-word {
+  background: none; color: var(--ink); -webkit-text-fill-color: var(--ink);
+  letter-spacing: .02em; font-weight: 900;
+}
+:root[data-theme="base"] .wall-word small { letter-spacing: .12em; font-weight: 700; }
+:root[data-theme="base"] .wall-header::after { display: none; }
+:root[data-theme="base"] .wall-clock { font-weight: 900; letter-spacing: -.02em; }
+:root[data-theme="base"] .wall-date { font-weight: 700; }
+
+:root[data-theme="base"] .wall-card {
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+:root[data-theme="base"] .wall-card::before { display: none; }
+:root[data-theme="base"] .wall-label { letter-spacing: .08em; font-weight: 800; color: var(--ink-2); }
+
+/* the dock: one house colour per door */
+:root[data-theme="base"] .wall-door,
+:root[data-theme="base"] .wall-pat-door {
+  border: 0; border-radius: 32px;
+  color: var(--on-house);
+  box-shadow: 0 8px 0 var(--house-lip);
+}
+:root[data-theme="base"] .wall-door-slot:nth-child(1) .wall-door { background: var(--house-blue); }
+:root[data-theme="base"] .wall-door-slot:nth-child(2) .wall-door { background: var(--house-red); }
+:root[data-theme="base"] .wall-door-slot:nth-child(4) .wall-door { background: var(--house-yellow); color: var(--ink); }
+:root[data-theme="base"] .wall-pat-door { background: var(--house-green); }
+:root[data-theme="base"] .wall-door svg { stroke: currentColor; }
+:root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) b { letter-spacing: .02em; font-weight: 900; }
+:root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) > span { color: inherit; opacity: .88; font-weight: 700; }
+
+/* the open door in the menu: a white pill with blue ink */
+:root[data-theme="base"] .side nav a.on { background-color: var(--surface); color: var(--house-blue); border-color: transparent; }
+:root[data-theme="base"] .side nav a.on svg.ico { color: var(--house-blue); }
+
+/* the printed cards' inner keyline belongs to the Illuminated look */
+:root[data-theme="base"] :is(.home-next, .zm, .wall-month-sheet, .wall-week-fail, .wall-week-sheet, .wall-ts-sheet, .wall-kit-pad)::before { display: none; }
+
+/* Pat's door: house green, white words */
+:root[data-theme="base"] .wall-pat-button {
+  border: 0; border-radius: 32px; background: var(--house-green); color: var(--on-house);
+  box-shadow: 0 8px 0 var(--house-lip);
+}
+:root[data-theme="base"] .wall-pat-door-words b { letter-spacing: .02em; font-weight: 900; }
+:root[data-theme="base"] .wall-pat-door-words span { color: var(--on-house-2); font-weight: 700; }
+
+/* the timer pill sits on the ground as a white chip */
+:root[data-theme="base"] .wall-timer-pill { background: var(--surface); box-shadow: var(--shadow-sm); border-color: transparent; }
+
+/* page titles: a heavy rounded word in sentence case, not letterspaced caps */
+:root[data-theme="base"] .wordmark { font-weight: 900; font-size: 30px; letter-spacing: -.01em; text-transform: none; }
+:root[data-theme="base"] .wordmark .drop { color: var(--accent); }
+:root[data-theme="base"] .subline { letter-spacing: .1em; font-weight: 700; font-size: 12px; }
+:root[data-theme="base"] .rule { display: none; }
+:root[data-theme="base"] .side .wordmark .drop { color: var(--house-yellow); }

@@ -89,6 +89,12 @@ Whenever a human asks for a new screen, a new wall card, or a visual layout rede
 
 ---
 
+### Las Cuatro Casas (everyday look, 2026-12-16)
+
+- The `base` theme is now **Las Cuatro Casas**: a light lavender ground, white cards and the four house colours (`--house-red`, `--house-yellow`, `--house-blue`, `--house-green`, each with a `-soft` tint). Because the ground is light, the `--on-*` scale is **dark** ink in `base`; the two-scale rule below still applies.
+- Shape and weight for the new look live in `client/src/casas.css`, loaded last and scoped to `:root[data-theme="base"]`, so the seasonal themes keep the Illuminated look until they are redrawn.
+- The client draws in **Nunito** (`@fontsource-variable/nunito`, bundled by Vite, no network fetch). `client/src/main.tsx` waits for the face to load before the first render (capped at 1.2 s), because the wall fits words to the face they are drawn in. The Marauder's Map keeps its inked serif through `--map-serif`.
+
 ## 5. CSS & React Traps That Have Actually Bitten
 
 Read these carefully before writing a single line of CSS or React in `client/src/`:

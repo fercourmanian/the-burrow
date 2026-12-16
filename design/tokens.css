@@ -1,6 +1,7 @@
 /* ============================================================
    THE BURROW — design tokens
-   Direction 2 · ILLUMINATED — chosen by Alex 2026-07-26.
+   Everyday look: LAS CUATRO CASAS (2026-12-16), replacing Direction 2 ·
+   ILLUMINATED (2026-07-26). The seasonal themes below still carry the old look.
    Directions 1, 3 and 4 are kept in design/spike.html for reference only;
    this file is the single source of truth for the build.
 
@@ -43,17 +44,19 @@
   --side-width: 236px;
   --frame-width: 1040px;
 
-  --radius: 4px;
-  --radius-sm: 3px;
+  --radius: 18px;
+  --radius-sm: 12px;
   --radius-pill: 999px;
   --border: 2px;
 
   /* Palatino-family serif. Every device in this house is Apple, so this
      resolves to Iowan Old Style and needs no web font — which keeps the
      app renderable with zero external fetches. */
-  --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  --body:    'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --track: .26em;   /* letterspacing for caps labels */
+  --display: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --body:    'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --track: .08em;   /* letterspacing for caps labels */
+  /* The Marauder's Map keeps its inked serif: it is a parchment in the story, not chrome. */
+  --map-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
   /* The hand a child writes in — Owlery letter content only. Ships on every
      Apple device in the house; zero external fetches, same reasoning as Iowan. */
@@ -84,7 +87,7 @@
      look follows the season through the theme tokens it reads, and these
      only carry the approved mockup's fixed light, shade and Pat's glow.
      The wall draws in one stack: P052 is the Palatino-style face the Pi has. */
-  --wall-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --wall-serif: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   --wall-foil:    #ffe9a6;               /* the gold foil's bright stop on THE BURROW */
   --wall-speck-1: rgba(255,255,255,.10); /* the ground's flecks, and the doors' top light */
   --wall-speck-2: rgba(255,255,255,.07);
@@ -140,66 +143,95 @@
   --map-ink-fine: #6a4528;                 /* furniture and fine detail; decoration, never text */
 }
 
-/* ---------------- BASE ---------------- */
+/* ---------------- BASE · LAS CUATRO CASAS ----------------
+   Chosen 2026-12-16 for a family with children: a light lavender ground,
+   white cards, and the four house colours (red, yellow, blue, green).
+   The ground is LIGHT here, so the --on-* scale is dark ink; the split
+   between the two scales still holds and still matters. */
 :root[data-theme="base"],
 :root:not([data-theme]) {
+  /* the four houses, for people, doors and tiles */
+  --house-red:    #d93b32;
+  --house-yellow: #f5b700;
+  --house-blue:   #2f6fe4;
+  --house-green:  #128350;
+  --house-red-soft:    #ffe0dd;
+  --house-yellow-soft: #fff3c2;
+  --house-blue-soft:   #dce7ff;
+  --house-green-soft:  #d5f3e3;
+
+  --on-house:     #ffffff;   /* ink on a red, blue or green house fill */
+  --on-house-2:   rgba(255,255,255,.86);
+  --house-veil:   rgba(255,255,255,.20);  /* an icon's tile on a house fill */
+  --house-lip:    rgba(0,0,0,.14);        /* the pressed lip under a filled door or button */
+
+  /* the wall's fixed light and shade, re-cut for a light ground */
+  --wall-foil:    #2f6fe4;
+  --wall-speck-1: rgba(255,255,255,.0);
+  --wall-speck-2: rgba(47,111,228,.06);
+  --wall-speck-3: rgba(47,111,228,.05);
+  --wall-shade-1: rgba(29,33,71,.05);
+  --wall-shade-2: rgba(29,33,71,.18);
+  --wall-shade-3: rgba(29,33,71,.06);
+  --wall-shade-4: rgba(29,33,71,.04);
+  --pat-door-1:    #1fa365;
+  --pat-door-2:    #17905a;
+  --pat-door-line: rgba(255,255,255,.0);
+  --pat-scrim:     rgba(29,33,71,.20);
+
   /* ground */
-  --bg:         #0d3b39;   /* deep teal — the page */
-  --bg-2:       #0a302e;
+  --bg:         #eef0ff;   /* lavender — the page */
+  --bg-2:       #e0e4ff;
 
   /* card surfaces */
-  --surface:    #f8f0de;   /* cream — the printed card */
-  --surface-2:  #f0e4c9;
-  --surface-3:  #e6d5b2;
+  --surface:    #ffffff;
+  --surface-2:  #f6f7ff;
+  --surface-3:  #e9ecfb;
 
   /* rules and keylines */
-  --line:       #c9a227;   /* gold */
-  --line-soft:  #d9c48f;
+  --line:       #d3d8f3;
+  --line-soft:  #e6e9f8;
 
   /* ink ON A CARD */
-  --ink:        #1c2a29;
-  --ink-2:      #5c5340;
-  --ink-3:      #7a6f56;   /* decoration only, never text */
+  --ink:        #1d2147;
+  --ink-2:      #4f5584;
+  --ink-3:      #8a8fb5;   /* decoration only, never text */
 
   /* ink ON THE GROUND */
-  --on-bg:      #f8f0de;
-  --on-bg-2:    #dcc99a;
-  --on-bg-3:    #b7a679;
-  --on-accent:  #e8b93f;   /* accent legible on the ground */
-  --on-ok:      #8fd0a8;   /* success legible on the ground */
+  --on-bg:      #1d2147;
+  --on-bg-2:    #4f5584;
+  --on-bg-3:    #575d8f;
+  --on-accent:  #c2302a;   /* accent legible on the ground */
+  --on-ok:      #127a4b;   /* success legible on the ground */
 
   /* accents */
-  --accent:     #8e2b2b;   /* oxblood — actions, counts, CTA */
-  --accent-ink: #8e2b2b;   /* accent TEXT on cream, including surface-3 */
-  --accent-2:   #0f4c4a;   /* deep teal — success, secondary */
-  --gold:       #b8912a;
-  --gold-ink:   #735614;   /* readable on the deepest cream */
-  --disabled-bg: #e6d5b2;
-  --disabled-ink: #5c5340;
-  --disabled-line: #735614;
+  --accent:     #d93b32;   /* house red: actions, counts, CTA */
+  --accent-ink: #b52a22;   /* accent TEXT on a card, including surface-3 */
+  --accent-2:   #128350;   /* house green: success, secondary */
+  --gold:       #f5b700;
+  --gold-ink:   #8a6400;   /* readable on the deepest card */
+  --disabled-bg: #e9ecfb;
+  --disabled-ink: #5d6290;
+  --disabled-line: #b9bedf;
 
-  /* The Calendar — one hue per feed, in BOTH ink scales.
-     --cal-*    the feed's ink ON A CARD (a day cell, the day detail)
-     --on-cal-* the same feed's ink ON THE GROUND (the legend, the masthead)
-     family is derived from --accent-2 / --on-ok, work from --accent / --on-accent. */
-  --cal-family:    #0f4c4a;
-  --cal-work:      #8e2b2b;
-  --cal-today:     #8e2b2b;
-  --on-cal-family: #8fd0a8;
-  --on-cal-work:   #e8b93f;
-  --on-cal-today:  #e8b93f;
+  /* The Calendar — one hue per feed, in BOTH ink scales. */
+  --cal-family:    #127a4b;
+  --cal-work:      #2457c0;
+  --cal-today:     #b52a22;
+  --on-cal-family: #127a4b;
+  --on-cal-work:   #2457c0;
+  --on-cal-today:  #c2302a;
 
-  --glow:       rgba(201,162,39,.22);
-  --glow-2:     rgba(142,43,43,.18);
-  /* The page behind a pop-up: --bg at .78, the More sheet's backdrop as one colour. */
-  --backdrop:   rgba(13,59,57,.78);
-  --shadow:     5px 5px 0 rgba(12,44,42,.45);
-  --shadow-sm:  2px 2px 0 rgba(12,44,42,.45);
+  --glow:       rgba(47,111,228,.14);
+  --glow-2:     rgba(217,59,50,.12);
+  --backdrop:   rgba(29,33,71,.45);
+  --shadow:     0 6px 0 -1px rgba(29,33,71,.07), 0 16px 32px -14px rgba(29,33,71,.30);
+  --shadow-sm:  0 3px 0 rgba(29,33,71,.08), 0 6px 14px -8px rgba(29,33,71,.25);
 
   /* Marauder's Map */
-  --candle:      #e8b93f;
-  --candle-halo: rgba(232,185,63,.28);
-  --wash:        rgba(232,185,63,.16);
+  --candle:      #f5b700;
+  --candle-halo: rgba(245,183,0,.28);
+  --wash:        rgba(245,183,0,.14);
   --parch-stain: rgba(122,111,86,.08);
 }
 
