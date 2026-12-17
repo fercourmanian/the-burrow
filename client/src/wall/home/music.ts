@@ -59,7 +59,7 @@ export function musicCard(map: MapPanelBlock | null | undefined, shown: string |
     entityId: player.entity_id,
     // A speaker with no title says which speaker and whether it plays, and invents no track.
     title: title || rooms,
-    by: player.extra?.artist?.trim() || (title ? player.display_name : state === 'playing' ? 'Playing' : 'Paused'),
+    by: player.extra?.artist?.trim() || (title ? player.display_name : state === 'playing' ? 'Sonando' : 'En pausa'),
     rooms,
     state,
   };

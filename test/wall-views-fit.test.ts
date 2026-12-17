@@ -755,7 +755,7 @@ describe('ISC-3 a pane draws nothing that carries words under the readable floor
 
   test('a heading over a picture too tall for the pane: the heading keeps reading size, so the page is not shrunk under it', () => {
     withStyleStub(() => {
-      const { view, inner } = paneOf(700, [{ tag: 'p', cls: 'label', kids: [words(40, 'The Pensieve')] }, { tag: 'img', h: 1200 }]);
+      const { view, inner } = paneOf(700, [{ tag: 'p', cls: 'label', kids: [words(40, 'El Pensadero')] }, { tag: 'img', h: 1200 }]);
       const photo = inner.querySelectorAll('img')[0]!;
       const seen = walkPane(view, inner, [photo]);
       for (const zoom of seen.zooms) expect(zoom).toBeGreaterThanOrEqual(WALL_PANE_MIN_ZOOM);
@@ -780,9 +780,9 @@ describe('ISC-2 every page shows every heading its first row sits under, at ever
   test('a pane: a subsection paged over two pages keeps the opening title and its own heading, and never shows another subsection\'s heading', () => {
     withStyleStub(() => {
       const { view, inner } = paneOf(700, [
-        { tag: 'p', cls: 'label', kids: [words(40, 'The house list')] },
+        { tag: 'p', cls: 'label', kids: [words(40, 'La lista de la casa')] },
         { cls: 'sub', kids: [{ tag: 'h3', kids: [words(40, 'Groceries')] }, ...Array.from({ length: 20 }, () => ({ cls: 'row g', h: 60 }))] },
-        { cls: 'sub', kids: [{ tag: 'h3', kids: [words(40, 'The post')] }, ...Array.from({ length: 12 }, () => ({ cls: 'row p', h: 60 }))] },
+        { cls: 'sub', kids: [{ tag: 'h3', kids: [words(40, 'El correo')] }, ...Array.from({ length: 12 }, () => ({ cls: 'row p', h: 60 }))] },
       ]);
       const title = inner.querySelectorAll('.label')[0]!;
       const [groceries, post] = inner.querySelectorAll('h3') as [FakeEl, FakeEl];

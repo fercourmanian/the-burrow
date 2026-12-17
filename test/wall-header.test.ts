@@ -52,7 +52,7 @@ describe('wall header · lost', () => {
     }
     clock += 60_000;
     await reader.read();
-    expect(houseLostLine(reader.heardAt(), opened, clock)).toBe('Lost the house · last heard 14:00');
+    expect(houseLostLine(reader.heardAt(), opened, clock)).toBe('Sin conexión con la casa · última vez a las 14:00');
     const html = renderToStaticMarkup(createElement(WallHeader, { now: new Date(clock), lost: houseLostLine(reader.heardAt(), opened, clock) }));
     expect(html).toContain('role="alert"');
     expect(html).toContain('Lost the house · last heard 14:00');

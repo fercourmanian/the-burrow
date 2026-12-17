@@ -71,7 +71,7 @@ describe('an event wears the faces its title names (ISC-12 to ISC-16)', () => {
     for (const title of ['Church', 'Pick up mom and Annie', "Dad's dentist", 'Rosemary chicken']) {
       const html = faces(title);
       expect(html, title).toContain('data-event-faces="family"');
-      expect(html, title).toContain('aria-label="The whole family"');
+      expect(html, title).toContain('aria-label="Toda la familia"');
       expect(html, title).not.toContain('data-face="letter"');
     }
     // An older server that sends no people: every event is the family's.

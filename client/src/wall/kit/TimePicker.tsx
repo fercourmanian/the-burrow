@@ -25,9 +25,9 @@ export const TIME_PICKER_BOX = { width: 1832, height: 668 } as const;
 /** How far each hour sits from the face's centre, in px: the mockup's ring of numbers. */
 export const HOUR_RADIUS = 222;
 
-const HALVES: readonly { half: DayHalf; words: string }[] = [
-  { half: 'AM', words: 'morning' },
-  { half: 'PM', words: 'afternoon, evening' },
+const HALVES: readonly { half: DayHalf; label: string; words: string }[] = [
+  { half: 'AM', label: 'Mañana', words: 'antes de las 12' },
+  { half: 'PM', label: 'Tarde', words: 'tarde y noche' },
 ];
 
 export type TimePickerProps = {
@@ -49,9 +49,9 @@ export function TimePicker({ value, onChange, lengths = LENGTHS, allDay = true }
   const off = allDay && value.allDay;
   const choice = (on: boolean, extra = '') => `wall-kit-chip${extra}${on ? ' is-on' : ''}`;
   return (
-    <div className={`wall-kit-time${off ? ' is-all-day' : ''}`} role="group" aria-label="What time">
+    <div className={`wall-kit-time${off ? ' is-all-day' : ''}`} role="group" aria-label="A qué hora">
       <div className="wall-kit-clock">
-        <span className="wall-kit-ask">Tap the hour</span>
+        <span className="wall-kit-ask">Tocá la hora</span>
         <div className="wall-kit-dial">
           <div className="wall-kit-face">
             <i className="wall-kit-hand is-hour" style={{ rotate: `${angles.hour}deg` } as CSSProperties} />
@@ -67,7 +67,7 @@ export function TimePicker({ value, onChange, lengths = LENGTHS, allDay = true }
                   style={{ left: `calc(50% + ${spot.x}px)`, top: `calc(50% + ${spot.y}px)` }}
                   data-hour={each}
                   aria-pressed={parts !== null && each === hour}
-                  aria-label={`${each} o'clock`}
+                  aria-label={`las ${each}`}
                   disabled={off}
                   onClick={() => onChange(withHour(value, each))}
                 >
@@ -79,7 +79,7 @@ export function TimePicker({ value, onChange, lengths = LENGTHS, allDay = true }
         </div>
       </div>
       <div className="wall-kit-time-mid">
-        <span className="wall-kit-ask">Minutes</span>
+        <span className="wall-kit-ask">Minutos</span>
         <div className="wall-kit-tiles">
           {QUARTERS.map((each) => (
             <button key={each} type="button" className={choice(parts !== null && each === minute, ' is-big')} data-minute={each} aria-pressed={parts !== null && each === minute} disabled={off} onClick={() => onChange(withMinute(value, each))}>
@@ -88,32 +88,32 @@ export function TimePicker({ value, onChange, lengths = LENGTHS, allDay = true }
             </button>
           ))}
         </div>
-        <span className="wall-kit-ask">AM or PM</span>
+        <span className="wall-kit-ask">¿Mañana o tarde?</span>
         <div className="wall-kit-tiles">
           {HALVES.map((each) => (
             <button key={each.half} type="button" className={choice(parts !== null && each.half === half, ' is-big')} data-half={each.half} aria-pressed={parts !== null && each.half === half} disabled={off} onClick={() => onChange(withHalf(value, each.half))}>
               {parts !== null && each.half === half ? <KitIcon name="tick" /> : null}
-              <span>{each.half}<small>{each.words}</small></span>
+              <span>{each.label}<small>{each.words}</small></span>
             </button>
           ))}
         </div>
         <p className="wall-kit-time-words" aria-live="polite">
-          {off ? 'All day: the clock is not needed.' : !validStart ? '' : lengths.length ? `${timeWords({ ...value, allDay: false })} · ${lengthWords(value.length)}` : `Starts ${clockWords(value.start)}`}
+          {off ? 'Todo el día: no hace falta el reloj.' : !validStart ? '' : lengths.length ? `${timeWords({ ...value, allDay: false })} · ${lengthWords(value.length)}` : `Empieza a las ${clockWords(value.start)}`}
         </p>
       </div>
       <div className="wall-kit-time-side">
         {allDay ? (
           <>
-            <span className="wall-kit-ask">Or</span>
+            <span className="wall-kit-ask">O</span>
             <button type="button" className={`wall-kit-all-day${off ? ' is-on' : ''}`} aria-pressed={off} onClick={() => onChange({ ...value, allDay: !off })}>
               <i className="wall-kit-box">{off ? <KitIcon name="tick" /> : null}</i>
-              <span><b>All day</b><small>{off ? 'on: a band across the top of the day' : 'no time: a band across the top of the day'}</small></span>
+              <span><b>Todo el día</b><small>{off ? 'activado: una franja arriba del día' : 'sin hora: una franja arriba del día'}</small></span>
             </button>
           </>
         ) : null}
         {lengths.length ? (
           <>
-            <span className="wall-kit-ask">How long</span>
+            <span className="wall-kit-ask">Cuánto dura</span>
             <div className="wall-kit-lengths">
               {lengths.map((each) => (
                 <button key={each} type="button" className={choice(each === value.length)} data-length={each} aria-pressed={each === value.length} disabled={off} onClick={() => onChange({ ...value, length: each })}>

@@ -23,7 +23,7 @@ const BLOCK: PensievePanelBlock = {
 
 describe('wall photo · caption', () => {
   test('a slide shows with its year and how long ago', () => {
-    expect(photoCard(BLOCK, 0)).toMatchObject({ kind: 'photo', src: '/api/panel/m/pensieve/a', caption: 'On this day, 2018', ago: 'hace ocho años' });
+    expect(photoCard(BLOCK, 0)).toMatchObject({ kind: 'photo', src: '/api/panel/m/pensieve/a', caption: 'Un día como hoy, 2018', ago: 'hace ocho años' });
     const html = renderToStaticMarkup(createElement(PhotoCard, { block: BLOCK, index: 0 }));
     expect(html).toContain('data-wall-card="photo"');
     expect(html).toContain('On this day, 2018');
@@ -56,7 +56,7 @@ describe('wall photo · empty', () => {
       expect(html).toContain('data-photo-fallback');
       expect(html).toMatch(/The Burrow|photo/i);
     }
-    expect(photoCard({ ...BLOCK, slides: [] }, 0)).toMatchObject({ line: 'No photos from this day yet.' });
+    expect(photoCard({ ...BLOCK, slides: [] }, 0)).toMatchObject({ line: 'Todavía no hay fotos de este día.' });
   });
 });
 

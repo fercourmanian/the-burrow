@@ -74,7 +74,7 @@ describe('the sky in a word', () => {
 
 describe('the reading now, on the wall\'s own clock (ISC-30, ISC-32)', () => {
   test('a fresh reading is current: the temperature and the sky', () => {
-    expect(currentWeather(wx(), NOW)).toEqual({ kind: 'current', temperature: '61°', word: 'Partly cloudy', mark: 'partly-cloudy' });
+    expect(currentWeather(wx(), NOW)).toEqual({ kind: 'current', temperature: '61°', word: 'Parcialmente nublado', mark: 'partly-cloudy' });
   });
 
   test('the server\'s stale mark, or over two hours on the wall\'s clock, is old and says how old', () => {
@@ -98,7 +98,7 @@ describe('the header\'s weather (ISC-30, ISC-32)', () => {
   test('current: the kit\'s mark for the ground in its 64 px box, the temperature and the word, and no age', () => {
     const out = html(createElement(HeaderWeather, { weather: wx(), now: NOW }));
     expect(out).toContain('data-wx="current"');
-    expect(out).toContain('<span class="wall-wx-mark" data-mark="partly-cloudy" aria-hidden="true"><img class="wall-kit-picture" src="/wall/kit/wx/partly-cloudy.ground.svg" alt="Partly cloudy: a sun behind a cloud" width="64" height="64" draggable="false"/></span>');
+    expect(out).toContain('<span class="wall-wx-mark" data-mark="partly-cloudy" aria-hidden="true"><img class="wall-kit-picture" src="/wall/kit/wx/partly-cloudy.ground.svg" alt="Parcialmente nublado: un sol detrás de una nube" width="64" height="64" draggable="false"/></span>');
     expect(out).toContain('<b class="wall-wx-temp" aria-hidden="true">61°</b>');
     expect(out).toContain('<span>Partly cloudy</span>');
     expect(out).toContain('aria-label="Partly cloudy, 61 degrees"');
@@ -128,13 +128,13 @@ describe('the header\'s weather (ISC-30, ISC-32)', () => {
   test('a temperature the house did not send leaves the word alone', () => {
     const out = html(createElement(HeaderWeather, { weather: wx({ temperature: null }), now: NOW }));
     expect(out).not.toContain('wall-wx-temp');
-    expect(out).toContain('aria-label="Partly cloudy"');
+    expect(out).toContain('aria-label="Parcialmente nublado"');
   });
 
   test('a kit without the sky\'s mark leaves its box empty, never a glyph, and the word still names the sky', () => {
     const out = html(createElement(HeaderWeather, { weather: wx(), now: NOW, kit: NO_WX }));
     expect(out).toContain('<span class="wall-wx-mark" data-mark="partly-cloudy" aria-hidden="true"></span>');
-    expect(out).toContain('<span>Partly cloudy</span>');
+    expect(out).toContain('<span>Parcialmente nublado</span>');
     expect(out).not.toContain('<img');
   });
 });

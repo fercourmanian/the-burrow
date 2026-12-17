@@ -33,6 +33,7 @@ import { HOUSE_TZ, clockWords, houseClock } from '../home/header.ts';
 import { parseFeedFrame, PAT_TIMING } from '../pat/machine.ts';
 import { WALL_IDLE_MS } from '../views/auto-view.ts';
 import { LOCALE, capitalise } from '../../../../shared/locale.ts';
+import { shownTimerName } from '../timer-start/presets.ts';
 
 /**
  * How long an alarm nobody stops rings before it stops by itself: Alex's
@@ -217,12 +218,12 @@ export function timerLengthWords(totalSeconds: number, short = false): string {
 
 /** A timer's whole name: "Pasta timer", or by its length when it has none ("45 minute timer"). */
 export function timerLabel(timer: WallTimer): string {
-  return `Temporizador de ${timer.name || timerLengthWords(timer.totalSeconds)}`;
+  return `Temporizador de ${timer.name ? shownTimerName(timer.name) : timerLengthWords(timer.totalSeconds)}`;
 }
 
 /** A timer's name on its pill: "Pasta", or "45 min". */
 export function timerShortName(timer: WallTimer): string {
-  return timer.name || timerLengthWords(timer.totalSeconds, true);
+  return timer.name ? shownTimerName(timer.name) : timerLengthWords(timer.totalSeconds, true);
 }
 
 /** Whole seconds left, counted up, as the voice service counts them. */
@@ -252,7 +253,7 @@ export function timerSoon(timer: WallTimer, now: number): boolean {
 
 /** "Pasta", "Pasta and Tea", "Pasta, Tea and Cookies", "Pasta, Tea and 2 more". */
 function joinNames(timers: readonly WallTimer[]): string {
-  const names = timers.map((t) => t.name || timerLengthWords(t.totalSeconds));
+  const names = timers.map((t) => (t.name ? shownTimerName(t.name) : timerLengthWords(t.totalSeconds)));
   if (names.length <= 1) return names[0] ?? '';
   if (names.length > 3) return `${names.slice(0, 2).join(', ')} y ${names.length - 2} más`;
   return `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;

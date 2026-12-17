@@ -109,7 +109,7 @@ export function houseClock(now: Date): HouseClock {
  */
 export function houseLostLine(heardAt: number | null, openedAt: number, now: number): string | null {
   if (now - (heardAt ?? openedAt) < LOST_AFTER_MS) return null;
-  if (heardAt === null) return 'Never heard from the house';
+  if (heardAt === null) return 'La casa nunca respondió';
   const { time, half } = houseClock(new Date(heardAt));
-  return `Lost the house · last heard ${clockWords({ time, half })}`;
+  return `Sin conexión con la casa · última vez a las ${clockWords({ time, half })}`;
 }

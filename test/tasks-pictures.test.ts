@@ -157,7 +157,7 @@ describe('her open list at the wall (ISC-73, ISC-74, ISC-70)', () => {
     const keys = [...html.matchAll(/data-task-picture="([a-z-]+)"[^>]*><img class="tasks-kit-img" src="\/wall\/kit\/task\/([a-z-]+)\.svg"[^>]*width="(\d+)"/g)].map((m) => [m[1], m[2], Number(m[3])]);
     expect(keys).toEqual([['dogs', 'dogs', WALL_ROW_PICTURE], ['piano', 'piano', WALL_ROW_PICTURE], ['any', 'any', WALL_ROW_PICTURE], ['book', 'book', WALL_ROW_PICTURE]]);
     expect(textOf(html)).not.toMatch(NOT_ON_THE_PI);
-    expect(html).toContain('Have another look: once more');
+    expect(html).toContain('Mirala otra vez: once more');
     expect(html).toContain('3 days in a row');
   });
 

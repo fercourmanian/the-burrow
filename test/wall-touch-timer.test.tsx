@@ -422,8 +422,8 @@ describe('start: at most three taps (ISC-95)', () => {
   test('every preset is offered, from one minute to two hours, and each starts its own length', () => {
     expect([...TIMER_LENGTHS]).toEqual([1, 3, 5, 10, 15, 20, 30, 45, 60, 120]);
     for (const minutes of TIMER_LENGTHS) expect(taps([{ kind: 'open' }, { kind: 'length', minutes }]).start).toEqual({ seconds: minutes * 60, name: null });
-    expect(lengthParts(120)).toEqual({ value: 2, unit: 'hours' });
-    expect(lengthParts(60)).toEqual({ value: 1, unit: 'hour' });
+    expect(lengthParts(120)).toEqual({ value: 2, unit: 'horas' });
+    expect(lengthParts(60)).toEqual({ value: 1, unit: 'hora' });
     expect(lengthWords(45)).toBe('45 min');
   });
 
@@ -458,7 +458,7 @@ describe('start: at most three taps (ISC-95)', () => {
   test('the header button: the wide TIMER, or the round plus beside running timers', () => {
     const wide = renderToStaticMarkup(createElement(TimerButtonView, { beside: false, onOpen: () => {} }));
     expect(wide).toContain('data-timer-start="button"');
-    expect(wide).toContain('<b>TIMER</b>');
+    expect(wide).toContain('<b>TEMPORIZADOR</b>');
     expect(wide).toContain('src="/wall/kit/mark/timer.ground.svg"');
     expect(wide).toContain('width="52"');
     const round = renderToStaticMarkup(createElement(TimerButtonView, { beside: true, onOpen: () => {} }));
@@ -480,8 +480,8 @@ describe('start: at most three taps (ISC-95)', () => {
     expect(html.match(/<img class="wall-kit-picture"/g)?.length).toBe(11);
     expect(html).toContain('src="/wall/kit/task/school.svg" alt="Schoolwork');
     expect(html.match(/data-key="\d"/g)?.length).toBe(10);
-    expect(html).toContain('type the minutes first');
-    expect(html).toContain('two taps: pick a length and it starts');
+    expect(html).toContain('primero escribí los minutos');
+    expect(html).toContain('dos toques: elegí cuánto tiempo y arranca');
     expect(html).not.toContain('aria-pressed="true"');
     const named = taps([{ kind: 'open' }, { kind: 'name', key: 'dinner' }, { kind: 'typed', value: '12' }]).state;
     const chosen = renderToStaticMarkup(createElement(TimerSheetView, { state: named, onTap: () => {}, onTouch: () => {} }));
@@ -557,7 +557,7 @@ describe('a touch-started timer goes down the same road as a voice one (same as 
     expect(ticking.timers.map((timer) => Object.keys(timer).sort())).toEqual([['endsAt', 'id', 'name', 'totalSeconds']]);
     expect(ticking.timers[0]).toMatchObject({ id: 'touch-1', name: 'Dinner', totalSeconds: 720 });
     const pill = renderToStaticMarkup(createElement(TimerPillsView, { state: ticking, onOpen: () => {}, onDismiss: () => {} }));
-    expect(pill).toContain('<span class="wall-timer-name">Dinner</span>');
+    expect(pill).toContain('<span class="wall-timer-name">Cena</span>');
     expect(pill).toContain('12:00');
     const listed = timersStep(ticking, { kind: 'open-list' }, now).state;
     expect(renderToStaticMarkup(createElement(TimersLayerView, { state: listed, home: true, onStop: () => {}, onCloseList: () => {}, onPage: () => {}, onTouchList: () => {} }))).toContain('Temporizador de Dinner');

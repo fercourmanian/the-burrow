@@ -256,7 +256,7 @@ describe('F2 · going through the photos (ISC-5 to ISC-10, ISC-32, ISC-35)', () 
     expect(stepFrom({ source: 'day', date: null, years: [] }, null, 1)).toBeNull();
     // The buttons are there with words for a screen reader, and only when there is somewhere to go.
     const html = view(set, id(1));
-    expect(html).toContain('data-mem-step="before" aria-label="The photo before"');
+    expect(html).toContain('data-mem-step="before" aria-label="La foto anterior"');
     expect(html).toContain('data-mem-step="after" aria-label="The next photo"');
     expect(view(daySet(day([[2020, [1]]])), id(1))).not.toContain('data-mem-step');
     // A swipe: far enough, and clearly sideways. Left is the next photo.
@@ -414,7 +414,7 @@ describe('the set the viewer holds (ISC-9, ISC-17)', () => {
     expect(source('client/src/wall/memories/Memories.tsx')).toContain('.catch(() => { /* the viewer keeps the slides the wall holds */ })');
     // With no photo at all the viewer says so in words and still closes.
     const none = view({ source: 'slides', date: null, years: [] }, null);
-    expect(none).toContain('No photos from this day yet.');
+    expect(none).toContain('Todavía no hay fotos de este día.');
     expect(none).toContain('data-mem-close=""');
   });
 });

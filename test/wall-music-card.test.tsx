@@ -100,7 +100,7 @@ test('volume: − and + step by 5% between silent and full, with no ceiling, and
 
 test('takeover: the question names whose music it is and what will play instead', () => {
   const words = wallTakeoverWords({ outcome: 'takeover', confirmation: 'c', question: { people: [{ room: 'Kitchen', name: 'Nora', title: 'Song', tv: false }], requested: 'Worship', rooms: ['Kitchen'], grouped_message: null } });
-  expect(words).toBe("Nora's music is playing in Kitchen. Play Worship instead?");
+  expect(words).toBe("Está sonando la música de Nora en Kitchen. ¿Poner Worship en su lugar?");
 });
 
 test('no announce: the wall card only ever calls the music routes for play, control and group', () => {

@@ -752,8 +752,8 @@ describe('ISC-50 to ISC-56: the glow, the words, the finish', () => {
 
   test('words: listening, thinking and speaking show Listening, Thinking and Pat', () => {
     const cases: [(s: FakeSocket) => void, string][] = [
-      [(s) => s.event('listening'), 'Listening'],
-      [(s) => (s.event('listening'), s.event('thinking')), 'Thinking'],
+      [(s) => s.event('listening'), 'Escuchando'],
+      [(s) => (s.event('listening'), s.event('thinking')), 'Pensando'],
       [(s) => (s.event('listening'), s.event('tts_text', { text: 'Hi.' })), 'Pat'],
     ];
     const words = cases.map(([go, want]) => {

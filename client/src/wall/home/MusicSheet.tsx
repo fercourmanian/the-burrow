@@ -6,6 +6,7 @@ import {
   WALL_MUSIC_LIST_PAGE, wallToggleRoom, wallVolumeStep, wallVolumeWords, type WallNowPlaying,
 } from './music-live.ts';
 import type { WallMusic, WallMusicQuestion } from './useWallMusic.ts';
+import { musicStateWord } from '../../../../shared/locale.ts';
 
 /**
  * The Rooms sheet over the home board (run ISA burrow-wall-command-center F5:
@@ -48,24 +49,24 @@ export function MusicSheet({
   const reachable = chosen.filter((id) => state.rooms.find((r) => r.id === id)?.playable);
   const join = nowPlaying ? reachable.filter((id) => !nowPlaying.members.includes(id)) : [];
   return (
-    <div className="wall-music-sheet" data-music="sheet" role="dialog" aria-modal="true" aria-label="Music rooms">
+    <div className="wall-music-sheet" data-music="sheet" role="dialog" aria-modal="true" aria-label="Ambientes con música">
       <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Close music" onClick={onClose} />
       <div className="wall-music-sheet-card" onPointerDown={() => setTouched((n) => n + 1)}>
         <div className="wall-music-sheet-head">
-          <span className="wall-music-sheet-title">Music</span>
-          <button type="button" className="wall-music-button" data-music="close" onClick={onClose}>Done</button>
+          <span className="wall-music-sheet-title">Música</span>
+          <button type="button" className="wall-music-button" data-music="close" onClick={onClose}>Listo</button>
         </div>
         <div className="wall-music-sheet-body">
-          <div className="wall-music-col" aria-label="Rooms">
-            <h3 className="wall-music-col-head">Rooms <em>{reachable.length ? `${reachable.length} chosen` : 'none chosen · lists play in the Kitchen'}</em></h3>
+          <div className="wall-music-col" aria-label="Ambientes">
+            <h3 className="wall-music-col-head">Rooms <em>{reachable.length ? `${reachable.length} elegidos` : 'ninguno elegido · las listas suenan en la cocina'}</em></h3>
             <ul className="wall-music-rooms">
               {state.rooms.map((room) => {
                 const picked = chosen.includes(room.id) && room.playable;
                 const words = !room.playable
-                  ? room.reason ?? 'Not answering'
+                  ? room.reason ?? 'No responde'
                   : room.state === 'Playing' || room.state === 'Paused'
-                    ? `${room.state}${room.title ? ` · ${room.title}` : ''}`
-                    : room.state;
+                    ? `${musicStateWord(room.state)}${room.title ? ` · ${room.title}` : ''}`
+                    : musicStateWord(room.state);
                 return (
                   <li key={room.id} className="wall-music-room" data-music="room" data-room={room.id} data-unavailable={room.playable ? 'false' : 'true'}>
                     <button
@@ -80,7 +81,7 @@ export function MusicSheet({
                         <b>{room.name}</b>
                         <em>{words}</em>
                       </span>
-                      <span className="wall-music-room-chosen">{picked ? 'Chosen' : room.playable ? 'Choose' : 'Unavailable'}</span>
+                      <span className="wall-music-room-chosen">{picked ? 'Elegido' : room.playable ? 'Elegir' : 'No disponible'}</span>
                     </button>
                     {room.playable ? (
                       <span className="wall-music-volume">
@@ -98,28 +99,28 @@ export function MusicSheet({
             {nowPlaying && join.length ? (
               <button type="button" className="wall-music-button wall-music-join" data-music="join" disabled={live.busy}
                 onClick={() => live.run((confirmation) => api.panelMusicGroup(nowPlaying.room, join, confirmation))}>
-                {`Play ${nowPlaying.title} in the chosen rooms too`}
+                {`Poner ${nowPlaying.title} también en los ambientes elegidos`}
               </button>
             ) : null}
           </div>
-          <div className="wall-music-col" aria-label="Hearted music">
-            <h3 className="wall-music-col-head">Hearted music <em>{pages > 1 ? `${shownPage + 1} of ${pages}` : ''}</em></h3>
+          <div className="wall-music-col" aria-label="Música con corazón">
+            <h3 className="wall-music-col-head">Hearted music <em>{pages > 1 ? `${shownPage + 1} de ${pages}` : ''}</em></h3>
             {lists.length ? (
               <ul className="wall-music-lists">
                 {lists.map((list) => (
                   <li key={list.id}>
                     <button type="button" className="wall-music-list" data-music="sheet-list" disabled={live.busy} onClick={() => onPlay(list)}>
                       <b>{list.title}</b>
-                      <em>{list.type === 'album' ? 'Album' : 'Playlist'}{list.subtitle ? ` · ${list.subtitle}` : ''}</em>
+                      <em>{list.type === 'album' ? 'Álbum' : 'Lista'}{list.subtitle ? ` · ${list.subtitle}` : ''}</em>
                     </button>
                   </li>
                 ))}
               </ul>
-            ) : <p className="wall-music-empty">Nothing hearted yet. Heart a playlist or album in Music and it shows here.</p>}
+            ) : <p className="wall-music-empty">Todavía no hay nada con corazón. Marcá una lista o un álbum en Música y aparece acá.</p>}
             {pages > 1 ? (
               <div className="wall-music-pager">
-                <button type="button" className="wall-music-button" data-music="page-back" disabled={shownPage === 0} onClick={() => setPage(shownPage - 1)}>Back</button>
-                <button type="button" className="wall-music-button" data-music="page-next" disabled={shownPage === pages - 1} onClick={() => setPage(shownPage + 1)}>Next</button>
+                <button type="button" className="wall-music-button" data-music="page-back" disabled={shownPage === 0} onClick={() => setPage(shownPage - 1)}>Anterior</button>
+                <button type="button" className="wall-music-button" data-music="page-next" disabled={shownPage === pages - 1} onClick={() => setPage(shownPage + 1)}>Siguiente</button>
               </div>
             ) : null}
           </div>
@@ -138,13 +139,13 @@ export function MusicAsk({ question }: { question: WallMusicQuestion }) {
     return () => clearTimeout(id);
   }, [question]);
   return (
-    <div className="wall-music-sheet wall-music-ask" data-music="ask" role="alertdialog" aria-modal="true" aria-label="Replace the music?">
+    <div className="wall-music-sheet wall-music-ask" data-music="ask" role="alertdialog" aria-modal="true" aria-label="¿Cambiar la música?">
       <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Keep the music" onClick={question.keep} />
       <div className="wall-music-ask-card">
         <p>{question.words}</p>
         <div className="wall-music-ask-buttons">
-          <button type="button" className="wall-music-button" data-music="keep" onClick={question.keep}>Keep it</button>
-          <button type="button" className="wall-music-button wall-music-button-go" data-music="replace" onClick={question.replace}>Replace</button>
+          <button type="button" className="wall-music-button" data-music="keep" onClick={question.keep}>Dejarla</button>
+          <button type="button" className="wall-music-button wall-music-button-go" data-music="replace" onClick={question.replace}>Cambiar</button>
         </div>
       </div>
     </div>

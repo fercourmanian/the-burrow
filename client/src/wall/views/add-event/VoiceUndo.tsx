@@ -136,7 +136,7 @@ export function VoiceUndoLayer({ panel, reload, calls = WALL_CALLS }: { panel: W
     setDesk((current) => deskTicked(current, now));
   }, [now, alarm]);
 
-  useWallHold(up, 'undo what Pat just added');
+  useWallHold(up, 'deshacer lo que Pat acaba de agregar');
 
   // Read at the tap: the card as this render holds it, and the time.
   const undo = async () => {
@@ -183,15 +183,15 @@ export function VoiceUndoCard({ state, now, onUndo }: { state: Exclude<VoiceUndo
       </div>
       <div className="wall-voice-undo-foot">
         {state.kind === 'answered' ? <span className="wall-voice-undo-words">{state.words}</span>
-          : state.kind === 'kept' ? <span className="wall-voice-undo-words">Saved for good. It is on the week and the month, and on everyone's phones within a minute.</span>
-            : <span className="wall-voice-undo-words">Said to Pat just now. Tap Undo if she heard it wrong.</span>}
+          : state.kind === 'kept' ? <span className="wall-voice-undo-words">Guardado. Está en la semana y el mes, y en un minuto aparece en los celulares de todos.</span>
+            : <span className="wall-voice-undo-words">Se lo acabás de decir a Pat. Tocá Deshacer si escuchó mal.</span>}
         {state.kind === 'open' || state.kind === 'busy' ? (
           <div className="wall-voice-undo-act">
             <button type="button" className="wall-voice-undo-btn" data-voice-undo-button="" disabled={state.kind === 'busy'} onClick={onUndo}>
               <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17 11L7 21l10 10" /><path d="M8 21h20a11 11 0 0 1 0 22h-8" /></svg>
-              {state.kind === 'busy' ? 'Removing…' : 'Undo'}
+              {state.kind === 'busy' ? 'Sacando…' : 'Deshacer'}
             </button>
-            <small>{state.kind === 'busy' ? 'Taking it off the calendar' : `Undo for ${left} more second${left === 1 ? '' : 's'}`}</small>
+            <small>{state.kind === 'busy' ? 'Sacándolo del calendario' : `Podés deshacer ${left} segundo${left === 1 ? '' : 's'} más`}</small>
             <i className="wall-voice-undo-drain" aria-hidden="true" style={{ transform: `scaleX(${drainShare(state, now)})` }} />
           </div>
         ) : null}

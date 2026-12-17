@@ -55,9 +55,9 @@ describe('wall Today · order', () => {
     expect(html).toContain('data-wall-card="today"');
     expect(html.match(/data-today-row="past"/g)).toHaveLength(2);
     expect(html.match(/data-today-row="next"/g)).toHaveLength(1);
-    expect(html).toContain('Next up');
+    expect(html).toContain('Lo que sigue');
     // The next row is told by the words, never by colour alone (ISC-9).
-    expect(html.indexOf('Next up')).toBeGreaterThan(html.indexOf('Lunch with Grandma'));
+    expect(html.indexOf('Lo que sigue')).toBeGreaterThan(html.indexOf('Lunch with Grandma'));
     expect(html).toMatch(/<s[\s>]/);
   });
 
@@ -66,8 +66,8 @@ describe('wall Today · order', () => {
     const card = todayCard(view([MORNING, under, DINNER]), NOW);
     expect(card.rows.map((row) => [row.title, row.kind, row.time, row.flag])).toEqual([
       ['Swim lessons', 'past', '08:45', null],
-      ['Piano', 'later', 'Now', null],
-      ['Family movie night', 'next', '18:30', 'Next up'],
+      ['Piano', 'later', 'Ahora', null],
+      ['Family movie night', 'next', '18:30', 'Lo que sigue'],
     ]);
     expect(card.usedPx).toBeLessThanOrEqual(TODAY_BUDGET);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING, under, DINNER]), now: NOW }));
@@ -84,7 +84,7 @@ describe('wall Today · start order', () => {
     const finished = timed('f', '2026-11-21T16:00:00Z', '2026-11-21T16:15:00Z', 'Dentist call', '10:00');
     const card = todayCard(view([finished, running]), at);
     expect(card.rows.map((row) => [row.title, row.kind])).toEqual([['Co-op', 'next'], ['Dentist call', 'past']]);
-    expect(card.rows[0]!.flag).toBe('Happening now');
+    expect(card.rows[0]!.flag).toBe('Pasando ahora');
   });
 });
 
@@ -92,7 +92,7 @@ describe('wall Today · all-day', () => {
   test('all-day events list first and are never struck through as past', () => {
     const late = new Date('2026-11-22T05:00:00Z'); // 23:00: every timed event is past
     const card = todayCard(view([MORNING, allDay('z', 'Thanksgiving week'), DINNER]), late);
-    expect(card.rows[0]).toMatchObject({ title: 'Thanksgiving week', kind: 'allday', time: 'All day' });
+    expect(card.rows[0]).toMatchObject({ title: 'Thanksgiving week', kind: 'allday', time: 'Todo el día' });
     expect(card.rows.slice(1).map((row) => row.kind)).toEqual(['past', 'past']);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([allDay('z', 'Thanksgiving week')]), now: late }));
     expect(html).toContain('data-today-row="allday"');
@@ -134,7 +134,7 @@ describe('wall Today · empty', () => {
   test('an empty, fresh day says so in words', () => {
     const card = todayCard(view([]), NOW);
     expect(card.rows).toEqual([]);
-    expect(card.empty).toBe('Nothing on the calendar today');
+    expect(card.empty).toBe('Hoy no hay nada en el calendario');
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([]), now: NOW }));
     expect(html).toContain('Nothing on the calendar today');
   });
@@ -156,7 +156,7 @@ describe('wall Today · another house day', () => {
     expect(card.hidden).toBe(0);
     expect(card.more).toBeNull();
     expect(card.count).toBe('');
-    expect(card.empty).toBe('Not sure what is on today');
+    expect(card.empty).toBe('No sabemos qué hay hoy');
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING, LUNCH, DINNER]), now: sunday }));
     expect(html).not.toContain('Swim lessons');
     expect(html).not.toContain('Family movie night');
@@ -175,8 +175,8 @@ describe('wall Today · stale', () => {
   test('a calendar nobody has connected never reads as an empty day', () => {
     const none: CalendarFeed = { ...FRESH, state: 'not_connected', last_synced_at: null, stale: true };
     const card = todayCard(view([], [none], true), NOW);
-    expect(card.empty).toBe('Not sure what is on today');
-    expect(card.notices).toEqual(['The calendar is not connected yet']);
+    expect(card.empty).toBe('No sabemos qué hay hoy');
+    expect(card.notices).toEqual(['El calendario todavía no está conectado']);
   });
 
   test('a disconnected or stale feed is named in words, and an empty day is not claimed for it', () => {
@@ -187,14 +187,14 @@ describe('wall Today · stale', () => {
     const staleFamily: CalendarFeed = { ...FRESH, last_synced_at: '2026-11-21T15:40:00Z', stale: true };
     const both = todayCard(view([], [staleFamily, work], true), NOW);
     expect(both.notices).toEqual([
-      'Family calendar last checked 09:40',
-      'Dad · work calendar is not connected',
+      'El calendario Family se revisó a las 09:40',
+      'El calendario Dad · work no está conectado',
     ]);
-    expect(both.empty).toBe('Not sure what is on today');
+    expect(both.empty).toBe('No sabemos qué hay hoy');
     // A fresh family feed beside a broken work feed: the family's empty day is true and says whose.
     const half = todayCard(view([], [FRESH, work], true), NOW);
-    expect(half.empty).toBe('Nothing on the Family calendar today');
-    expect(half.notices).toEqual(['Dad · work calendar is not connected']);
+    expect(half.empty).toBe('Hoy no hay nada en el calendario Family');
+    expect(half.notices).toEqual(['El calendario Dad · work no está conectado']);
     // Notices take room on the card; rows give way to them, counted on the more line.
     const crowded = todayCard(view([MORNING, LUNCH, DINNER], [staleFamily, work], true), NOW);
     expect(crowded.usedPx).toBeLessThanOrEqual(TODAY_BUDGET);

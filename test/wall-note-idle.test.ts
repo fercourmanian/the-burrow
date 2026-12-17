@@ -161,7 +161,7 @@ describe('the board\'s hold is renewed while someone writes, so a long sitting n
     const clock = fakeClock();
     const hold = createWallHold(clock);
     const use = createNoteUse(clock);
-    const release = hold.hold('the note board is being written on');
+    const release = hold.hold('alguien está escribiendo en la nota');
     // The board touches its hold whenever the note-in-use says so (WallNote's renewal, through useWallHold).
     use.onRenew(() => release.touch());
     use.down();
@@ -180,7 +180,7 @@ describe('the board\'s hold is renewed while someone writes, so a long sitting n
     const clock = fakeClock();
     const hold = createWallHold(clock);
     const use = createNoteUse(clock);
-    hold.hold('the note board is being written on');
+    hold.hold('alguien está escribiendo en la nota');
     use.down();
     await clock.advance(WALL_HOLD_MS);
     expect(hold.held()).toBe(false);
@@ -207,7 +207,7 @@ describe('the board\'s hold is renewed while someone writes, so a long sitting n
 
   test('the board passes its renewal to its one hold', () => {
     const board = source('client/src/wall/note/WallNote.tsx');
-    expect(board).toContain("useWallHold(holding, 'the note board is being written on', renewal);");
+    expect(board).toContain("useWallHold(holding, 'alguien está escribiendo en la nota', renewal);");
     expect(board).toContain('useEffect(() => use.onRenew(setRenewal), [use]);');
   });
 });

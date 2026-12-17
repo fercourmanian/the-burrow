@@ -57,7 +57,7 @@ export type WallCalendarWeek = {
 
 export const WALL_WEEK_PATH = '/api/panel/m/calendar/week';
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const;
+const WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
 
 // ── weeks ──
 
@@ -80,17 +80,17 @@ export function weekDays(from: string): string[] {
   return Array.from({ length: 7 }, (_, index) => addDays(from, index));
 }
 
-/** 'Nov 22', the label of a step to another week. */
+/** '22 nov', the label of a step to another week. */
 export function stepLabel(from: string): string {
   const at = noonUtc(from);
-  return `${shortMonth(at.getUTCMonth())} ${at.getUTCDate()}`;
+  return `${at.getUTCDate()} ${shortMonth(at.getUTCMonth()).toLowerCase()}`;
 }
 
-/** 'Nov 22 – 28', or 'Nov 29 – Dec 5' across a month's end. */
+/** '22 – 28 nov', or '29 nov – 5 dic' across a month's end. */
 export function weekTitle(from: string): string {
   const a = noonUtc(from), b = noonUtc(addDays(from, 6));
-  const end = a.getUTCMonth() === b.getUTCMonth() ? `${b.getUTCDate()}` : stepLabel(addDays(from, 6));
-  return `${stepLabel(from)} – ${end}`;
+  const start = a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()}` : stepLabel(from);
+  return `${start} – ${stepLabel(addDays(from, 6))}`;
 }
 
 // ── clocks ──
@@ -257,7 +257,7 @@ function houseClockOf(iso: string | null, zone: string): string | null {
 /** "everyone's week", or "Beatrix + family" while one person's week shows (ISC-17). */
 export function whoseWeek(person: string | null, people: readonly WallPerson[]): string {
   const name = person ? people.find((one) => one.id === person)?.name : null;
-  return name ? `${name} + family` : "everyone's week";
+  return name ? `${name} + familia` : "la semana de todos";
 }
 
 /**
@@ -386,33 +386,33 @@ export function buildWeek({ from, data, now, failed, person, people }: WeekInput
   const since = held ? houseClockOf(held.synced_at, zone) : null;
   const unread = failed || !held || !health?.fresh;
   const corner: WeekCorner = !held
-    ? (failed ? { warn: true, lines: ['not read', 'yet'] } : { warn: false, lines: ['reading', 'the week'] })
-    : health?.none ? { warn: true, lines: ['calendar', 'not set up'] }
-    : failed ? { warn: true, lines: ['not read', since ? `since ${since.replace(/ [AP]M$/, '')}` : 'just now'] }
-    : !health?.fresh ? { warn: true, lines: ['last read', since ?? 'not yet'] }
-    : { warn: false, lines: [since ? since.replace(/ [AP]M$/, '') : 'now', 'calendar', 'up to date'] };
+    ? (failed ? { warn: true, lines: ['sin leer', 'yet'] } : { warn: false, lines: ['reading', 'la semana'] })
+    : health?.none ? { warn: true, lines: ['calendario', 'sin configurar'] }
+    : failed ? { warn: true, lines: ['sin leer', since ? `desde las ${since.replace(/ [AP]M$/, '')}` : 'recién'] }
+    : !health?.fresh ? { warn: true, lines: ['última lectura', since ?? 'todavía no'] }
+    : { warn: false, lines: [since ? since.replace(/ [AP]M$/, '') : 'ahora', 'calendario', 'al día'] };
 
   const shownAnything = bars.length > 0 || parts.length > 0 || bandMore.some(Boolean);
   const allOut = held !== null && heads.every((head) => head.kept !== 'kept');
   const cover = allOut
     ? {
-      title: `This week is ${heads[0]!.kept === 'before' ? 'further back' : 'further ahead'} than the wall keeps`,
-      body: `The wall holds the calendar from ${longDay(held!.kept.from)} to ${longDay(held!.kept.to)}. Tap the week's name to come back to this week.`,
+      title: `Esta semana está ${heads[0]!.kept === 'before' ? 'más atrás' : 'más adelante'} de lo que guarda la pared`,
+      body: `La pared guarda el calendario del ${longDay(held!.kept.from)} al ${longDay(held!.kept.to)}. Tocá el nombre de la semana para volver a esta semana.`,
       since: null,
     }
     : health?.none ? {
-      title: 'The calendar is not connected yet',
-      body: 'The wall cannot see the family\'s calendar, so an empty week here does not mean a free one.',
+      title: 'El calendario todavía no está conectado',
+      body: 'La pared no puede ver el calendario de la familia, así que una semana vacía acá no quiere decir que esté libre.',
       since: null,
     }
     : !held && failed ? {
-      title: 'The family calendar could not be read',
-      body: 'The wall could not read this week from the house, and keeps trying. An empty week here does not mean a free one.',
+      title: 'No se pudo leer el calendario de la familia',
+      body: 'La pared no pudo leer esta semana de la casa y sigue intentando. Una semana vacía acá no quiere decir que esté libre.',
       since: null,
     }
     : held && (failed || !health?.fresh) && !shownAnything ? {
-      title: 'The family calendar could not be read',
-      body: 'An empty week here does not mean a free one. Its events come back here as soon as the calendar answers.',
+      title: 'No se pudo leer el calendario de la familia',
+      body: 'Una semana vacía acá no quiere decir que esté libre. Los eventos vuelven apenas responda el calendario.',
       since,
     }
     : null;
@@ -438,7 +438,7 @@ export function buildWeek({ from, data, now, failed, person, people }: WeekInput
     corner,
     cover,
     unread,
-    work: (held?.work_label ?? '').trim() || 'Work',
+    work: (held?.work_label ?? '').trim() || 'Trabajo',
     workPerson,
     events: new Map([...(held?.events ?? [])].map((event) => [event.id, event])),
   };
@@ -551,21 +551,21 @@ export type EventFacts = {
 };
 
 function dayWord(day: string, today: string): string {
-  if (day === today) return 'Today';
-  if (day === addDays(today, 1)) return 'Tomorrow';
-  if (day === addDays(today, -1)) return 'Yesterday';
+  if (day === today) return 'Hoy';
+  if (day === addDays(today, 1)) return 'Mañana';
+  if (day === addDays(today, -1)) return 'Ayer';
   return WEEKDAYS[noonUtc(day).getUTCDay()]!;
 }
 
 export function eventFacts(event: CalendarEvent, day: string, today: string, zone: string, workLabel: string): EventFacts {
   const owner = workOwner(workLabel);
-  const calendar = event.feed === 'work' ? (owner ? `${owner}'s work` : 'Work calendar') : 'Family calendar';
+  const calendar = event.feed === 'work' ? (owner ? `Trabajo de ${owner}` : 'Calendario de trabajo') : 'Calendario familiar';
   const base = { day: longDay(day), calendar, title: event.title, where: event.location?.trim() || null };
   if (event.all_day || !event.start) {
     const many = event.days.length;
     return many > 1
-      ? { ...base, when: `${longDay(event.days[0]!)} to ${longDay(event.days[many - 1]!)}`, length: `${many} days` }
-      : { ...base, when: `${dayWord(day, today)}, all day`, length: null };
+      ? { ...base, when: `${longDay(event.days[0]!)} al ${longDay(event.days[many - 1]!)}`, length: `${many} días` }
+      : { ...base, when: `${dayWord(day, today)}, todo el día`, length: null };
   }
   const start = houseMinutes(event.start, zone)!;
   const end = event.end ? houseMinutes(event.end, zone) : null;
@@ -573,7 +573,7 @@ export function eventFacts(event: CalendarEvent, day: string, today: string, zon
   const endWords = end ? `${end.day !== start.day ? `${dayWord(end.day, today)} ` : ''}${clockWords(end.minutes)}` : null;
   return {
     ...base,
-    when: `${dayWord(start.day, today)}, ${clockWords(start.minutes)}${endWords ? ` to ${endWords}` : ''}`,
+    when: `${dayWord(start.day, today)}, ${clockWords(start.minutes)}${endWords ? ` a ${endWords}` : ''}`,
     length: minutes > 0 ? lengthWords(minutes) : null,
   };
 }
@@ -590,13 +590,13 @@ export function weekDayCard(day: string, model: WeekModel, data: WallCalendarWee
   const isToday = day === today;
   const title = longDay(day);
   if (column < 0 || !data || data.from !== model.from) {
-    return { day, title, today: isToday, sub: 'Not sure what is on', rows: [], none: 'The wall could not read this week from the house yet. It keeps trying.' };
+    return { day, title, today: isToday, sub: 'No sabemos qué hay', rows: [], none: 'La pared todavía no pudo leer esta semana de la casa. Sigue intentando.' };
   }
   const head = model.days[column]!;
   if (head.kept !== 'kept') {
     return {
-      day, title, today: isToday, sub: 'Not kept on the wall', rows: [],
-      none: `The wall keeps the calendar from ${shortDay(data.kept.from)} to ${shortDay(data.kept.to)}. This day is outside it.`,
+      day, title, today: isToday, sub: 'No se guarda en la pared', rows: [],
+      none: `La pared guarda el calendario del ${shortDay(data.kept.from)} al ${shortDay(data.kept.to)}. Este día queda afuera.`,
     };
   }
   const zone = data.tz;
@@ -612,12 +612,12 @@ export function weekDayCard(day: string, model: WeekModel, data: WallCalendarWee
   const rows: DayRow[] = [
     ...bandEvents.map((event): DayRow => {
       const long = event.days.length >= LONG_EVENT_DAYS;
-      let time = long ? 'All day' : event.days.length > 1 ? rangeWords(event) : 'All day';
+      let time = long ? 'Todo el día' : event.days.length > 1 ? rangeWords(event) : 'All day';
       if (!event.all_day && event.start) {
         const start = houseMinutes(event.start, zone);
         const end = event.end ? houseMinutes(event.end, zone) : null;
         if (start && day === start.day) time = clockWords(start.minutes);
-        else if (end && day === end.day) time = `Until ${clockWords(end.minutes)}`;
+        else if (end && day === end.day) time = `Hasta las ${clockWords(end.minutes)}`;
       }
       return {
         id: event.id,
@@ -626,7 +626,7 @@ export function weekDayCard(day: string, model: WeekModel, data: WallCalendarWee
         work: event.feed === 'work',
         done: false,
         next: false,
-        nth: event.days.length > 1 ? `Day ${event.days.indexOf(day) + 1} of ${event.days.length}` : null,
+        nth: event.days.length > 1 ? `Día ${event.days.indexOf(day) + 1} de ${event.days.length}` : null,
         span: long ? rangeWords(event) : null,
       };
     }),
@@ -645,11 +645,11 @@ export function weekDayCard(day: string, model: WeekModel, data: WallCalendarWee
   const owner = workOwner(data.work_label);
   const whose = person ? whoseWeek(person, people).replace(' + family', ' and the whole family') : null;
   const sub = [
-    rows.length ? `${rows.length} ${rows.length === 1 ? 'thing' : 'things'}` : model.unread ? 'Not sure what is on' : 'Nothing on',
-    work ? `${work} on ${owner ? `${owner}'s` : 'the'} work calendar` : null,
+    rows.length ? `${rows.length} ${rows.length === 1 ? 'cosa' : 'cosas'}` : model.unread ? 'No sabemos qué hay' : 'Nada',
+    work ? `${work} en el calendario de trabajo${owner ? ` de ${owner}` : ''}` : null,
     whose,
   ].filter(Boolean).join(' · ');
-  const none = rows.length ? null : model.unread ? 'Not sure what is on: the wall cannot vouch for the calendar right now.' : 'Nothing on the calendar this day.';
+  const none = rows.length ? null : model.unread ? 'No sabemos qué hay: ahora la pared no puede confirmar el calendario.' : 'Nada en el calendario este día.';
   // A work row wears its person's face, as its block does (ISC-16).
   return { day, title, today: isToday, sub, rows, none, workPerson: model.workPerson };
 }
@@ -692,11 +692,11 @@ export function createWeekReader(deps: {
   const readOnce = async (from: string): Promise<void> => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => reject(new Error('The house did not answer in time.')), deps.timeoutMs ?? PANEL_READ_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new Error('La casa no respondió a tiempo.')), deps.timeoutMs ?? PANEL_READ_TIMEOUT_MS);
     });
     try {
       const answer = await Promise.race([deps.load(from), timeout]);
-      if (!isWallWeek(answer, from)) throw new Error('The house answered with something that is not a week.');
+      if (!isWallWeek(answer, from)) throw new Error('La casa respondió algo que no es una semana.');
       deps.apply(from, answer);
     } catch {
       deps.fail(from);

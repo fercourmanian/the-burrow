@@ -137,11 +137,11 @@ describe('C47 the parents’ home card', () => {
 describe('C47 a girl never sees it', () => {
   test('her countdown, and her locked home, carry no Done', () => {
     const html = renderToStaticMarkup(createElement(ZoneGirlView, { me: ELI, session: session(), serverNow: T0 + 6 * MIN, today: TODAY, onMark: NOOP }));
-    expect(html).toContain('Zone mode');
+    expect(html).toContain('Modo zonas');
     expect(html).not.toContain('zone-done');
     expect(html).not.toContain('Mark all of');
     const locked = renderToStaticMarkup(createElement(ZoneLockedHome, { me: LEO, lock: LOCK }));
-    expect(locked).toContain('TV and computers locked');
+    expect(locked).toContain('Tele y computadoras bloqueadas');
     expect(locked).not.toContain('zone-done');
   });
 });

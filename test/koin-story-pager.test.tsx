@@ -48,7 +48,7 @@ describe('My Koin\'s pager: one page per Older, and only the page she is on is d
     const page = await mount();
     try {
       await page.answer('/koin?user=u-cora', PAGE([50, 49], true));
-      expect(page.label()).toBe('Page 1 · nothing is ever rubbed out');
+      expect(page.label()).toBe('Página 1 · nunca se borra nada');
       await page.press('Older');
       await page.press('Older');
       expect(page.asked).toEqual(['/koin?user=u-cora', '/koin?user=u-cora&before=49']);

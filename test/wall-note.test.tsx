@@ -22,7 +22,7 @@ describe('the wall never leaves the note board by itself while it is written on 
   test('the board and the slip hold the wall through the one hold, and the board finishes a line when it closes', () => {
     const board = source('client/src/wall/note/WallNote.tsx');
     // Joined: the hold is touched with each renewal of the note-in-use (test/wall-note-idle.test.ts drives the clock).
-    expect(board).toContain("useWallHold(holding, 'the note board is being written on', renewal);");
+    expect(board).toContain("useWallHold(holding, 'alguien está escribiendo en la nota', renewal);");
     expect(board).toContain('useEffect(() => () => { pad.finishAny(); }, [pad]);');
     expect(source('client/src/wall/note/NoteSlip.tsx')).toContain("useWallHold(state.owed > 0, 'the note has changes not yet saved');");
   });
@@ -40,7 +40,7 @@ describe('the board on the stage: its controls, its words, and nothing drawn ove
   test('Close, Undo and Clear in the bar; five named inks, three widths and the eraser in their panel; the pen in hand said in words', () => {
     const page = html([line('lineAAAA1')]);
     expect(page).toContain('data-wall-home=""');
-    expect(page).toContain('<span>CLOSE</span>');
+    expect(page).toContain('<span>CERRAR</span>');
     expect(page).toMatch(/data-note-undo=""><svg[^]*?<b>UNDO<\/b><small>the last line<\/small>/);
     expect(page).toMatch(/data-note-clear=""><svg[^]*?<b>CLEAR<\/b><small>undo for 10 seconds<\/small>/);
     for (const ink of NOTE_INKS) expect(page).toContain(`<b>${ink.label}</b>`);
@@ -50,25 +50,25 @@ describe('the board on the stage: its controls, its words, and nothing drawn ove
     expect(page).toMatch(/data-note-pen="blue" aria-pressed="true"[^]*?<b>Blue<\/b><small>in hand<\/small>[^]*?wall-note-mark-tick/);
     expect([...page.matchAll(/aria-pressed="true"/g)]).toHaveLength(2);
     expect(page).toContain('<b>Eraser</b><small>rubs out ink</small>');
-    expect(page).not.toContain('A clean sheet.');
+    expect(page).not.toContain('Una hoja en blanco.');
   });
 
   test('an empty board says so and invites a line; Undo and Clear say there is nothing to take', () => {
     const page = html([]);
-    expect(page).toContain('A clean sheet.');
-    expect(page).toContain('Write with a finger. It stays until someone clears it.');
+    expect(page).toContain('Una hoja en blanco.');
+    expect(page).toContain('Escribí con el dedo. Queda hasta que alguien la borre.');
     expect(page).toMatch(/data-note-undo="" disabled=""[^]*?nothing to undo/);
     expect(page).toMatch(/data-note-clear="" disabled=""[^]*?nothing to clear/);
   });
 
   test('after a clear: Undo with its seconds in words, and the way back from a phone', () => {
     const page = html([line('lineAAAA1')], true);
-    expect(page).toContain('The note was cleared.');
+    expect(page).toContain('La nota se borró.');
     expect(page).toMatch(/Undo for (10|9) more seconds\./);
-    expect(page).toContain('After that, a parent can bring it back from a phone today.');
+    expect(page).toContain('Después de eso, mamá o papá la pueden recuperar hoy desde el celular.');
     expect(page).toContain('data-note-unclear=""');
     expect(page).toMatch(/data-note-undo=""[^]*?bring the note back/);
-    expect(undoLeftWords(1_000, 0)).toBe('Undo for 1 more second.');
+    expect(undoLeftWords(1_000, 0)).toBe('Podés deshacer 1 segundo más.');
     expect(undoLeftWords(0, 5)).toBe('Undo for 0 more seconds.');
   });
 
@@ -142,8 +142,8 @@ describe('the note small on the home board (ISC-52, ISC-56)', () => {
   test('with no note it says so in words and invites one; it is never an empty box', () => {
     for (const raw of [null, note([], 3)]) {
       const page = slip(raw);
-      expect(page).toContain('<b>No note yet</b>');
-      expect(page).toContain('Leave a note');
+      expect(page).toContain('<b>Todavía no hay nota</b>');
+      expect(page).toContain('Dejá una nota');
       expect(page).toContain('data-note="none"');
       expect(page).not.toContain('<canvas');
     }
@@ -153,7 +153,7 @@ describe('the note small on the home board (ISC-52, ISC-56)', () => {
     const page = slip(note([line('lineAAAA1')], 3));
     expect(page).toMatch(/^<button type="button" class="wall-note-slip" data-note-open="" data-note="written"/);
     expect(page).toContain('<canvas class="wall-note-slip-ink" aria-hidden="true">');
-    expect(page).toContain('Tap to read');
+    expect(page).toContain('Tocá para leer');
     expect(page).not.toContain('<img');
     expect(page.match(/<button/g)).toHaveLength(1);
     expect(WALL_PLACES.note.width).toBeGreaterThanOrEqual(64);

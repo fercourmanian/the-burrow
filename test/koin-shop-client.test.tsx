@@ -50,7 +50,7 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
   test('each thing with its picture box, name and price, and in words whether she can get it, how many more, or set aside', () => {
     const html = shopView();
     expect(html).toContain('A made-up board game');
-    expect([...html.matchAll(/class="koin-item-words">([^<]+)</g)].map((m) => m[1])).toEqual(['You can get this', '25 set aside', '7 more to go']);
+    expect([...html.matchAll(/class="koin-item-words">([^<]+)</g)].map((m) => m[1])).toEqual(['Lo podés conseguir', '25 apartados', 'faltan 7']);
     // Ask for it only where she can get it; the one asked for waits.
     expect(html.match(/>Ask for it<\/button>/g)).toHaveLength(1);
     expect(html).toContain('<span class="koin-item-state">Waiting for Mom or Dad</span>');
@@ -74,30 +74,30 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
     const full: WallShop = { ...SHOP, balance: 99, waiting: [1, 2, 3].map((seq) => ({ seq, item_id: `w${seq}`, item_name: `Waiting ${seq}`, price: 1, at: AT })), items: SHOP.items.map((i) => ({ ...i, can: false, more: 0, asked: false })) };
     const html = shopView({ shop: full });
     expect(html).not.toContain('>Ask for it<');
-    expect(itemWords(full.items[0]!, full)).toBe('3 are waiting already');
+    expect(itemWords(full.items[0]!, full)).toBe('ya hay 3 esperando');
   });
 
   test('a parent\'s PIN opening her list sees her shop and asks for nothing', () => {
     const html = shopView({ canAsk: false });
     expect(html).not.toContain('>Ask for it<');
-    expect(html).toContain('Ask with your own PIN.');
+    expect(html).toContain('Pedí con tu propio PIN.');
   });
 
   test('what the shop says after she taps Ask for it', () => {
-    expect(askWords({ state: 'asked' }, 'A board game')).toBe('You asked for A board game. Mom and Dad can see it on their phones now.');
-    expect(askWords({ state: 'cannot_afford', more: 4 }, 'A movie pick')).toBe('A movie pick needs 4 more Koin. Keep ticking your list.');
-    expect(askWords({ state: 'three_waiting' }, 'A kite')).toBe('3 things are waiting already. When Mom or Dad answers one, you can ask again.');
-    expect(askWords({ state: 'not_in_shop' }, 'A kite')).toBe('A kite is not in the shop any more.');
+    expect(askWords({ state: 'asked' }, 'A board game')).toBe('Pediste A board game. Mamá y papá ya lo ven en el celular.');
+    expect(askWords({ state: 'cannot_afford', more: 4 }, 'A movie pick')).toBe('Para A movie pick te faltan 4 galeones. Seguí marcando tu lista.');
+    expect(askWords({ state: 'three_waiting' }, 'A kite')).toBe('Ya hay 3 cosas esperando. Cuando mamá o papá respondan una, podés volver a pedir.');
+    expect(askWords({ state: 'not_in_shop' }, 'A kite')).toBe('A kite ya no está en la tienda.');
   });
 
   test('her tap carries the price she saw; a price changed under it holds nothing and is said in words', () => {
-    expect(askWords({ state: 'price_changed', price: 60 }, 'A treat')).toBe('The price of A treat changed to 60 Koin. Nothing was set aside. Look again, and ask if you still want it.');
+    expect(askWords({ state: 'price_changed', price: 60 }, 'A treat')).toBe('El precio de A treat cambió a 60 galeones. No se apartó nada. Fijate de nuevo y pedilo si todavía lo querés.');
     const page = readFileSync(join(import.meta.dir, '../client/src/wall/koin/KoinShop.tsx'), 'utf8');
     expect(page).toContain("request<AskAnswer>('/koin/requests', 'POST', { item_id: id, request_key: key, price: item.price, name: item.name })");
   });
 
   test('her tap carries the name she saw too; a thing renamed under it holds nothing and is said in words (fix round, digest #3)', () => {
-    expect(askWords({ state: 'name_changed' }, 'A treat')).toBe('A treat was changed in the shop. Nothing was set aside. Look again, and ask if you still want it.');
+    expect(askWords({ state: 'name_changed' }, 'A treat')).toBe('A treat cambió en la tienda. No se apartó nada. Fijate de nuevo y pedilo si todavía lo querés.');
   });
 
   test('an asked item shows the held amount from the waiting request rather than a later re-priced item price', () => {
@@ -106,8 +106,8 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
       waiting: [{ seq: 30, item_id: 'i3', item_name: 'A made-up ice cream trip', price: 25, at: AT }],
       items: SHOP.items.map((item) => (item.id === 'i3' ? { ...item, price: 40 } : item)),
     };
-    expect(itemWords(repriced.items[1]!, repriced)).toBe('25 set aside');
-    expect(shopView({ shop: repriced })).toContain('25 set aside');
+    expect(itemWords(repriced.items[1]!, repriced)).toBe('25 apartados');
+    expect(shopView({ shop: repriced })).toContain('25 apartado');
   });
 
   test('asking on a plain HTTP LAN origin works when crypto.randomUUID is undefined', async () => {
@@ -126,7 +126,7 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
     try {
       await act(async () => { root.render(createElement(KoinShopPage, { request, user: 'u-cora', parent: false })); });
       await act(async () => { await Bun.sleep(0); });
-      const askBtn = dom.container.querySelectorAll('button').find((b) => b.textContent === 'Ask for it')!;
+      const askBtn = dom.container.querySelectorAll('button').find((b) => b.textContent === 'Pedirlo')!;
       const props = Object.entries(askBtn).find(([k]) => k.startsWith('__reactProps$'))![1] as { onClick: () => void };
       await act(async () => { props.onClick(); });
       await act(async () => { await Bun.sleep(0); });
@@ -250,7 +250,7 @@ describe('her PIN and her pages at the wall', () => {
 
   test('three word buttons: My list, The shop and My Koin', () => {
     const html = render(createElement(KoinTabs, { tab: 'shop', onTab: noop }));
-    expect([...html.matchAll(/aria-pressed="(\w+)">([^<]+)</g)].map((m) => [m[2], m[1]])).toEqual([['My list', 'false'], ['The shop', 'true'], ['My Koin', 'false']]);
+    expect([...html.matchAll(/aria-pressed="(\w+)">([^<]+)</g)].map((m) => [m[2], m[1]])).toEqual([['Mi lista', 'false'], ['La tienda', 'true'], ['Mis galeones', 'false']]);
   });
 });
 

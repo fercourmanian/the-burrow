@@ -26,7 +26,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { TaskItem, TaskPart, TasksKoinBoard, TasksToday } from '../api.ts';
-import { TASK_PART_LABEL, taskKey, taskPays, wallListPages, type TaskPerson, type WallListPage } from '../tasks-client.ts';
+import { TASK_PART_LABEL, TASK_PART_NOW, taskKey, taskPays, wallListPages, type TaskPerson, type WallListPage } from '../tasks-client.ts';
 import { tapPoint, type TapPoint } from '../tick.ts';
 import { fitPageWords, useFitRows, type FitSelectors } from '../wall/views/fit-rows.ts';
 import { KitPicture } from '../wall/kit/KitPicture.tsx';
@@ -98,17 +98,17 @@ export function PartPicture({ part, size }: { part: TaskPart; size: number }) {
 
 /** "2 of 5 done", "all 5 done", "done" for one. */
 function doneWords(page: Pick<WallListPage, 'done' | 'total'>): string {
-  if (page.done < page.total) return `${page.done} of ${page.total} done`;
-  return page.total === 1 ? 'done' : `all ${page.total} done`;
+  if (page.done < page.total) return `${page.done} de ${page.total} listas`;
+  return page.total === 1 ? 'lista' : `las ${page.total} listas`;
 }
 /** A task's second line: what a girl needs to know beside its name, in words. */
 function rowWords(item: TaskItem): string {
-  if (item.state === 'sent_back') return item.note ? `Have another look: ${item.note}` : 'Have another look';
+  if (item.state === 'sent_back') return item.note ? `Mirala otra vez: ${item.note}` : 'Mirala otra vez';
   const words: string[] = [];
-  if (item.your_turn) words.push('your turn');
-  if (item.habit && item.streak !== null && item.streak > 0) words.push(`${item.streak} ${item.streak === 1 ? 'day' : 'days'} in a row`);
-  if (item.part === 'anytime') words.push('any time today');
-  if (typeof item.href === 'string') words.push('ticks itself');
+  if (item.your_turn) words.push('te toca');
+  if (item.habit && item.streak !== null && item.streak > 0) words.push(`${item.streak} ${item.streak === 1 ? 'día seguido' : 'días seguidos'}`);
+  if (item.part === 'anytime') words.push('en cualquier momento del día');
+  if (typeof item.href === 'string') words.push('se marca sola');
   return words.join(' · ');
 }
 const keptItem = (item: TaskItem) => typeof item.href === 'string';
@@ -119,9 +119,9 @@ export function allDone(today: TasksToday): boolean {
 }
 /** The shop door's words: the count her list's read gave ("4 things you can get"), or the plain door when it gave none. */
 export function shopDoorWords(canGet: number | null | undefined): { big: string; small: string } {
-  if (typeof canGet !== 'number') return { big: 'The shop', small: 'see what you can get' };
-  if (canGet === 0) return { big: 'Nothing you can get yet', small: 'in the shop' };
-  return { big: canGet === 1 ? '1 thing you can get' : `${canGet} things you can get`, small: 'in the shop' };
+  if (typeof canGet !== 'number') return { big: 'La tienda', small: 'mirá lo que podés conseguir' };
+  if (canGet === 0) return { big: 'Todavía no podés conseguir nada', small: 'en la tienda' };
+  return { big: canGet === 1 ? '1 cosa que podés conseguir' : `${canGet} cosas que podés conseguir`, small: 'en la tienda' };
 }
 
 /** The crown over her ring on an all-done day: a drawn shape, presentation only. */
@@ -139,8 +139,8 @@ function Hooray({ name }: { name: string }) {
   return (
     <div className="twl-hooray" role="status">
       <span className="twl-hooray-stars" aria-hidden="true"><i /><i /><i /></span>
-      <b>All done!</b>
-      <span className="twl-hooray-words">Every task today, {name}. Your ring is gold.</span>
+      <b>¡Todo listo!</b>
+      <span className="twl-hooray-words">Todas las tareas de hoy, {name}. Tu anillo es de oro.</span>
     </div>
   );
 }
@@ -155,10 +155,10 @@ function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate 
   // The ring: a circle of radius 141 (300 px across, an 18 px stroke), its fill as long as the share done.
   const around = 2 * Math.PI * 141, share = total ? done / total : 0;
   const earned = today.items.reduce((sum, item) => sum + (item.done ? taskPays(item) ?? 0 : 0), 0);
-  const now = TASK_PART_LABEL[today.current_part];
+  const now = TASK_PART_NOW[today.current_part];
   return (
-    <section className="card twl-her" data-all-done={celebrate ? 'true' : undefined} aria-label={`${person.name} today`}>
-      <p className="label twl-label">Today <em>{today.current_part === 'anytime' ? 'any time' : `it’s the ${now.toLowerCase()}`}</em></p>
+    <section className="card twl-her" data-all-done={celebrate ? 'true' : undefined} aria-label={`${person.name} hoy`}>
+      <p className="label twl-label">Hoy <em>{today.current_part === 'anytime' ? 'cualquier momento' : now}</em></p>
       <div className="twl-bigring" data-share={Math.round(share * 100)}>
         <svg viewBox="0 0 300 300" width="300" height="300" aria-hidden="true" focusable="false">
           <circle className="twl-ring-track" cx="150" cy="150" r="141" />
@@ -168,18 +168,18 @@ function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate 
         <TaskPersonMark id={person.id} name={person.name} size={236} />
         {celebrate ? <Crown /> : null}
       </div>
-      <p className="twl-count" role="status">{all ? 'All done!' : <>{done} of {total} <small>done</small></>}</p>
+      <p className="twl-count" role="status">{all ? '¡Todo listo!' : <>{done} of {total} <small>done</small></>}</p>
       {koin ? <>
         <div className="twl-rule" />
-        <p className="label twl-label">My Burrow Koin <em>only mine</em></p>
-        <div className="twl-purse" role="img" aria-label={koin.balance < 0 ? `${person.name} owes ${-koin.balance} Burrow Koin` : `${person.name} has ${koin.balance} Burrow Koin to spend`}>
+        <p className="label twl-label">Mis galeones <em>solo míos</em></p>
+        <div className="twl-purse" role="img" aria-label={koin.balance < 0 ? `${person.name} debe ${-koin.balance} galeones` : `${person.name} tiene ${koin.balance} galeones para gastar`}>
           <span className="twl-purse-coin" data-picture="koin" ref={purse}><KitPicture place="root" name="koin" on="card" size={118} /></span>
           {koin.balance < 0
             ? <span className="twl-owes"><small>owes</small><b>{-koin.balance}</b></span>
             : <b className="twl-balance" data-counting={shown !== null && shown !== koin.balance ? '' : undefined}>{shown ?? koin.balance}</b>}
-          <span className="twl-purse-word"><b>Koin</b>{koin.balance < 0 ? 'to earn back' : 'to spend'}</span>
+          <span className="twl-purse-word"><b>galeones</b>{koin.balance < 0 ? 'para recuperar' : 'para gastar'}</span>
         </div>
-        <p className="twl-earned">earned today <b>{earned}</b></p>
+        <p className="twl-earned">ganados hoy <b>{earned}</b></p>
         {onShop ? (
           <button type="button" className="btn btn-quiet twl-teaser" onClick={onShop}>
             <span className="twl-teaser-pics" aria-hidden="true">
@@ -196,14 +196,14 @@ function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate 
 
 /** The tick box: a shape, filled with a tick when done, and its state in words for a reader. */
 function TickBox({ item, saving, onMark, size }: { item: TaskItem; saving: boolean; onMark: TasksWallListProps['onMark']; size: 'row' | 'tile' }) {
-  const label = `${item.name} · ${item.done ? 'done' : 'not done yet'}`;
+  const label = `${item.name} · ${item.done ? 'lista' : 'todavía no'}`;
   // The tick is an element of its own, drawn only when done: the box is then never an empty control, so it takes the
   // press like every other button (test/smooth-press.test.ts) and its tick scales with it.
   const mark = <span className="twl-tick-mark" aria-hidden="true" />;
   if (keptItem(item)) return <span className={`twl-tick is-${size}`} data-tick={item.done ? '' : undefined} role="img" aria-label={`${label} · ticks itself`}>{mark}</span>;
   return (
     <button type="button" className={`btn btn-quiet twl-tick is-${size}`} data-tick={item.done ? '' : undefined} aria-pressed={item.done}
-      aria-label={`${item.done ? 'Untick' : 'Tick'} ${item.name} · ${TASK_PART_LABEL[item.part]}`} data-saving={saving ? '' : undefined}
+      aria-label={`${item.done ? 'Desmarcar' : 'Marcar'} ${item.name} · ${TASK_PART_LABEL[item.part]}`} data-saving={saving ? '' : undefined}
       onClick={(event) => onMark(item, undefined, tapPoint(event))}>{mark}</button>
   );
 }
@@ -212,7 +212,7 @@ function TickBox({ item, saving, onMark, size }: { item: TaskItem; saving: boole
 function RowPicture({ item, size, readAloud, onHear }: { item: TaskItem; size: number; readAloud: boolean; onHear: TasksWallListProps['onHear'] }) {
   const picture = <TaskPictureMark picture={item.picture} name={item.name} size={size} />;
   return readAloud && !keptItem(item)
-    ? <button type="button" className="btn btn-quiet twl-pic" aria-label={`Hear ${item.name} in Daddy’s voice`} onClick={() => onHear(item)}>{picture}</button>
+    ? <button type="button" className="btn btn-quiet twl-pic" aria-label={`Escuchar ${item.name} con la voz de papá`} onClick={() => onHear(item)}>{picture}</button>
     : <span className="twl-pic">{picture}</span>;
 }
 
@@ -221,8 +221,8 @@ function Pays({ item, size }: { item: TaskItem; size: number }) {
   const pays = taskPays(item);
   if (pays === null) return null;
   return (
-    <span className="twl-pays" aria-label={`${item.done ? 'earned' : 'pays'} ${pays} Burrow Koin`}>
-      <small>{item.done ? 'earned' : 'pays'}</small>
+    <span className="twl-pays" aria-label={`${item.done ? 'ganó' : 'paga'} ${pays} galeones`}>
+      <small>{item.done ? 'ganó' : 'paga'}</small>
       <span className="twl-pays-coin" data-picture="koin" aria-hidden="true"><KitPicture place="root" name="koin" on="card" size={size} /></span>
       <b>{pays}</b>
     </span>
@@ -237,7 +237,7 @@ function Steps({ item, saving, onMark }: { item: TaskItem; saving: TasksWallList
       {item.steps.map((step) => (
         <button key={step.id} type="button" className={`btn btn-quiet twl-step${step.done ? ' is-done' : ''}`} aria-pressed={step.done}
           data-saving={saving(item, step.id) ? '' : undefined} onClick={(event) => onMark(item, step.id, tapPoint(event))}>
-          <span className="twl-step-box" data-tick={step.done ? '' : undefined} aria-hidden="true" />{step.name}<span className="tasks-sr">{step.done ? 'Done' : 'To do'}</span>
+          <span className="twl-step-box" data-tick={step.done ? '' : undefined} aria-hidden="true" />{step.name}<span className="tasks-sr">{step.done ? 'Hecho' : 'Por hacer'}</span>
         </button>
       ))}
     </span>
@@ -256,7 +256,7 @@ function Row({ item, saving, onMark, onHear, readAloud, just }: { item: TaskItem
       </div>
       <Pays item={item} size={40} />
       <TickBox item={item} saving={saving(item)} onMark={onMark} size="row" />
-      {just && pays !== null ? <span className="twl-earnword" aria-hidden="true">+{pays}<small>Koin</small></span> : null}
+      {just && pays !== null ? <span className="twl-earnword" aria-hidden="true">+{pays}<small>galeones</small></span> : null}
     </div>
   );
 }
@@ -271,7 +271,7 @@ function Tile({ item, saving, onMark, onHear, readAloud, picture, just }: { item
       <Steps item={item} saving={saving} onMark={onMark} />
       <span className="twl-tile-foot">
         {pays !== null ? (
-          <span className="twl-coins" aria-label={`${item.done ? 'earned' : 'pays'} ${pays} Burrow Koin`}>
+          <span className="twl-coins" aria-label={`${item.done ? 'ganó' : 'paga'} ${pays} galeones`}>
             {Array.from({ length: Math.min(pays, 5) }, (_, i) => <span key={i} className="twl-coin" aria-hidden="true"><KitPicture place="root" name="koin-small" on="card" size={44} /></span>)}
             <b>{pays}</b>
           </span>
@@ -279,7 +279,7 @@ function Tile({ item, saving, onMark, onHear, readAloud, picture, just }: { item
         <TickBox item={item} saving={saving(item)} onMark={onMark} size="tile" />
       </span>
       {item.state === 'sent_back' ? <span className="twl-sub">{rowWords(item)}</span> : null}
-      {just && pays !== null ? <span className="twl-earnword" aria-hidden="true">+{pays}<small>Koin</small></span> : null}
+      {just && pays !== null ? <span className="twl-earnword" aria-hidden="true">+{pays}<small>galeones</small></span> : null}
     </div>
   );
 }
@@ -481,20 +481,20 @@ export function TasksWallList({ person, today, koin, canGet, saving, onMark, onH
   return (
     <div className="twl" data-young={young ? 'true' : undefined} data-all-done={all ? 'true' : undefined} ref={root}>
       <HerCard person={person} today={today} koin={koin} canGet={doorCount} onShop={onShop} shown={purseShown} purse={purse} celebrate={all} />
-      <section className="card twl-list tasks-open-sheet" data-wall-list="" aria-label={`${person.name}’s list`}>
+      <section className="card twl-list tasks-open-sheet" data-wall-list="" aria-label={`La lista de ${person.name}`}>
         {shown ? <>
           <header className="twl-head">
             <PartPicture part={shown.part} size={84} />
             <div className="twl-head-words">
-              <h2 className="twl-part-word">{shown.part === 'anytime' ? 'Any time' : TASK_PART_LABEL[shown.part]}</h2>
+              <h2 className="twl-part-word">{shown.part === 'anytime' ? 'Cualquier momento' : TASK_PART_LABEL[shown.part]}</h2>
               <p className="twl-part-sub"><b>{WHEN_WORD[shown.when]}</b> {doneWords(shown)}</p>
             </div>
-            <nav className="twl-others" aria-label="The other parts of the day">
+            <nav className="twl-others" aria-label="Los otros momentos del día">
               {pages.filter((page) => page !== shown).map((page) => (
                 <button key={page.part} type="button" className="btn btn-quiet twl-other" data-part={page.part} onClick={() => choose(page.part)}>
                   <PartPicture part={page.part} size={56} />
-                  <span className="twl-other-words"><b>{page.part === 'anytime' ? 'Any time' : TASK_PART_LABEL[page.part]}</b>
-                    <span>{page.when === 'now' ? 'now · ' : ''}{page.done === page.total ? <><i className="twl-done-mark" aria-hidden="true" />all done</> : `${page.total - page.done} to do`}</span></span>
+                  <span className="twl-other-words"><b>{page.part === 'anytime' ? 'Cualquier momento' : TASK_PART_LABEL[page.part]}</b>
+                    <span>{page.when === 'now' ? 'now · ' : ''}{page.done === page.total ? <><i className="twl-done-mark" aria-hidden="true" />todo listo</> : `faltan ${page.total - page.done}`}</span></span>
                 </button>
               ))}
             </nav>
@@ -514,7 +514,7 @@ export function TasksWallList({ person, today, koin, canGet, saving, onMark, onH
             </div>
           </>}
           {pageCount > 1 ? <button type="button" className="btn btn-quiet tasks-list-more twl-more" data-wall-list-more="" onClick={() => setRowPage((onPage + 1) % pageCount)}>{fitPageWords(onPage, pageCount)}</button> : null}
-        </> : <h2 className="twl-empty">Nothing on your list today.</h2>}
+        </> : <h2 className="twl-empty">Hoy no tenés nada en tu lista.</h2>}
       </section>
       {flight ? (
         <div className="twl-flight" key={flight.seq} aria-hidden="true">

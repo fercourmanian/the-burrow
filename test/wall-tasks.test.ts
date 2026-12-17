@@ -35,9 +35,9 @@ describe('wall Tasks · rings', () => {
   test('one ring per child with a list, filled done over total, counted "n of m" as the board counts', () => {
     const rings = taskRings(FAMILY);
     expect(rings.map((ring) => [ring.id, ring.done, ring.total, ring.words])).toEqual([
-      ['u-maya', 2, 4, '2 of 4'],
-      ['u-nora', 3, 3, 'All done!'],
-      ['u-eli', 0, 0, 'Nothing today'],
+      ['u-maya', 2, 4, '2 de 4'],
+      ['u-nora', 3, 3, '¡Todo listo!'],
+      ['u-eli', 0, 0, 'Nada hoy'],
     ]);
     expect(rings[0]!.pct).toBe(50);
     // The board behind FAMILY says "<left> left / of <total> today" over the same items.
@@ -55,13 +55,13 @@ describe('wall Tasks · rings', () => {
   });
 
   test('the small label says the count is the whole day, and which part of it is now', () => {
-    expect(tasksPartLine(FAMILY)).toBe('today · afternoon now');
-    expect(tasksPartLine({ ...FAMILY, current_part: 'anytime' })).toBe('today');
+    expect(tasksPartLine(FAMILY)).toBe('hoy · es de tarde');
+    expect(tasksPartLine({ ...FAMILY, current_part: 'anytime' })).toBe('hoy');
   });
 
   test('no task lists: the card says so in words', () => {
     const html = renderToStaticMarkup(createElement(TasksCard, { board: { ...FAMILY, lists: [] }, onRing: () => {} }));
-    expect(html).toContain('No task lists today');
+    expect(html).toContain('Hoy no hay listas de tareas');
     expect(html).not.toContain('data-wall-ring');
   });
 });
@@ -72,7 +72,7 @@ describe('wall Tasks · done', () => {
     expect(html).toMatch(/data-wall-ring="u-nora"[^>]*data-done="true"/);
     expect(html).toMatch(/data-wall-ring="u-maya"[^>]*data-done="false"/);
     expect(html).toMatch(/data-wall-ring="u-eli"[^>]*data-done="false"/);
-    expect(html).toContain('All done!');
+    expect(html).toContain('¡Todo listo!');
   });
 });
 
@@ -109,7 +109,7 @@ describe('wall Tasks · wall tick and remote tick', () => {
     await reader.read();
     answer = board([['u-maya', 'Maya', [true, true, true, false]]]);
     await reader.read();
-    expect(taskRings(applied.at(-1)!)[0]!.words).toBe('3 of 4');
+    expect(taskRings(applied.at(-1)!)[0]!.words).toBe('3 de 4');
   });
 
   test('wall tick: a reload asked for while an older read is in flight reads again at once, never settling on the older answer', async () => {
@@ -140,7 +140,7 @@ describe('wall Tasks · wall tick and remote tick', () => {
     await alsoAfterTick;
     // The poll and both reloads each went to the house; none waited for another (ISC-19).
     expect(loads).toBe(3);
-    expect(taskRings(applied.at(-1)!)[0]!.words).toBe('3 of 4');
+    expect(taskRings(applied.at(-1)!)[0]!.words).toBe('3 de 4');
   });
 
   test('remote tick: the shell reads the panel again often enough that a read and its answer both land inside 60 seconds', () => {

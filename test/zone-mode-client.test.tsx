@@ -211,7 +211,7 @@ describe('C26 control gating: Start when idle, +5 / Restart / Stop while running
   test('idle: one Start button, the minutes, and today’s last roll call', () => {
     const html = renderToStaticMarkup(createElement(ZoneHomeCard, { me: SAM, view: ended('swept', T0 + 27 * MIN, true), skew: 0, onView: NOOP }));
     expect(html.match(/<button/g)).toHaveLength(1);
-    expect(html).toContain('Start zone mode');
+    expect(html).toContain('Empezar el modo zonas');
     expect(html).toContain('30 minutes.');
     expect(html).toContain('Earlier today · ended 07:37');
     expect(html).toContain('Swept at 07:37');
@@ -285,7 +285,7 @@ describe('C28 a girl sees the countdown and her own open zones, ticked through t
     const v = running({}, false);
     const done: TasksToday = { ...LEO_TODAY, items: LEO_TODAY.items.map(i => (i.id === 'p' ? { ...i, done: true, state: 'done' as const } : i)) };
     const html = renderToStaticMarkup(createElement(ZoneGirlView, { me: LEO, session: v.session!, serverNow: Date.parse(v.session!.now), today: done, onMark: NOOP }));
-    expect(html).toContain('All zones done');
+    expect(html).toContain('Todas las zonas listas');
     expect(html).toContain('You finished your zones!');
     expect(html).toContain('<svg class="seal"');
   });
@@ -366,7 +366,7 @@ describe('C27 the wall scoreboard', () => {
     expect(html).toContain('>23:41<');
     expect(html).toContain('Morning zones · started 07:10 by Sam, from the home page');
     expect(html).toContain('Next call: <b>halftime at 15 left</b>');
-    expect(html).toContain('Tap your face, then your PIN, to tick a zone.');
+    expect(html).toContain('Tocá tu cara y después tu PIN para marcar una zona.');
     expect(html.match(/aria-label="Open with (Mommy|Daddy)’s PIN"/g)).toHaveLength(2);
     expect(html).toContain('<span class="zw-face-name">Mommy</span>');
     expect(html).toContain('<span class="zw-face-name">Daddy</span>');
@@ -382,14 +382,14 @@ describe('C27 the wall scoreboard', () => {
     const last = wall(running(), T0 + 29 * MIN + 2_000);
     expect(last).toContain(`<div class="zw-ribbon" role="status">${STAR}Last call · one minute${STAR}</div>`);
     expect(last).toContain('class="zw is-lastcall"');
-    expect(last).toContain('<b>Last call</b>');
+    expect(last).toContain('<b>Última llamada</b>');
   });
 
   test('a parent wall session gets the controls in the footer', () => {
     const foot = { ...LOCKED, parent: { name: 'Mommy', left: 54 }, controls: zoneControls({ active: true }, true) };
     const html = wall(running(), T0 + 9 * MIN, foot);
     expect(html).toContain('<b>Mommy</b> is in');
-    expect(html).toContain('locks in 54 s');
+    expect(html).toContain('se cierra en 54 s');
     expect(html).toContain('+5');
     expect(html).toContain('Restart');
     expect(html).toContain('Stop');
@@ -400,15 +400,15 @@ describe('C27 the wall scoreboard', () => {
     const swept = wall(ended('swept', T0 + 27 * MIN), T0 + 27 * MIN + 5_000);
     expect(swept).toContain('Every zone is done!');
     expect(swept).toContain('3 minutes early');
-    expect(swept).toContain('The wall goes back to normal at 07:39.');
-    expect(swept).toContain('Well done, kids.');
+    expect(swept).toContain('La pared vuelve a la normalidad a las 07:39.');
+    expect(swept).toContain('¡Muy bien, chicos!');
     const buzzer = wall(ended('buzzer', T0 + 30 * MIN), T0 + 30 * MIN + 5_000);
     expect(buzzer).toContain('Time!');
     expect(buzzer.match(/not finished/g)).toHaveLength(4);
     expect(buzzer).toContain('still open: Living Room, Backyard, Girls Bathroom');
     expect(buzzer).toContain('The wall goes back to normal at 07:42.');
     const parent = wall(ended('buzzer', T0 + 30 * MIN), T0 + 30 * MIN + 5_000, { ...LOCKED, parent: { name: 'Daddy', left: 40 }, controls: ['start'] });
-    expect(parent).toContain('Start zone mode again');
+    expect(parent).toContain('Empezar el modo zonas de nuevo');
   });
 
   test('a girl with 5 or more open zones shows the first 3 and "+N more", never overflowing 4 rows, while 4 keeps all 4', () => {

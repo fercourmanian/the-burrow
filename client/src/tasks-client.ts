@@ -17,11 +17,11 @@ export type TaskWallSession = {token:string;parent:boolean;user:string};
 export function wallSessionTransport(options:{current:()=>TaskWallSession|null;live:()=>boolean;close:()=>void;send:<T>(session:TaskWallSession,path:string,method:string,body?:unknown)=>Promise<T>}):TaskTransport {
   return async<T,>(path:string,method='GET',body?:unknown)=>{
     const opened=options.current();
-    if(!opened||!options.live()){options.close();throw new Error('Open your list with your PIN again.');}
+    if(!opened||!options.live()){options.close();throw new Error('Abrí tu lista otra vez con tu PIN.');}
     try {
       const value=await options.send<T>(opened,path,method,body);
-      if(options.current()!==opened)throw new Error('The wall list has closed.');
-      if(!options.live()){options.close();throw new Error('Open your list with your PIN again.');}
+      if(options.current()!==opened)throw new Error('La lista de la pared se cerró.');
+      if(!options.live()){options.close();throw new Error('Abrí tu lista otra vez con tu PIN.');}
       return value;
     } catch(error) {
       if(options.current()===opened&&error instanceof Error&&'status' in error&&error.status===403)options.close();
@@ -29,7 +29,9 @@ export function wallSessionTransport(options:{current:()=>TaskWallSession|null;l
     }
   };
 }
-export const TASK_PART_LABEL = {morning:'Morning',afternoon:'Afternoon',evening:'Evening',anytime:'Any time today'};
+export const TASK_PART_LABEL = {morning:'Mañana',afternoon:'Tarde',evening:'Noche',anytime:'En cualquier momento del día'};
+/** "es de mañana", "es de noche": the part of the day that is now, as a child says it. */
+export const TASK_PART_NOW = {morning:'es de mañana',afternoon:'es de tarde',evening:'es de noche',anytime:'cualquier momento'};
 export const taskKey = (item: {id:string;part:string}) => `${item.id}:${item.part}`;
 /** Presentation order only; membership, due dates and turns remain server-owned. */
 export function taskPartOrder(current:TaskPart):TaskPart[] {
@@ -73,7 +75,7 @@ export function acknowledgeTaskSteps(draft:TaskDraft,submitted:TaskDraft['steps'
   return {...draft,steps:draft.steps.map(step=>{const id=ids.get(step.id);return id?{...step,id,persisted:true}:submittedIds.has(step.id)?{...step,persisted:false}:step;})};
 }
 export function taskInput(draft: TaskDraft): TaskInput {
-  if (!draft.name.trim()) throw new Error('Give the task a name.');
+  if (!draft.name.trim()) throw new Error('Ponele un nombre a la tarea.');
   validateRule(draft.rule);
   return {...draft,name:draft.name.trim(),picture:draft.picture||pictureFor(draft.name),
     steps:draft.steps.filter(step=>step.name.trim()).map(step=>step.persisted?{id:step.id,name:step.name.trim()}:step.name.trim()),
@@ -117,7 +119,7 @@ export function createTaskSpeaker(request: TaskTransport, audio: (path:string,si
   urls: Pick<typeof URL,'createObjectURL'|'revokeObjectURL'> = URL) {
   let controller:AbortController|null=null,playing:ReturnType<typeof player>|null=null,url:string|null=null,readyId:string|null=null;
   const stop=()=>{speaking.delete(stop);controller?.abort();controller=null;playing?.pause();playing=null;if(url)urls.revokeObjectURL(url);url=null;readyId=null;};
-  const play=async()=>{try{await playing!.play();}catch{throw new Error('Daddy’s voice is ready. Tap the picture again.');}};
+  const play=async()=>{try{await playing!.play();}catch{throw new Error('La voz de papá está lista. Tocá el dibujo otra vez.');}};
   return {stop,async speak(id:string) {
     if(documentRetired())return;
     // A phone can forget the original gesture during generation/fetch. Keep the
@@ -126,7 +128,7 @@ export function createTaskSpeaker(request: TaskTransport, audio: (path:string,si
     stop();const current=new AbortController();controller=current;speaking.add(stop);
     const state=await request<{state:string;audio?:string;message?:string}>(`/tasks/${encodeURIComponent(id)}/narration`,'POST');
     if(current.signal.aborted)return;
-    if(state.state!=='ready'||!state.audio)throw new Error(state.message??'Daddy’s voice is not ready right now.');
+    if(state.state!=='ready'||!state.audio)throw new Error(state.message??'La voz de papá no está lista ahora.');
     const blob=await audio(state.audio,current.signal);if(current.signal.aborted)return;
     url=urls.createObjectURL(blob);playing=player(url);readyId=id;playing.onended=stop;
     await play();

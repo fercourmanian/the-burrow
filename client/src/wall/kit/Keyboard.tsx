@@ -28,7 +28,7 @@ export type KeyboardProps = {
   label?: string;
 };
 
-export function Keyboard({ value, onChange, max = TYPE_MAX, label = 'Keyboard' }: KeyboardProps) {
+export function Keyboard({ value, onChange, max = TYPE_MAX, label = 'Teclado' }: KeyboardProps) {
   const [shift, setShift] = useState<ShiftChoice>(null);
   const [layer, setLayer] = useState<KeyLayer>('letters');
   // Every value is read here, at the tap, from this render; nothing is read inside a state updater.
@@ -77,19 +77,19 @@ export function KeyboardView({ value, shift, layer, max, label, onPress }: Keybo
         className={`wall-kit-key is-word is-wide${capitals ? ' is-on' : ''}`}
         data-key="shift"
         aria-pressed={capitals}
-        aria-label={capitals ? 'Shift, on: the next letter is a capital' : 'Shift'}
+        aria-label={capitals ? 'Mayúscula activada: la próxima letra va en mayúscula' : 'Mayúscula'}
         disabled={layer !== 'letters'}
         onClick={() => onPress({ kind: 'shift' })}
       >
         <KitIcon name="shift" />
-        <span>{capitals ? 'ON' : 'shift'}</span>
+        <span>{capitals ? 'SÍ' : 'shift'}</span>
       </button>
       {bottom!.map((mark) => char(mark))}
-      <button type="button" className="wall-kit-key is-word is-wide" data-key="delete" aria-label="Delete the last letter" onClick={() => onPress({ kind: 'delete' })}>
+      <button type="button" className="wall-kit-key is-word is-wide" data-key="delete" aria-label="Borrar la última letra" onClick={() => onPress({ kind: 'delete' })}>
         <KitIcon name="delete" />
         <span>delete</span>
       </button>
-      <button type="button" className="wall-kit-key is-word is-wide" data-key="layer" aria-label={layer === 'letters' ? 'Numbers and marks' : 'Letters'} onClick={() => onPress({ kind: 'layer' })}>
+      <button type="button" className="wall-kit-key is-word is-wide" data-key="layer" aria-label={layer === 'letters' ? 'Números y signos' : 'Letras'} onClick={() => onPress({ kind: 'layer' })}>
         {layer === 'letters' ? '123' : 'ABC'}
       </button>
       {char(KEY_EXTRAS[0])}
@@ -97,11 +97,11 @@ export function KeyboardView({ value, shift, layer, max, label, onPress }: Keybo
         type="button"
         className="wall-kit-key is-space"
         data-key="space"
-        aria-label={full ? `Full: ${max} letters is the most` : 'Space'}
+        aria-label={full ? `Lleno: el máximo es ${max} letras` : 'Espacio'}
         disabled={full}
         onClick={() => onPress({ kind: 'space' })}
       >
-        {full ? `full · ${max} letters` : 'space'}
+        {full ? `lleno · ${max} letras` : 'space'}
       </button>
       {char(KEY_EXTRAS[1])}
       {char(KEY_EXTRAS[2])}

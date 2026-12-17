@@ -144,7 +144,7 @@ describe('ISC-197 cold start: a door opened before the house has answered', () =
   test('cold start: when the first panel arrives the same door shows it', () => {
     const html = host('family', tasksPanel(2));
     expect(html).toContain('Eli');
-    expect(html).not.toContain('No task lists are on the wall today');
+    expect(html).not.toContain('Hoy no hay listas de tareas en la pared');
   });
 });
 

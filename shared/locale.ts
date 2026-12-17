@@ -43,3 +43,18 @@ export function yearsAgoWords(years: number): string {
   if (years === 1) return 'el año pasado';
   return `hace ${numberWords(years, true)} años`;
 }
+
+/** The family's coin, as the Harry Potter books in Spanish name it: "1 galeón", "12 galeones". */
+export const COIN = 'galeones';
+export function coinWord(count: number): string {
+  return Math.abs(count) === 1 ? 'galeón' : 'galeones';
+}
+export function coinsText(count: number): string {
+  return `${count} ${coinWord(count)}`;
+}
+
+/** A speaker's state as the house reports it ("Playing", "TV audio"…), in the family's words. The state itself stays as sent. */
+const MUSIC_STATE_WORDS: Record<string, string> = { Offline: 'Sin conexión', 'TV audio': 'Audio de la tele', Playing: 'Sonando', Paused: 'En pausa', Idle: 'Libre' };
+export function musicStateWord(state: string): string {
+  return MUSIC_STATE_WORDS[state] ?? state;
+}

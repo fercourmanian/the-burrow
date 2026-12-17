@@ -233,7 +233,7 @@ describe('when it is up', () => {
     press(LeadPhoto({ shown: entry(SLIDES[0]!), coming: null, onOpen }));
     press(LeadPhoto({ shown: entry(SLIDES[0]!), coming: entry(SLIDES[1]!), onOpen }));
     expect(tapped).toEqual([SLIDES[0]!.src, SLIDES[1]!.src]);
-    expect(LeadPhoto({ shown: entry(SLIDES[0]!), coming: entry(SLIDES[2]!), onOpen }).props['aria-label']).toBe('Delia, 2024. Open this photograph in the photo viewer');
+    expect(LeadPhoto({ shown: entry(SLIDES[0]!), coming: entry(SLIDES[2]!), onOpen }).props['aria-label']).toBe('Delia, 2024. Abrir esta foto en el visor');
   });
 
   test('keyboard Enter or Space on the focused lead photograph keeps it up to activate onOpen; other keys dismiss the page', async () => {
@@ -444,7 +444,7 @@ describe('the page and a running timer', () => {
       wall.wait(300_000);
       await wall.second();
       expect(wall.up()).toBe(true);
-      expect(wall.left()).toEqual(['14:59left']);
+      expect(wall.left()).toEqual(['14:59faltan']);
       expect(wall.text()).toContain('STOP PRESSTemporizador de pasta14:59left+1 more');
       const risen = wall.counts();
       expect(risen.FrontPageView).toBe(1);
@@ -546,7 +546,7 @@ describe('what it says', () => {
     expect(html).toContain('data-event-faces="u-delia u-mama"');
     // The weather, the supper, the countdown, the note.
     expect(words).toContain('61°');
-    expect(words).toContain('Partly cloudy');
+    expect(words).toContain('Parcialmente nublado');
     expect(words).toContain('High 64° · Low 45°');
     expect(words).toContain('Potato soup');
     expect(html).toContain('data-front-countdown="c1"');
@@ -554,12 +554,12 @@ describe('what it says', () => {
     expect(html).toContain('data-front-item="note"');
     // Six rings, each with a name and a count in words; a finished one says so and wears a tick.
     expect(html.match(/class="wall-front-girl"/g)?.length).toBe(6);
-    expect(words).toContain('All done!');
+    expect(words).toContain('¡Todo listo!');
     expect(html).toContain('data-done="true"');
     expect(html).toContain('wall-front-tick');
     // Nothing missing is drawn as an empty item: no dinner, no countdown, no note says so once, in words.
     const bare = text(draw({ panel: panel({ blocks: { grocery: { items: [] }, owlery: { flights: [], broadcasts: [], note: null }, calendar: calendar([]) } }) }));
-    expect(bare).toContain('No supper, countdown or note on the board yet');
+    expect(bare).toContain('Todavía no hay cena, cuenta regresiva ni nota en la pared');
     expect(bare).toContain('Hoy no hay nada más en el calendario');
   });
 
@@ -689,7 +689,7 @@ describe('what it says', () => {
       expect(dom.container.findAll('data-front', 'layer')).toHaveLength(1);
       const nophoto = dom.container.findAll('data-front-nophoto');
       expect(nophoto).toHaveLength(1);
-      expect(nophoto[0]!.textContent).toContain('No Live Photos from this day in earlier years');
+      expect(nophoto[0]!.textContent).toContain('No hay fotos en movimiento de este día en otros años');
       expect(dom.container.findAll('data-front-lead')).toHaveLength(0);
       // Zero photo <img> elements (only the masthead / kit marks may exist, never a pensieve asset img).
       const photoImgs = dom.container.findAll('src').filter((el) => el.tagName.toLowerCase() === 'img' && (el.getAttribute('src') ?? '').includes('/pensieve/asset/'));
@@ -786,7 +786,7 @@ describe('what it says', () => {
       expect(dom.container.findAll('data-front-lead')).toHaveLength(0);
       const nophoto = dom.container.findAll('data-front-nophoto');
       expect(nophoto).toHaveLength(1);
-      expect(nophoto[0]!.textContent).toContain('No Live Photos from this day in earlier years');
+      expect(nophoto[0]!.textContent).toContain('No hay fotos en movimiento de este día en otros años');
 
       await act(() => { root.unmount(); });
     } finally {
@@ -1122,22 +1122,22 @@ describe('what it says', () => {
 
   test('lost the house: the front page says so in words, holds the calendar and the weather, and never prints yesterday\'s items as today\'s', () => {
     const lost = text(draw({ lost: 'Lost the house · last heard 14:10' }));
-    expect(lost).toContain('Not printed');
-    expect(lost).toContain('The house has not answered');
-    expect(lost).toContain('The Calendar Has Not Called In');
+    expect(lost).toContain('Sin datos');
+    expect(lost).toContain('La casa no respondió');
+    expect(lost).toContain('El calendario no respondió');
     expect(lost).toContain('Dos historias guardadas · ver adentro');
     expect(lost).not.toContain("Cora's piano lesson");
     // A calendar out of step says so too, with when it was last heard.
     const stale = text(draw({ panel: panel({ blocks: { calendar: calendar([event('b', "Cora's piano lesson", 60)], { stale: true }) } }) }));
-    expect(stale).toContain('The Calendar Has Not Called In');
+    expect(stale).toContain('El calendario no respondió');
     expect(stale).toContain('Una historia guardada · ver adentro');
     // Yesterday's panel, through the wall's one day rule: no event, no dinner, no rings, no weather forecast from it.
     const yesterday = todaysPanel(panel({ today: new Date(NOW.getTime() - 86_400_000).toISOString() }), NOW);
     const held = text(draw({ panel: yesterday }));
     expect(held).not.toContain("Cora's piano lesson");
     expect(held).not.toContain('Potato soup');
-    expect(held).not.toContain('All done!');
-    expect(held).toContain('The Calendar Has Not Called In');
+    expect(held).not.toContain('¡Todo listo!');
+    expect(held).toContain('El calendario no respondió');
     expect(dayAhead(calendar([event('b', 'x', 60)], { date: '2026-11-21' }), NOW).rows).toEqual([]);
   });
 });

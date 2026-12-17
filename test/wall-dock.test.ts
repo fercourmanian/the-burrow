@@ -281,7 +281,7 @@ describe('ISC-29 and ISC-30 each door opens a full-stage view with one Home cont
         const homes = html.match(/<button[^>]*data-wall-home=""[^>]*>/g) ?? [];
         expect(homes).toHaveLength(1);
         expect(homes[0]).toContain('type="button"');
-        expect(html).toContain('HOME</span>');
+        expect(html).toContain('INICIO</span>');
       }
     });
   }
@@ -295,8 +295,8 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
     expect(html).toContain('class="pv-panel"');
     expect(html).toContain('class="bread-panel"');
     expect(html).toContain('Groceries · 2 needed');
-    expect(html).toContain('An owl is winging its way to Leo');
-    expect(html).toContain('The Quill');
+    expect(html).toContain('Una lechuza va volando hacia Leo');
+    expect(html).toContain('La Pluma');
   });
 
   test('day: on the kitchen kiosk (?voice=1), which has no keyboard, the grocery list has no text box', () => {
@@ -311,7 +311,7 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
       const html = atAddress(search, () => render('day'));
       expect(html, search).toContain('panel-groceries');
       expect(html, search).toMatch(/<form class="row"[^>]*>\s*<input[^>]*name="grocery-item"/);
-      expect(html, search).toContain('aria-label="Add a grocery item"');
+      expect(html, search).toContain('aria-label="Agregar algo a las compras"');
       expect(html, search).toContain('placeholder="Add an item and press Enter"');
     }
     // With no window at all (this markup render) the screen is not the kiosk either.
@@ -331,7 +331,7 @@ describe('ISC-32 FAMILY opens the tasks board for every child, ticking behind he
     expect(html).toContain('Open Nora’s list with a PIN');
     expect(html).toContain('Open Eli’s list with a PIN');
     expect(html).toContain('Tap your face, then your PIN, to tick your list.');
-    expect(html).toContain('aria-label="The Remembrall"');
+    expect(html).toContain('aria-label="La Recordadora"');
     expect(html).toContain('3 <small>due</small>');
     expect(html).toContain('5 · 4 min');
     expect(html).toContain('telly-panel');
@@ -395,7 +395,7 @@ describe('ISC-13 each block behind a door is on that door', () => {
 
   test('reachable: THE HOUSE with no map says so in words instead of an empty stage', () => {
     const html = render('house');
-    expect(html).toContain('The Map is not on the wall today.');
+    expect(html).toContain('Hoy el Mapa no está en la pared.');
   });
 });
 
@@ -454,13 +454,13 @@ describe('ISC-2 a pane never scrolls: it zooms to a readable floor, then pages w
   });
 
   test('the paging button says which page is up and turns back to the start from the last', () => {
-    expect(panePageWords(0, 3)).toBe('More · page 1 of 3');
-    expect(panePageWords(1, 3)).toBe('More · page 2 of 3');
-    expect(panePageWords(2, 3)).toBe('Back to the start · page 3 of 3');
+    expect(panePageWords(0, 3)).toBe('Más · página 1 de 3');
+    expect(panePageWords(1, 3)).toBe('Más · página 2 de 3');
+    expect(panePageWords(2, 3)).toBe('Volver al principio · página 3 de 3');
   });
 
   test('a pane wraps each section in a block of its own, draws nothing for an empty one, and no paging button until it needs one', () => {
-    const html = renderToStaticMarkup(createElement(WallFit, { label: 'The house list', children: [createElement('p', { key: 'a' }, 'milk'), null, createElement('p', { key: 'b' }, 'eggs')] }));
+    const html = renderToStaticMarkup(createElement(WallFit, { label: 'La lista de la casa', children: [createElement('p', { key: 'a' }, 'milk'), null, createElement('p', { key: 'b' }, 'eggs')] }));
     expect(html).toContain('class="wall-pane-view"');
     expect(html.match(/class="wall-pane-block"/g) ?? []).toHaveLength(2);
     expect(html).not.toContain('data-wall-pane-more');
@@ -507,11 +507,11 @@ describe('ISC-2 behind FAMILY: whole rows, the rest counted in words or paged', 
   });
 
   test('the words: to do and done told apart, nothing when every row shows', () => {
-    expect(moreWords(12)).toBe('+12 more to do');
-    expect(moreWords(12, 3)).toBe('+12 more to do · 3 done');
-    expect(moreWords(0, 15)).toBe('+15 done');
+    expect(moreWords(12)).toBe('+faltan 12');
+    expect(moreWords(12, 3)).toBe('+faltan 12 · 3 listas');
+    expect(moreWords(0, 15)).toBe('+15 listas');
     expect(moreWords(0, 0)).toBe('');
-    expect(fitPageWords(0, 3)).toBe('More · page 1 of 3');
+    expect(fitPageWords(0, 3)).toBe('Más · página 1 de 3');
     expect(fitPageWords(2, 3)).toBe('Back to the start · page 3 of 3');
   });
 

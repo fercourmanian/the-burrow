@@ -114,15 +114,15 @@ describe('zone without tasks', () => {
 
   test('zone without tasks: a running session the wall\'s reader holds shows its countdown and scoreboard with no tasks block', () => {
     const html = familyWith(RUNNING);
-    expect(html).toContain('aria-label="Zone mode"');
-    expect(html).not.toContain('No task lists are on the wall today.');
+    expect(html).toContain('aria-label="Modo zonas"');
+    expect(html).not.toContain('Hoy no hay listas de tareas en la pared.');
     // A parent's PIN opens on a girl's list, which needs the board: the foot says it is waiting.
-    expect(html).toContain('Parent PINs open once the Tasks board answers.');
+    expect(html).toContain('Los PIN de mamá y papá funcionan cuando responde el tablero de tareas.');
   });
 
   test('zone without tasks: with no session, FAMILY still says no task lists are on the wall', () => {
     const html = familyWith(IDLE);
-    expect(html).toContain('No task lists are on the wall today.');
+    expect(html).toContain('Hoy no hay listas de tareas en la pared.');
     expect(html).not.toContain('aria-label="Zone mode"');
   });
 });
@@ -189,7 +189,7 @@ describe('ISC-4 behind FAMILY: every control in the hosted Tasks board is a fing
       session: { token: 'wall-1', parent: true, user: 'u-sam' }, person: { id: 'u-alma', name: 'Alma', glyph: '🦊' },
       request: (async () => ({})) as never, left: 60, onClose: () => {}, onEdit: () => {}, onZoneStart: () => {}, paged: true,
     }));
-    expect(html).toContain('>Change family lists</button>');
+    expect(html).toContain('>Cambiar las listas de la familia</button>');
     expect(html).toContain('>Start zone mode</button>');
   });
 

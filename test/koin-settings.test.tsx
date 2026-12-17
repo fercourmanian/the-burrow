@@ -131,9 +131,9 @@ describe('when a send fails, the page says whether it knows', () => {
     expect(typeof words).toBe('function');
     const refused = Object.assign(new Error('switch her on to earn Koin first'), { status: 400 });
     expect(words(refused, 'Tap again.')).toBe('switch her on to earn Koin first That was not saved.');
-    for (const lost of [new TypeError('Failed to fetch'), new SyntaxError('Unexpected end of JSON input'), Object.assign(new Error('something went wrong'), { status: 502 }), 'gone']) {
+    for (const lost of [new TypeError('Failed to fetch'), new SyntaxError('Unexpected end of JSON input'), Object.assign(new Error('algo salió mal'), { status: 502 }), 'gone']) {
       const said = words(lost, 'Tap again: it will not give twice.');
-      expect(said, String(lost)).toContain('not sure');
+      expect(said, String(lost)).toContain('no sabemos');
       expect(said, String(lost)).not.toContain('not saved');
       expect(said, String(lost)).toContain('Tap again: it will not give twice.');
     }

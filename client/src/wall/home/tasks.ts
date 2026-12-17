@@ -1,5 +1,5 @@
 import type { TasksBoard } from '../../api.ts';
-import { TASK_PART_LABEL } from '../../tasks-client.ts';
+import { TASK_PART_NOW } from '../../tasks-client.ts';
 
 /**
  * One ring per child on the home board (ISC-17, ISC-18). A ring counts exactly
@@ -17,7 +17,7 @@ export type TaskRing = {
   /** 0 to 100, rounded. */
   pct: number;
   finished: boolean;
-  /** "2 of 4", "All done!", or "Nothing today". */
+  /** "2 of 4", "¡Todo listo!", or "Nada hoy". */
   words: string;
 };
 
@@ -34,13 +34,13 @@ export function taskRings(board: TasksBoard): TaskRing[] {
       total,
       pct: total === 0 ? 0 : Math.round((done / total) * 100),
       finished,
-      words: total === 0 ? 'Nothing today' : finished ? 'All done!' : `${done} of ${total}`,
+      words: total === 0 ? 'Nada hoy' : finished ? '¡Todo listo!' : `${done} de ${total}`,
     };
   });
 }
 
 /** The card's small label: the count covers the whole day; the part of the day that is now, when the board has one. */
 export function tasksPartLine(board: TasksBoard): string {
-  if (board.current_part === 'anytime') return 'today';
-  return `today · ${TASK_PART_LABEL[board.current_part].toLowerCase()} now`;
+  if (board.current_part === 'anytime') return 'hoy';
+  return `hoy · ${TASK_PART_NOW[board.current_part]}`;
 }

@@ -122,7 +122,7 @@ describe('the all-done day: a gold ring under a drawn crown, "All done!" in word
     const done = list(today(ALL));
     expect(done).toContain('<section class="card twl-her" data-all-done="true"');
     expect(done).toContain('<svg class="twl-crown"');
-    expect(done).toContain('<p class="twl-count" role="status">All done!</p>');
+    expect(done).toContain('<p class="twl-count" role="status">¡Todo listo!</p>');
     expect(done).toContain('<div class="twl-hooray" role="status"><span class="twl-hooray-stars" aria-hidden="true"><i></i><i></i><i></i></span><b>All done!</b><span class="twl-hooray-words">Every task today, Cora. Your ring is gold.</span></div>');
     // Her rows are all still there, each with its picture, under the banner.
     expect(done.match(/class="twl-row is-done"/g)).toHaveLength(3);
@@ -161,7 +161,7 @@ describe('the youngest\'s tiles carry a task\'s steps and a parent\'s send-back 
     }));
     expect(html).toContain('class="twl-tile"');
     const chips = [...html.matchAll(/<button type="button" class="btn btn-quiet twl-step( is-done)?" aria-pressed="(true|false)"[^>]*>.*?<\/button>/g)];
-    expect(chips.map((m) => m[0].replace(/<[^>]+>/g, ''))).toEqual(['SocksDone', 'ShoesTo do']);
+    expect(chips.map((m) => m[0].replace(/<[^>]+>/g, ''))).toEqual(['SocksHecho', 'ShoesPor hacer']);
     expect(chips.map((m) => m[2])).toEqual(['true', 'false']);
   });
 
@@ -184,7 +184,7 @@ describe('the youngest\'s tiles carry a task\'s steps and a parent\'s send-back 
   test('a sent-back tile says the parent\'s note, not only "Have another look"', () => {
     const html = list(today([item('y2', 'Tidy toys', 'toys', 'afternoon', false, { state: 'sent_back', note: 'the blocks too' })], true));
     expect(html).toContain('class="twl-tile"');
-    expect(html).toContain('Have another look: the blocks too');
+    expect(html).toContain('Mirala otra vez: the blocks too');
     const bare = list(today([item('y2', 'Tidy toys', 'toys', 'afternoon', false, { state: 'sent_back' })], true));
     expect(bare).toContain('>Have another look<');
   });
@@ -281,7 +281,7 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
       await act(async () => { propsOf(stepBtn).onClick!({ currentTarget: stepBtn, clientX: 10, clientY: 10 }); });
       const firstDone = { ...first, done: true, state: 'done' as const, steps: [s1, { ...s2, done: true }] };
       await renderList(today([firstDone, second, third]));
-      expect(dom.container.textContent).toContain('+5Koin');
+      expect(dom.container.textContent).toContain('+5galeones');
       expect(dom.container.querySelector('.twl-flight')).not.toBeNull();
 
       // Now tap two paying tasks back-to-back before updates settle: both get +N badges.
@@ -341,8 +341,8 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
         await act(async () => { props.onClick(); });
         await act(async () => { await Bun.sleep(0); });
       };
-      await tapTab('The shop');
-      await tapTab('My list');
+      await tapTab('La tienda');
+      await tapTab('Mi lista');
       expect(reads.filter((r) => r === '/list').length).toBeGreaterThan(initialListCalls);
       expect(dom.container.textContent).toContain('2 things you can get');
     } finally {

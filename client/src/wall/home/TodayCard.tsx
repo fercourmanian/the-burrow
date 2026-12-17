@@ -74,9 +74,9 @@ export function TodayCard({ calendar, now, places: named }: {
     : null;
   useTitleFit(ref, card ? card.rows.map((row) => `${row.id}:${row.kind}:${row.flag ?? ''}:${row.title}`).join('|') : '');
   return (
-    <section ref={ref} className="wall-card wall-today" data-wall-card="today" aria-label="Today">
-      <h2 className="wall-label">Today {card?.count ? <em>{card.count}</em> : null}</h2>
-      {!card ? <p className="wall-today-empty">The calendar is not on the wall</p> : (
+    <section ref={ref} className="wall-card wall-today" data-wall-card="today" aria-label="Hoy">
+      <h2 className="wall-label">Hoy {card?.count ? <em>{card.count}</em> : null}</h2>
+      {!card ? <p className="wall-today-empty">El calendario no está en la pared</p> : (
         <>
           {card.rows.map((row) => (
             <div key={row.id} className={`wall-ev wall-ev-${row.kind}${row.kind === 'later' && row.time === 'Now' ? ' wall-ev-now' : ''}`} data-today-row={row.kind}>

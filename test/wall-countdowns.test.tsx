@@ -46,7 +46,7 @@ describe('the words (ISC-37)', () => {
   test('the nearest countdown: its mark, its name, and the time left in words', () => {
     const html = line(LIST);
     // The mark is the kit's painted mark/countdown for the cream card, at its box's 46 px (joined to the kit).
-    expect(html).toContain('<span class="wall-countdown-mark" aria-hidden="true"><img class="wall-kit-picture" src="/wall/kit/mark/countdown.svg" alt="Countdown: a calendar page with a star" width="46" height="46" draggable="false"/></span>');
+    expect(html).toContain('<span class="wall-countdown-mark" aria-hidden="true"><img class="wall-kit-picture" src="/wall/kit/mark/countdown.svg" alt="Cuenta regresiva: una hoja de calendario con una estrella" width="46" height="46" draggable="false"/></span>');
     expect(html.match(/<img\b/g)).toHaveLength(1);
     // A kit without the countdown mark leaves its box empty: never a glyph.
     const bare = { ...KIT, mark: KIT.mark.filter(({ key }) => key !== 'countdown') };

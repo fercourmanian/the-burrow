@@ -47,8 +47,8 @@ export function FaceChips({ title, family, max, onChange }: {
   }, [title, people.length]);
   if (people.length === 0) return null;
   return (
-    <div ref={row} className="wall-add-chips" role="group" aria-label="Put a face on it">
-      <span className="wall-kit-ask">Put a face on it</span>
+    <div ref={row} className="wall-add-chips" role="group" aria-label="Ponele una cara">
+      <span className="wall-kit-ask">Ponele una cara</span>
       {people.map((person) => {
         const on = named.includes(person.id);
         return (
@@ -56,7 +56,7 @@ export function FaceChips({ title, family, max, onChange }: {
             onClick={() => { const next = withPerson(title, person, people, max); if (next !== title) onChange(next); }}>
             <ChipRing person={person} />
             <span>{person.name}</span>
-            {on ? <em>in it</em> : null}
+            {on ? <em>está</em> : null}
           </button>
         );
       })}

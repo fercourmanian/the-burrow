@@ -139,27 +139,27 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 function lampWord(state: string): string {
   if (state === 'on') return 'lit';
   if (state === 'off') return 'asleep';
-  if (state === 'unavailable') return 'out of reach';
+  if (state === 'unavailable') return 'fuera de alcance';
   return state;
 }
 function switchWord(state: string): string {
-  return state === 'unavailable' ? 'out of reach' : state;
+  return state === 'unavailable' ? 'fuera de alcance' : state;
 }
 /** The house's own word for a speaker; only standby and off read as off (review, 2026-11-23: idle is a powered speaker). */
 function mediaWord(state: string): string | null {
   if (state === 'playing') return null;
   if (state === 'standby' || state === 'off') return 'off';
-  if (state === 'unavailable') return 'out of reach';
+  if (state === 'unavailable') return 'fuera de alcance';
   return state;
 }
 
 function markLabel(mark: FloorMark): string {
   const [device] = mark.devices as [MapDevice];
   switch (mark.kind) {
-    case 'lamp': return `${device.display_name}: ${lampWord(device.state)}. Press to turn it ${device.state === 'on' ? 'off' : 'on'}`;
-    case 'switch': return `${device.display_name}: ${switchWord(device.state)}. Press to turn it ${device.state === 'on' ? 'off' : 'on'}`;
-    case 'camera': return `${device.display_name}${device.state === 'unavailable' ? ': out of reach' : ''}. Press to look through it`;
-    case 'media': return `${device.display_name}: ${mediaWord(device.state) ?? 'playing'}. Press to open what is playing`;
+    case 'lamp': return `${device.display_name}: ${lampWord(device.state)}. Tocá para ${device.state === 'on' ? 'off' : 'on'}`;
+    case 'switch': return `${device.display_name}: ${switchWord(device.state)}. Tocá para ${device.state === 'on' ? 'off' : 'on'}`;
+    case 'camera': return `${device.display_name}${device.state === 'unavailable' ? ': fuera de alcance' : ''}. Tocá para mirar`;
+    case 'media': return `${device.display_name}: ${mediaWord(device.state) ?? 'playing'}. Tocá para abrir lo que suena`;
   }
 }
 

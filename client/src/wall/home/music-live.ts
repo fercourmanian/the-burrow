@@ -75,7 +75,7 @@ export function wallNowPlaying(state: WallMusicState, shown: string | null = nul
     room: lead.id,
     // A speaker with no title says which speaker and whether it plays, and invents no track (ISC-164).
     title: title || rooms,
-    by: lead.artist.trim() || (title ? lead.name : status === 'playing' ? 'Playing' : 'Paused'),
+    by: lead.artist.trim() || (title ? lead.name : status === 'playing' ? 'Sonando' : 'En pausa'),
     rooms,
     state: status,
     members: lead.members,
@@ -113,13 +113,13 @@ export function wallToggleRoom(state: WallMusicState, chosen: readonly string[],
 /** The question asked before the wall replaces a family member's music (ISC-215), in words. */
 export function wallTakeoverWords(result: Extract<WallMusicResult, { outcome: 'takeover' }>): string {
   const people = result.question.people;
-  const whose = people.map((p) => (p.tv ? `The TV is playing in ${p.room}` : `${p.name}'s music is playing in ${p.room}`));
-  const lead = whose.length ? `${whose.join('. ')}.` : 'Music is playing there.';
-  return result.question.requested ? `${lead} Play ${result.question.requested} instead?` : `${lead} Move this music there?`;
+  const whose = people.map((p) => (p.tv ? `La tele está sonando en ${p.room}` : `Está sonando la música de ${p.name} en ${p.room}`));
+  const lead = whose.length ? `${whose.join('. ')}.` : 'Ya hay música sonando ahí.';
+  return result.question.requested ? `${lead} ¿Poner ${result.question.requested} en su lugar?` : `${lead} ¿Pasar esta música ahí?`;
 }
 
 /** What a finished command leaves on the card: nothing when it was confirmed, a plain line otherwise. */
 export function wallMusicProblem(result: WallMusicResult): string {
   if ('outcome' in result) return result.outcome === 'unknown' ? result.message : '';
-  return result.message ?? 'The speakers did not take that. Try again in a moment.';
+  return result.message ?? 'Los parlantes no respondieron. Probá de nuevo en un rato.';
 }

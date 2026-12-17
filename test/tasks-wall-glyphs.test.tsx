@@ -230,7 +230,7 @@ describe('2. the shared screens, as the wall draws them', () => {
   const ended = (outcome: 'swept' | 'buzzer', lock?: ZoneLock): ZoneModeView => ({ active: false, session: null, can_control: true, ...(lock ? { lock } : {}),
     last: { id: 'zone_1', ended_at: iso(T0 + 30 * MIN), ends_at: iso(T0 + 30 * MIN), outcome, ended_by_name: null,
       girls: GIRLS.map((g, i) => ({ name: g.name, glyph: g.glyph, finished_at: outcome === 'swept' || i === 0 ? iso(T0 + 9 * MIN) : null, open: outcome === 'swept' || i === 0 ? [] : [{ task_id: `z${i}`, name: 'Front Porch zone' }] })) } } as ZoneModeView);
-  const OUT: ZoneWallFoot = { parent: null, controls: [], busy: false, problem: 'Zone mode did not answer.', onAct: NOOP, onParent: NOOP };
+  const OUT: ZoneWallFoot = { parent: null, controls: [], busy: false, problem: 'El modo zonas no respondió.', onAct: NOOP, onParent: NOOP };
   const IN: ZoneWallFoot = { parent: { name: 'Mama', left: 52 }, controls: ['extend', 'restart', 'stop'], busy: false, problem: '', onAct: NOOP, onParent: NOOP, canDone: true, onDone: NOOP, canUnlock: true, onUnlock: NOOP };
   const draw = (view: ZoneModeView, serverNow: number, foot: ZoneWallFoot) => {
     const screen = zoneWallScreen(view, serverNow);

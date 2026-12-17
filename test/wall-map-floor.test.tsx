@@ -240,7 +240,7 @@ describe('devices (ISC-3): every shown light, switch, speaker and camera is one 
     // review, 2026-11-23: a powered speaker idle between tracks was drawn and read as "off"
     const id = 'media_player.starter_living_tv';
     const words: [string, string][] = [
-      ['idle', 'idle'], ['standby', 'off'], ['off', 'off'], ['unavailable', 'out of reach'], ['paused', 'paused'],
+      ['idle', 'idle'], ['standby', 'off'], ['off', 'off'], ['unavailable', 'fuera de alcance'], ['paused', 'paused'],
     ];
     for (const [state, word] of words) {
       const [mark] = buttons(props(house({ busyState: { [id]: state } }), 1)).filter((b) => markIds(b).includes(id));
