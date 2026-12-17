@@ -90,7 +90,7 @@ describe('C45 the parents’ home card', () => {
     expect(html).toContain('<b>Nora</b> todavía tiene Study');
     expect(html).not.toContain('<b>Leo</b> still has');
     expect(html).toContain('Desbloquear</button>');
-    expect(html).toContain('Empezar el modo zonas');
+    expect(html).toContain('Empezar el modo orden');
     expect(buttons(html)).toBe(4); // Unlock, Start, + a parent's Done beside Maya and Nora (C47)
     expect(html.match(/aria-label="Marcar todas las zonas de [^"]+"/g)).toEqual(['aria-label="Marcar todas las zonas de Maya como listas"', 'aria-label="Marcar todas las zonas de Nora como listas"']);
     // Words AND a lock symbol, never colour alone.
@@ -100,7 +100,7 @@ describe('C45 the parents’ home card', () => {
   test('Unlock asks once before it acts', () => {
     const asking = renderToStaticMarkup(createElement(ZoneLockBlock, { lock: LOCK, canUnlock: true, asking: true }));
     expect(asking).toContain('¿Desbloquear la tele y las computadoras ahora?');
-    expect(asking).toContain('Yes, unlock');
+    expect(asking).toContain('Sí, desbloquear');
     expect(asking).toContain('Dejarlo bloqueado');
     expect(asking).not.toContain('zm-unlock');
     expect(buttons(asking)).toBe(2);
@@ -152,7 +152,7 @@ describe('C45 the kitchen wall', () => {
     const html = wall(buzzer(LOCK), END + ZONE_HOLD_MS + 1, foot);
     expect(html).toContain('<b>Mommy</b> está en');
     expect(html).toContain('Desbloquear</button>');
-    expect(html).toContain('Empezar el modo zonas de nuevo');
+    expect(html).toContain('Empezar el modo orden de nuevo');
   });
 
   test('the buzzer screen says the house is locked instead of when the wall goes back', () => {

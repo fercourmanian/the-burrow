@@ -62,7 +62,7 @@ export function ZoneSettingsSection({ request }: { request: TaskTransport }) {
     try {
       const value = await request<ZoneSettings>('/zone-mode/settings', 'PATCH', patch);
       if (!mounted.current) return;
-      setSaved(value); setDraft(draftOf(value)); setMessage('Se guardaron los ajustes del modo zonas.');
+      setSaved(value); setDraft(draftOf(value)); setMessage('Se guardaron los ajustes del modo orden.');
     } catch (error) {
       if (mounted.current) setMessage(error instanceof Error ? error.message : 'No se pudieron guardar los ajustes.');
     } finally {
@@ -71,7 +71,7 @@ export function ZoneSettingsSection({ request }: { request: TaskTransport }) {
   };
   return (
     <details className="card zone-settings">
-      <summary className="label">Modo zonas · minutos, música y lo que dice Pat</summary>
+      <summary className="label">Modo orden · minutos, música y lo que dice Pat</summary>
       <form className="tasks-form" onSubmit={e => { e.preventDefault(); void save(); }}>
         <label className="tasks-field">Cuántos minutos
           <input type="number" inputMode="numeric" min={5} max={120} step={1} required value={draft.minutes} disabled={busy}
@@ -92,7 +92,7 @@ export function ZoneSettingsSection({ request }: { request: TaskTransport }) {
             </label>
           ))}
         </fieldset>
-        <button className="btn tasks-main" type="submit" disabled={busy}>{busy ? 'Guardando…' : 'Guardar modo zonas'}</button>
+        <button className="btn tasks-main" type="submit" disabled={busy}>{busy ? 'Guardando…' : 'Guardar modo orden'}</button>
         <p className="tasks-meta" role="status">{message}</p>
       </form>
     </details>

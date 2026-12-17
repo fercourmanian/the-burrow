@@ -322,8 +322,8 @@ describe('an unconfigured Calendar is honest, not broken', () => {
     expect(today.pill.label).toBe('Dad');
     expect(today.pill.text).toBe('No sabemos de Dad: no está conectado');
     expect(today.feeds.map((feed: { label: string }) => feed.label)).toEqual([
-      'Family',
-      'Dad · work',
+      'Familia',
+      'Dad · trabajo',
     ]);
 
     app.db.close();
@@ -594,7 +594,7 @@ describe('seeding a feed twice is harmless', () => {
     expect(rows.map(({ id }) => id)).toEqual(['family', 'work']);
     // Audit the audit: the race really happened — the competing writer's row is
     // the one that lives, and seeding's own UPDATE then brings it into line.
-    expect(rows.map(({ label }) => label)).toEqual(['Family', 'Alex · work']);
+    expect(rows.map(({ label }) => label)).toEqual(['Familia', 'Alex · trabajo']);
     db.close();
   });
 

@@ -55,7 +55,7 @@ describe('wall Tasks · rings', () => {
   });
 
   test('the small label says the count is the whole day, and which part of it is now', () => {
-    expect(tasksPartLine(FAMILY)).toBe('hoy · es de tarde');
+    expect(tasksPartLine(FAMILY)).toBe('hoy · esta tarde');
     expect(tasksPartLine({ ...FAMILY, current_part: 'anytime' })).toBe('hoy');
   });
 

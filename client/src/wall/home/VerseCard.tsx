@@ -31,8 +31,8 @@ export function VerseCard({
   const text = useRef<HTMLParagraphElement>(null);
   useFitText(text, VERSE_SIZES, verse?.text ?? '', breadLayoutKey(bread));
   return (
-    <section className="wall-card wall-verse" data-wall-card="verse" data-bread={bread ? 'true' : 'false'} aria-label="Esta semana">
-      <h2 className="wall-label">Esta semana {verse?.reference ? <em>{verse.reference}</em> : null}</h2>
+    <section className="wall-card wall-verse" data-wall-card="verse" data-bread={bread ? 'true' : 'false'} aria-label="Frase de la semana">
+      <h2 className="wall-label">Frase de la semana {verse?.reference ? <em>{shownReference(verse.reference)}</em> : null}</h2>
       {verse
         ? <p ref={text} className="wall-v">{verse.text}</p>
         // The house sends null when no verse is set; a block the wall does not hold is not that.
@@ -56,4 +56,9 @@ export function VerseCard({
       ) : null}
     </section>
   );
+}
+
+/** A reference as the wall shows it: a family's numbered heading ("Respeto · 1") without its number. */
+export function shownReference(reference: string): string {
+  return reference.replace(/\s*·\s*\d+$/, '');
 }

@@ -23,6 +23,7 @@ describe('ISC-13 configurable house branding and zero hardcoded legacy branding'
   test('readBranding returns defaults from data/family.json and supports custom overrides', async () => {
     expect(readBranding()).toEqual({
       houseName: 'La Madriguera',
+      wallSubtitle: 'Nuestra casa',
       dailyTitle: 'El Diario de la Madriguera',
       coinName: 'Galeones',
     });
@@ -47,6 +48,7 @@ describe('ISC-13 configurable house branding and zero hardcoded legacy branding'
     try {
       expect(readBranding()).toEqual({
         houseName: 'The Oak House',
+        wallSubtitle: 'Nuestra casa',
         dailyTitle: 'The Daily Oak',
         coinName: 'Oak Koin',
       });
@@ -60,6 +62,7 @@ describe('ISC-13 configurable house branding and zero hardcoded legacy branding'
       const body = (await res.json()) as { branding: unknown };
       expect(body.branding).toEqual({
         houseName: 'The Oak House',
+        wallSubtitle: 'Nuestra casa',
         dailyTitle: 'The Daily Oak',
         coinName: 'Oak Koin',
       });

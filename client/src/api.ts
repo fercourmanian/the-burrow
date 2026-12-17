@@ -104,6 +104,8 @@ export type PrayerWeek = {
 
 export type HouseBranding = {
   houseName: string;
+  /** The line under the house name on the kitchen wall. */
+  wallSubtitle?: string;
   dailyTitle: string;
   coinName: string;
 };

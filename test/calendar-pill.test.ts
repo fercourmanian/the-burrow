@@ -67,7 +67,7 @@ describe('the pill answers "is Dad busy?" — or says it does not know', () => {
       label: 'Dad',
       until: '2026-08-29T19:30:00.000Z',
       until_label: '14:30',
-      text: 'Dad tiene algo hasta las 14:30',
+      text: 'Dad: ocupado hasta las 14:30',
     });
   });
 
@@ -80,7 +80,7 @@ describe('the pill answers "is Dad busy?" — or says it does not know', () => {
     ]);
     expect(result.kind).toBe('busy');
     expect(result.until).toBe('2026-08-29T20:45:00.000Z');
-    expect(result.text).toBe('Dad tiene algo hasta las 15:45');
+    expect(result.text).toBe('Dad: ocupado hasta las 15:45');
   });
 
   test('nothing covering now is free, even with a full day around it', () => {
@@ -93,7 +93,7 @@ describe('the pill answers "is Dad busy?" — or says it does not know', () => {
       label: 'Dad',
       until: null,
       until_label: null,
-      text: 'Dad está libre',
+      text: 'Dad: libre',
     });
   });
 
@@ -113,7 +113,7 @@ describe('the pill answers "is Dad busy?" — or says it does not know', () => {
       label: 'Dad',
       until: null,
       until_label: null,
-      text: 'Dad está libre',
+      text: 'Dad: libre',
     });
     // With a real meeting alongside it, the meeting alone decides the end.
     const both = pill([
@@ -157,7 +157,7 @@ describe('the pill answers "is Dad busy?" — or says it does not know', () => {
 
   test('a CONNECTED but stale feed is unknown, never a confident "free"', () => {
     // The failure this exists to prevent: a mirror that stopped at 9:40 and
-    // cheerfully reports 'Dad está libre' at 3pm is worse than no pill at all.
+    // cheerfully reports 'Dad: libre' at 3pm is worse than no pill at all.
     const justInside = feed({
       last_synced_at: new Date(NOW - STALE_AFTER_MS + 1000).toISOString(),
     });

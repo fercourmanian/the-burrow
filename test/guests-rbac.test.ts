@@ -35,6 +35,7 @@ const MEMBER_NAV = [
 const EVERYDAY_SEASON = { name: 'base', theme: 'base' };
 const BRANDING = {
   houseName: 'La Madriguera',
+  wallSubtitle: 'Nuestra casa',
   dailyTitle: 'El Diario de la Madriguera',
   coinName: 'Galeones',
 };
@@ -68,7 +69,7 @@ const MEMBER_WIDGETS = {
     feeds: [
       {
         id: 'family',
-        label: 'Family',
+        label: 'Familia',
         person: null,
         state: 'not_connected',
         account_email: null,
@@ -78,7 +79,7 @@ const MEMBER_WIDGETS = {
       },
       {
         id: 'work',
-        label: 'Daddy · work',
+        label: 'Daddy · trabajo',
         person: { id: '', name: 'Daddy' },
         state: 'not_connected',
         account_email: null,

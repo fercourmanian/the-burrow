@@ -168,7 +168,7 @@ export function zoneLockZones(zones: string[]): string {
 
 /** Unlock asks once. */
 export function zoneUnlockConfirm() {
-  return { question: '¿Desbloquear la tele y las computadoras ahora?', detail: 'Las zonas que faltan siguen abiertas en sus listas.', yes: 'Yes, unlock' };
+  return { question: '¿Desbloquear la tele y las computadoras ahora?', detail: 'Las zonas que faltan siguen abiertas en sus listas.', yes: 'Sí, desbloquear' };
 }
 
 /**
@@ -250,7 +250,7 @@ export function zoneAsks(action: ZoneAction): boolean {
 
 export function zoneConfirm(action: 'stop' | 'restart', minutes: number) {
   return action === 'stop'
-    ? { question: '¿Terminar el modo zonas para todos?', detail: 'Pat avisa que terminó el modo zonas y las luces vuelven a la normalidad. Las zonas marcadas quedan marcadas.', yes: 'Sí, terminarlo' }
+    ? { question: '¿Terminar el modo orden para todos?', detail: 'Pat avisa que terminó el modo orden y las luces vuelven a la normalidad. Las zonas marcadas quedan marcadas.', yes: 'Sí, terminarlo' }
     : { question: `¿Empezar de nuevo los ${minutes} minutos desde ahora?`, detail: 'Pat vuelve a avisar el comienzo. Las zonas marcadas quedan marcadas.', yes: 'Sí, empezar de nuevo' };
 }
 
@@ -259,8 +259,8 @@ export function zoneDoneLine(action: ZoneAction, view: ZoneModeView): string {
   const voice = view.session?.house.voice === 'ok';
   if (action === 'extend') return voice ? 'Cinco minutos más. Pat le avisó a la casa.' : 'Cinco minutos más.';
   if (action === 'restart') return view.session ? `Empezó de nuevo: ${view.session.minutes} minutos enteros. Las zonas marcadas quedaron marcadas.` : 'Empezó de nuevo. Las zonas marcadas quedaron marcadas.';
-  if (action === 'stop') return 'Terminó el modo zonas. Las zonas marcadas quedan marcadas.';
-  return voice ? 'Empezó el modo zonas. Pat le avisó a la casa.' : 'Empezó el modo zonas.';
+  if (action === 'stop') return 'Terminó el modo orden. Las zonas marcadas quedan marcadas.';
+  return voice ? 'Empezó el modo orden. Pat le avisó a la casa.' : 'Empezó el modo orden.';
 }
 
 /**
@@ -341,21 +341,21 @@ export function zoneEnding(last: ZoneLast) {
   const at = zoneTime(last.ended_at);
   if (last.outcome === 'swept') return {
     title: '¡Todas las zonas listas!',
-    line: `Terminó el modo zonas · todo listo a las ${at}`,
+    line: `Terminó el modo orden · todo listo a las ${at}`,
     sub: `${finished} de ${of} terminaron${early >= 1 ? ` · ${early} ${early === 1 ? 'minuto' : 'minutos'} antes` : ''}`,
     head: `Todo listo a las ${zoneTime(last.ended_at, false)}`,
     more: 'todas las zonas listas',
   };
   if (last.outcome === 'buzzer') return {
     title: '¡Tiempo!',
-    line: `Terminó el modo zonas · sonó la chicharra a las ${at}`,
+    line: `Terminó el modo orden · sonó la chicharra a las ${at}`,
     sub: `${finished} de ${of} terminaron`,
     head: `Se acabó el tiempo a las ${zoneTime(last.ended_at, false)}`,
     more: `${finished} de ${of} terminaron`,
   };
   return {
-    title: 'Terminó el modo zonas',
-    line: `El modo zonas terminó a las ${at}`,
+    title: 'Terminó el modo orden',
+    line: `El modo orden terminó a las ${at}`,
     sub: `${finished} de ${of} terminaron`,
     head: `Terminado a las ${zoneTime(last.ended_at, false)}`,
     more: last.ended_by_name ? `por ${last.ended_by_name}` : `${finished} de ${of} terminaron`,

@@ -280,7 +280,7 @@ export function demoCalendarFeeds(at: number, workLabel = 'Dad'): CalendarFeed[]
   return [
     {
       id: 'family',
-      label: 'Family',
+      label: 'Familia',
       person: null,
       state: 'connected',
       account_email: 'family@example.com',
@@ -290,7 +290,7 @@ export function demoCalendarFeeds(at: number, workLabel = 'Dad'): CalendarFeed[]
     },
     {
       id: 'work',
-      label: `${workLabel} · work`,
+      label: `${workLabel} · trabajo`,
       person: { id: 'alex', name: workLabel },
       state: 'connected',
       account_email: 'work@example.com',

@@ -164,8 +164,8 @@ export function todayCard(
   const hidden = total - kept.size;
   if (hidden > 0) used += TODAY_MORE_PX;
   const more = hidden === 0 ? null : hiddenEarlier > 0 && hiddenEarlier < hidden
-    ? `+${hidden} más (${hiddenEarlier} antes)`
-    : hiddenEarlier === hidden ? `+${hidden} antes` : `+${hidden} más`;
+    ? `+${hidden} más (${hiddenEarlier} más temprano)`
+    : hiddenEarlier === hidden ? `+${hidden} más temprano` : `+${hidden} más`;
   const rows = [...allDayRows, ...timedRows].filter((entry) => kept.has(entry));
 
   return {

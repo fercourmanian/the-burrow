@@ -114,7 +114,7 @@ describe('zone without tasks', () => {
 
   test('zone without tasks: a running session the wall\'s reader holds shows its countdown and scoreboard with no tasks block', () => {
     const html = familyWith(RUNNING);
-    expect(html).toContain('aria-label="Modo zonas"');
+    expect(html).toContain('aria-label="Modo orden"');
     expect(html).not.toContain('Hoy no hay listas de tareas en la pared.');
     // A parent's PIN opens on a girl's list, which needs the board: the foot says it is waiting.
     expect(html).toContain('Los PIN de mamá y papá funcionan cuando responde el tablero de tareas.');
@@ -190,7 +190,7 @@ describe('ISC-4 behind FAMILY: every control in the hosted Tasks board is a fing
       request: (async () => ({})) as never, left: 60, onClose: () => {}, onEdit: () => {}, onZoneStart: () => {}, paged: true,
     }));
     expect(html).toContain('>Cambiar las listas de la familia</button>');
-    expect(html).toContain('>Empezar el modo zonas</button>');
+    expect(html).toContain('>Empezar el modo orden</button>');
   });
 
   test('controls: her two weeks, a finger\'s width a day, widen the editor\'s column so no day is drawn off its card', () => {

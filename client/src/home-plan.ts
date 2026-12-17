@@ -162,8 +162,8 @@ function versesLine(widget: ScriptoriumWidget | AnkiWidget | StudyWidget | undef
   if (!widget) return {};
   if (widget.mode === 'study') return studyLine(widget);
   if (widget.mode === 'anki') return { pending: {
-    key: 'verses', icon: 'orb', title: 'Tus versículos en Anki',
-    meta: widget.due === null ? ('state' in widget.status && widget.status.state === 'switching' ? 'Pasando a Anki' : 'Anki no está conectado') : `${widget.due} esperando en Anki`,
+    key: 'verses', icon: 'orb', title: 'Tus frases en Anki',
+    meta: widget.due === null ? ('state' in widget.status && widget.status.state === 'switching' ? 'Pasando a Anki' : 'Anki no está conectado') : `${widget.due} para repasar en Anki`,
     href: '/remembrall', slot: 'any', cta: 'Abrir la Recordadora',
   } };
   // A recitation keeps its own minutes, so it can have parts waiting after the
@@ -179,11 +179,11 @@ function versesLine(widget: ScriptoriumWidget | AnkiWidget | StudyWidget | undef
       pending: {
         key: 'verses',
         icon: 'orb',
-        title: 'Tus versículos',
-        meta: decks.length > 0 ? `${waiting} esperando · ${joinWords(decks)}` : `${waiting} esperando`,
+        title: 'Tus frases',
+        meta: decks.length > 0 ? `${waiting} para repasar · ${joinWords(decks)}` : `${waiting} para repasar`,
         href: choose ? '/remembrall' : '/review',
         slot: 'any',
-        cta: choose ? 'Elegir qué estudiar' : 'Empezar',
+        cta: choose ? 'Elegir qué repasar' : 'Repasar ahora',
       },
     };
   }
@@ -193,7 +193,7 @@ function versesLine(widget: ScriptoriumWidget | AnkiWidget | StudyWidget | undef
     done: {
       key: 'verses',
       icon: 'orb',
-      title: 'Tus versículos',
+      title: 'Tus frases',
       meta: `${widget.studied_today.reviews} repasadas`,
       href: '/remembrall',
       slot: 'any',
@@ -213,7 +213,7 @@ function studyLine(widget: StudyWidget): Line {
     key: 'verses',
     icon: 'orb',
     title: 'La Recordadora',
-    meta: `${widget.waiting} esperando`,
+    meta: `${widget.waiting} para repasar`,
     href: widget.href,
     slot: 'any',
     cta: 'Abrir la Recordadora',
@@ -415,7 +415,7 @@ export function planDay(input: DayInput): DayPlan {
 /** How each finished line is named in the all-done sentence, and whether it takes "are". */
 const DONE_WORDS: Partial<Record<HomeItem['key'], { words: string; plural: boolean }>> = {
   bread: { words: 'tu lectura', plural: false },
-  verses: { words: 'tus versículos', plural: true },
+  verses: { words: 'tus frases', plural: true },
   school: { words: 'tu narración', plural: false },
   prayer: { words: 'las oraciones de hoy', plural: true },
 };
@@ -425,7 +425,7 @@ export function doneLine(done: readonly HomeItem[]): string {
   if (done.length === 0) return '';
   const named = done.map((item) => DONE_WORDS[item.key] ?? { words: item.title.toLocaleLowerCase(), plural: false });
   const plural = named.length > 1 || named[0]!.plural;
-  const sentence = `${joinWords(named.map((n) => n.words))} ${plural ? 'están listos' : 'está lista'}.`;
+  const sentence = `${joinWords(named.map((n) => n.words))} ${plural ? 'están listas' : 'está lista'}.`;
   return sentence[0]!.toLocaleUpperCase() + sentence.slice(1);
 }
 

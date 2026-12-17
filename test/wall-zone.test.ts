@@ -163,7 +163,7 @@ describe('ISC-192 zone already open: FAMILY shows the scoreboard within 5 s of t
   test('zone already open: TasksWall on the wall draws the scoreboard from the reading it is handed', () => {
     const reading = { view: runningAt(Date.now()), skew: 0, refresh: () => {}, accept: () => {} };
     const html = renderToStaticMarkup(createElement(TasksWall, { initial: BOARD, hosted: true, zone: reading }));
-    expect(html).toContain('aria-label="Modo zonas"');
+    expect(html).toContain('aria-label="Modo orden"');
     expect(html).not.toContain('aria-label="Tasks board"');
   });
 

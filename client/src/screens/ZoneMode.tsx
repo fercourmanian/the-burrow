@@ -224,7 +224,7 @@ export function ZoneRollCall({ last }: { last: ZoneLast }) {
         {last.girls.map(girl => (
           <li key={girl.name} className={girl.finished_at ? 'done' : 'not'}>
             <span className="g" aria-hidden="true">{girl.glyph}</span>
-            <span className="nt"><span className="n">{girl.name}</span><span className="t">{girl.finished_at ? `listo a las ${zoneTime(girl.finished_at, false)}` : 'not finished'}</span></span>
+            <span className="nt"><span className="n">{girl.name}</span><span className="t">{girl.finished_at ? `listo a las ${zoneTime(girl.finished_at, false)}` : 'sin terminar'}</span></span>
             {girl.finished_at ? <Seal /> : <span className="ring" aria-hidden="true" />}
           </li>
         ))}
@@ -270,7 +270,7 @@ export function ZoneHomeCard({ me, view, skew, onView, act = api.zoneControl, un
       }
       else setProblem(answer.message);
     } catch (error) {
-      if (mounted.current) setProblem(error instanceof Error ? error.message : 'El modo zonas no respondió.');
+      if (mounted.current) setProblem(error instanceof Error ? error.message : 'El modo orden no respondió.');
     } finally {
       if (mounted.current) setBusy(false);
     }
@@ -290,7 +290,7 @@ export function ZoneHomeCard({ me, view, skew, onView, act = api.zoneControl, un
         <div className="zm-head">
           <span className="zm-broom" aria-hidden="true"><Icon name="broom" /></span>
           <div>
-            <h2 className="zm-title" id="zm-title">Zone mode</h2>
+            <h2 className="zm-title" id="zm-title">Modo orden</h2>
             <p className="zm-sub">{minutes ?? 30} minutos. Pat lo avisa en todos los parlantes, las luces se ponen azules y todas las pantallas cuentan para atrás.</p>
           </div>
         </div>
@@ -298,7 +298,7 @@ export function ZoneHomeCard({ me, view, skew, onView, act = api.zoneControl, un
           doneIds={doneIds} onDone={girl => void run({ done: girl })} /> : null}
         {controls.includes('start') ? (
           <button className="home-cta zm-start" type="button" disabled={busy} onClick={() => press('start')}>
-            <Icon name="play" />{busy ? 'Empezando…' : 'Empezar el modo zonas'}
+            <Icon name="play" />{busy ? 'Empezando…' : 'Empezar el modo orden'}
           </button>
         ) : null}
         {messages}
@@ -311,7 +311,7 @@ export function ZoneHomeCard({ me, view, skew, onView, act = api.zoneControl, un
   const confirm = ask ? zoneConfirm(ask, session.minutes) : null;
   return (
     <section className="home-sheet zm is-live" aria-labelledby="zm-title" data-zone="running" ref={measure}>
-      <h2 className="zm-live" id="zm-title"><span className="zm-dot" aria-hidden="true" />Modo zonas en marcha · {session.part === 'morning' ? 'morning' : 'evening'}</h2>
+      <h2 className="zm-live" id="zm-title"><span className="zm-dot" aria-hidden="true" />Modo orden en marcha · {session.part === 'morning' ? 'morning' : 'evening'}</h2>
       <div className="zm-clockrow">
         <p className="zm-clock" role="timer" aria-label={clockLabel(left)}>{zoneClockText(left)}</p>
         <div className="zm-clockmeta">
@@ -421,8 +421,8 @@ export function ZoneGirlView({ me, session, serverNow, today, problem = '', savi
   const doneCount = session.girls.filter(g => g.user_id === me.id ? finished || !!g.finished_at : !!g.finished_at).length;
   return (
     <div className="zg" data-zone="girl" data-no-page-motion="" ref={measure}>
-      <section className={`zg-banner${moment.lastCall ? ' is-lastcall' : ''}`} aria-label="Modo zonas">
-        <p className="zg-live"><Icon name="broom" />Zone mode<Icon name="broom" className="i flip" /></p>
+      <section className={`zg-banner${moment.lastCall ? ' is-lastcall' : ''}`} aria-label="Modo orden">
+        <p className="zg-live"><Icon name="broom" />Modo orden<Icon name="broom" className="i flip" /></p>
         <p className="zg-clock" role="timer" aria-label={clockLabel(left)}>{zoneClockText(left)}</p>
         <p className="zg-clock-l"><b>{moment.lastCall ? 'Último aviso' : 'minutos restantes'}</b> · termina a las <b>{zoneTime(session.ends_at, false)}</b></p>
         <ZoneTrack session={session} serverNow={serverNow} variant="zg" />

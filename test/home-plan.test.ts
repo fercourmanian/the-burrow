@@ -113,7 +113,7 @@ describe('ISC-11 one Lo que sigue: the first unfinished thing today', () => {
     expect(day.next?.cta).toBe('Empezar a leer');
     expect(day.next?.note).toBe('Sam y Nora ya lo leyeron hoy.');
     expect(keys(day.today)).toEqual(['verses', 'prayer']);
-    expect(day.today[0]!.meta).toBe('30 esperando · Catechism y Family Verses');
+    expect(day.today[0]!.meta).toBe('30 para repasar · Catechism y Family Verses');
     expect(day.toGo).toBe(3);
   });
 
@@ -122,10 +122,10 @@ describe('ISC-11 one Lo que sigue: the first unfinished thing today', () => {
     expect(day.next?.key).toBe('verses');
     // Three decks: the button opens the picker, not everything (2026-11-12).
     expect(day.next?.href).toBe('/remembrall');
-    expect(day.next?.cta).toBe('Elegir qué estudiar');
+    expect(day.next?.cta).toBe('Elegir qué repasar');
     const single = plan({ devotions: { ...READING, read: true }, scriptorium: { ...VERSES, decks: [VERSES.decks[0]!] } });
     expect(single.next?.href).toBe('/review');
-    expect(single.next?.cta).toBe('Empezar');
+    expect(single.next?.cta).toBe('Repasar ahora');
     expect(keys(day.done)).toEqual(['bread']);
     expect(keys(day.today)).toEqual(['prayer']);
   });
@@ -139,7 +139,7 @@ describe('ISC-11 one Lo que sigue: the first unfinished thing today', () => {
     expect(day.toGo).toBe(0);
     expect(keys(day.done)).toEqual(['bread', 'verses']);
     expect(day.done[1]!.meta).toBe('30 repasadas');
-    expect(doneLine(day.done)).toBe('Tu lectura y tus versículos están listos.');
+    expect(doneLine(day.done)).toBe('Tu lectura y tus frases están listas.');
   });
 
   test("a guest's empty payload plans an empty day and throws nothing", () => {
@@ -457,6 +457,6 @@ test('a recitation with parts waiting keeps the verses line after the shared day
   ] };
   const day = plan({ devotions: { ...READING, read: true }, scriptorium: spent });
   expect(day.next?.key).toBe('verses');
-  expect(day.next?.meta).toBe('1 esperando · Recitation');
+  expect(day.next?.meta).toBe('1 para repasar · Recitation');
   expect(day.next?.href).toBe('/remembrall');
 });

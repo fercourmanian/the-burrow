@@ -339,7 +339,7 @@ describe('the weather steps out of the header for the timers (the rule agreed wi
   test('none running: the weather in its place and the whole date beside the clock, as today', () => {
     const quiet = header(timers(0), ['weather']);
     expect(parts(quiet)).toEqual(['div.wall-word', 'div.wall-place[weather]', 'div.wall-when']);
-    expect(quiet).toContain('<small>Portal familiar</small>');
+    expect(quiet).toContain('<small>Nuestra casa</small>');
     expect(quiet).toContain('<div class="wall-date">Domingo 22 de noviembre</div>');
     expect(quiet).toContain('class="wall-wx"');
   });
@@ -359,7 +359,7 @@ describe('the weather steps out of the header for the timers (the rule agreed wi
       expect(parts(busy), String(running)).toEqual(['div.wall-word', 'div.wall-timer-pills', 'div.wall-when']);
       expect(busy, String(running)).not.toMatch(/data-place=|wall-wx/);
       // The date is back beside the clock, short, as the timers draw it; the family's name under La Madriguera.
-      expect(busy, String(running)).toContain('<small>Portal familiar</small>');
+      expect(busy, String(running)).toContain('<small>Nuestra casa</small>');
       expect(busy, String(running)).toContain('class="wall-date"');
       expect(busy, String(running)).toBe(header(state, []));
       expect(busy.match(/data-timers="pill"/g)!.length + (busy.includes('data-timers="more"') ? 1 : 0), String(running)).toBeGreaterThanOrEqual(2);

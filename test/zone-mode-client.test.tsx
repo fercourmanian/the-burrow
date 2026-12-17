@@ -165,7 +165,7 @@ describe('C27 the calls fall where the server places them, and the banner holds 
   test('the ending in words: how early a sweep was, who finished at the buzzer', () => {
     const swept = zoneEnding(ended('swept', T0 + 27 * MIN).last!);
     expect(swept.title).toBe('¡Todas las zonas listas!');
-    expect(swept.line).toBe('Terminó el modo zonas · todo listo a las 07:37');
+    expect(swept.line).toBe('Terminó el modo orden · todo listo a las 07:37');
     expect(swept.sub).toBe('6 de 6 terminaron · 3 minutos antes');
     const buzzer = zoneEnding(ended('buzzer', T0 + 30 * MIN).last!);
     expect(buzzer.title).toBe('¡Tiempo!');
@@ -211,25 +211,25 @@ describe('C26 control gating: Start when idle, +5 / Restart / Stop while running
   test('idle: one Start button, the minutes, and today’s last roll call', () => {
     const html = renderToStaticMarkup(createElement(ZoneHomeCard, { me: SAM, view: ended('swept', T0 + 27 * MIN, true), skew: 0, onView: NOOP }));
     expect(html.match(/<button/g)).toHaveLength(1);
-    expect(html).toContain('Empezar el modo zonas');
+    expect(html).toContain('Empezar el modo orden');
     expect(html).toContain('30 minutos.');
     expect(html).toContain('Hoy, más temprano · terminado 07:37');
     expect(html).toContain('terminado 07:37');
     for (const [, name, glyph] of GIRLS) { expect(html).toContain(`>${name}<`); expect(html).toContain(glyph); }
-    expect(html.match(/done 07:14/g)).toHaveLength(6);
+    expect(html.match(/listo a las 07:14/g)).toHaveLength(6);
     expect(html.match(/<svg class="seal"/g)).toHaveLength(6);
   });
 
   test('a buzzer roll call says who did not finish, in words', () => {
     const html = renderToStaticMarkup(createElement(ZoneHomeCard, { me: SAM, view: ended('buzzer', T0 + 30 * MIN, true), skew: 0, onView: NOOP }));
-    expect(html.match(/not finished/g)).toHaveLength(4);
+    expect(html.match(/sin terminar/g)).toHaveLength(4);
     expect(html).toContain('Se acabó el tiempo a las 07:40');
   });
 
   test('running: the clock, time left, every girl’s state, the house, and +5, Restart, Stop', () => {
     const v = running();
     const html = renderToStaticMarkup(createElement(ZoneHomeCard, { me: SAM, view: v, skew: Date.parse(v.session!.now) - Date.now(), onView: NOOP }));
-    expect(html).toContain('Modo zonas en marcha · morning');
+    expect(html).toContain('Modo orden en marcha · morning');
     expect(html).toContain('role="timer"');
     expect(html).toContain('>23:41<');
     expect(html).toContain('termina a las <b>07:40</b>');
@@ -408,7 +408,7 @@ describe('C27 the wall scoreboard', () => {
     expect(buzzer).toContain('todavía abiertas: Living Room, Backyard, Girls Bathroom');
     expect(buzzer).toContain('La pared vuelve a la normalidad a las 07:42.');
     const parent = wall(ended('buzzer', T0 + 30 * MIN), T0 + 30 * MIN + 5_000, { ...LOCKED, parent: { name: 'Daddy', left: 40 }, controls: ['start'] });
-    expect(parent).toContain('Empezar el modo zonas de nuevo');
+    expect(parent).toContain('Empezar el modo orden de nuevo');
   });
 
   test('a girl with 5 or more open zones shows the first 3 and "+N more", never overflowing 4 rows, while 4 keeps all 4', () => {

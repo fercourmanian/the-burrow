@@ -64,7 +64,7 @@ export function TasksListView({today,actions,title='Lo tuyo de hoy',phoneTitle,d
   // Each width sees one word, through the shell's own desk-only/touch-only classes; the section is named by its heading.
   const twoWords = phoneTitle !== undefined && phoneTitle !== title;
   return <section className="tasks-list" aria-label={twoWords ? undefined : title} aria-labelledby={twoWords ? 'tasks-list-title' : undefined}>
-    <header className="tasks-bar"><Title id={twoWords ? 'tasks-list-title' : undefined} className={deskHead?'page-title touch-only':'page-title'}>{twoWords ? <><span className="desk-only">{title}</span><span className="touch-only">{phoneTitle}</span></> : title}</Title><span className="tasks-sub">{taskWeekday(today.day)} · faltan {today.items.filter(item=>!item.done).length}</span></header>
+    <header className="tasks-bar"><Title id={twoWords ? 'tasks-list-title' : undefined} className={deskHead?'page-title touch-only':'page-title'}>{twoWords ? <><span className="desk-only">{title}</span><span className="touch-only">{phoneTitle}</span></> : title}</Title><span className="tasks-sub">{taskWeekday(today.day)}{today.items.some(item=>!item.done)?` · faltan ${today.items.filter(item=>!item.done).length}`:''}</span></header>
     {next?<section className="card tasks-next" aria-label="Lo que sigue">
       <p className="label">Lo que sigue · {TASK_PART_LABEL[next.part]}{next.part===today.current_part?' · ahora':''}</p>
       <TaskPicture item={next} enabled={today.read_aloud&&!ticksItself(next)} onHear={actions.onHear}/>

@@ -77,6 +77,8 @@ export type SeedUser = {
 
 export type FamilyConfig = {
   houseName: string;
+  /** The line under the house name on the kitchen wall, e.g. "Nuestra casa". */
+  wallSubtitle: string;
   dailyTitle: string;
   coinName: string;
   members: SeedUser[];
@@ -87,6 +89,7 @@ export type FamilyConfig = {
 
 export type HouseBranding = {
   houseName: string;
+  wallSubtitle: string;
   dailyTitle: string;
   coinName: string;
 };
@@ -97,6 +100,7 @@ export function readFamilyConfig(configPath = resolveFamilyConfigPath()): Family
   };
   return {
     houseName: typeof raw.houseName === 'string' && raw.houseName.trim() ? raw.houseName.trim() : 'The Burrow',
+    wallSubtitle: typeof raw.wallSubtitle === 'string' && raw.wallSubtitle.trim() ? raw.wallSubtitle.trim() : 'Nuestra casa',
     dailyTitle: typeof raw.dailyTitle === 'string' && raw.dailyTitle.trim() ? raw.dailyTitle.trim() : 'The Daily Burrow',
     coinName: typeof raw.coinName === 'string' && raw.coinName.trim() ? raw.coinName.trim() : 'Galeones',
     members: (raw.members ?? []).map((m, idx) => {
@@ -127,6 +131,7 @@ export function readBranding(configPath?: string): HouseBranding {
   const cfg = readFamilyConfig(configPath);
   return {
     houseName: process.env.BURROW_HOUSE_NAME?.trim() || cfg.houseName,
+    wallSubtitle: process.env.BURROW_WALL_SUBTITLE?.trim() || cfg.wallSubtitle,
     dailyTitle: process.env.BURROW_DAILY_TITLE?.trim() || cfg.dailyTitle,
     coinName: process.env.BURROW_COIN_NAME?.trim() || cfg.coinName,
   };

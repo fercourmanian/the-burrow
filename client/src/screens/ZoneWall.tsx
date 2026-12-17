@@ -119,8 +119,8 @@ export function ZoneScoreboard({ session, serverNow, onFace, done = null }: { se
   const rows = Math.max(1, Math.ceil(session.girls.length / 3));
   return (
     <>
-      <section className="zw-hero" aria-label="Modo zonas">
-        <h1 className="zw-title"><Icon name="broom" />Modo zonas<Icon name="broom" className="i flip" /></h1>
+      <section className="zw-hero" aria-label="Modo orden">
+        <h1 className="zw-title"><Icon name="broom" />Modo orden<Icon name="broom" className="i flip" /></h1>
         <p className="zw-sub">{zonePartWords(session.part)} · {zoneStartedLine(session)}</p>
         <p className="zw-clock" role="timer" aria-label={`quedan ${Math.floor(left / 60)} minutos ${left % 60} segundos`}>{zoneClockText(left)}</p>
         <p className="zw-clock-l"><b>{moment.lastCall ? 'Último aviso' : 'minutos restantes'}</b> · termina a las <b>{zoneTime(session.ends_at, false)}</b></p>
@@ -228,7 +228,7 @@ export function ZoneWallEnd({ last, until, lock = null, done = null }: { last: Z
     return target && done ? <ZoneDoneButton name={name} busy={done.busy} onDone={() => done.onDone(target.user_id)} wall /> : null;
   };
   return (
-    <section className="zw-end" aria-live="polite" aria-label="Terminó el modo zonas">
+    <section className="zw-end" aria-live="polite" aria-label="Terminó el modo orden">
       <h1 className={swept ? '' : 'big'}>{ending.title}</h1>
       <div className="sealwrap">
         {swept ? <><Seal />{WALL_SPARKS.map((s, i) => <span key={i} className="spark" style={{ left: `${s.left}px`, top: `${s.top}px`, animationDelay: `${s.delay}s` }} />)}</>
@@ -291,7 +291,7 @@ function ZoneFoot({ foot, kind }: { foot: ZoneWallFoot; kind: ZoneWallScreen['ki
         ) : (
           [...(foot.canUnlock ? [<button key="unlock" className="zbtn ground" type="button" disabled={foot.busy} onClick={() => setAsk('unlock')}><OpenLock />Desbloquear</button>] : []),
           ...foot.controls.map(action => action === 'start'
-            ? <button key={action} className="zbtn" type="button" disabled={foot.busy} onClick={() => press('start')}><Icon name="play" />{kind === 'running' ? 'Empezar el modo zonas' : 'Empezar el modo zonas de nuevo'}</button>
+            ? <button key={action} className="zbtn" type="button" disabled={foot.busy} onClick={() => press('start')}><Icon name="play" />{kind === 'running' ? 'Empezar el modo orden' : 'Empezar el modo orden de nuevo'}</button>
             : action === 'extend'
               ? <button key={action} className="zbtn" type="button" disabled={foot.busy} onClick={() => press('extend')}><b>+5</b>&nbsp;minutos</button>
               : action === 'restart'

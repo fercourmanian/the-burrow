@@ -134,7 +134,7 @@ const BUSY: CalendarPill = {
   label: 'Dad',
   until: '2026-08-29T20:00:00.000Z',
   until_label: '15:00',
-  text: 'Dad tiene algo hasta las 15:00',
+  text: 'Dad: ocupado hasta las 15:00',
 };
 
 const FREE: CalendarPill = {
@@ -247,7 +247,7 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     expect(html).not.toContain('🗓');
 
     // The pill's sentence is the server's, rendered verbatim and marked by kind.
-    expect(html).toContain('Dad tiene algo hasta las 15:00');
+    expect(html).toContain('Dad: ocupado hasta las 15:00');
     expect(html).toContain('data-cal-pill="busy"');
     expect(html).toContain('class="cal-pill cal-pill-card"');
 
@@ -310,7 +310,7 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     const free = homeHtml(EMPTY_CONNECTED);
     const unknown = homeHtml({ ...EMPTY_CONNECTED, pill: UNKNOWN });
 
-    expect(busy).toContain('Dad tiene algo hasta las 15:00');
+    expect(busy).toContain('Dad: ocupado hasta las 15:00');
     expect(free).toContain('Dad está libre');
     expect(unknown).toContain('No sabemos de Dad');
     expect(busy).toContain('data-cal-pill="busy"');
@@ -402,13 +402,13 @@ describe('The Calendar · today on the home screen, the pill, and the kitchen pa
     expect(wall.length).toBeGreaterThan(0);
     expect(wall).toContain('<section class="cal-panel" aria-label="El Calendario">');
     expect(wall).toContain('cal-pill cal-pill-ground');
-    expect(wall).toContain('Dad tiene algo hasta las 15:00');
+    expect(wall).toContain('Dad: ocupado hasta las 15:00');
     expect(wall).toContain('Nora turns nine');
     expect(wall).toContain('ThreatLocker sync');
     expect(wall).toContain('Dad · work');
     expect(wall).toContain('sincronizado hace 4 min');
     // The pill is the headline: it precedes every event on the wall.
-    expect(wall.indexOf('Dad tiene algo hasta las 15:00')).toBeLessThan(
+    expect(wall.indexOf('Dad: ocupado hasta las 15:00')).toBeLessThan(
       wall.indexOf('Nora turns nine'),
     );
     // Display only. The wall has no login, so it gains no control.

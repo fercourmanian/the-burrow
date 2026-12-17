@@ -20,9 +20,9 @@ test('fix1: each board card has one heading per part and its own left/today coun
   expect(cards).toHaveLength(4);
   for(const [index,card] of cards.entries()){
     const person=board.lists[index];expect(person.items.length).toBeGreaterThan(0);
-    for(const part of ['morning','evening'])expect(card.match(new RegExp(`class="label tasks-part[^\"]*">${part[0].toUpperCase()+part.slice(1)}`,'g'))).toHaveLength(1);
-    expect(card).toContain(`${person.items.filter(item=>!item.done).length} left`);
-    expect(card).toContain(`of ${person.items.length} today`);
+    for(const part of ['Mañana','Noche'])expect(card.match(new RegExp(`class="label tasks-part[^\"]*">${part}`,'g'))).toHaveLength(1);
+    expect(card).toContain(`faltan ${person.items.filter(item=>!item.done).length}`);
+    expect(card).toContain(`de ${person.items.length} hoy`);
   }
 });
 

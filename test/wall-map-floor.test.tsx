@@ -947,7 +947,7 @@ describe('ISC-15 look: a flat, hand-inked map on parchment, room names on ink ri
     }
     expect(Number(rule('.wmf-label em').match(/font-size:\s*(\d+)px/)![1])).toBeGreaterThanOrEqual(MIN_NAME);
     expect(rule('.wmf-scroll b')).toMatch(/font-style:\s*italic|font-variant:\s*small-caps/);
-    // Las Cuatro Casas (2026-12-16): the wall draws in Nunito, but the Map keeps its inked serif.
+    // Las Cuatro Casas (2026-12-16): the wall draws in DM Sans, but the Map keeps its inked serif.
     expect(rule('.wmf')).toMatch(/font-family:\s*var\(--map-serif\)/);
     expect(tokens).toMatch(/--map-serif:[^;]*P052/);
   });

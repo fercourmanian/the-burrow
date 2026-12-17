@@ -114,7 +114,7 @@ describe('another day', () => {
     expect(todaysPanel(null, SUNDAY)).toBeNull();
     // A panel for the wall's own day brings the photo back as the control that opens the viewer.
     const html = home(todaysPanel(SATURDAY_PANEL, lateSaturday), lateSaturday);
-    expect(html).toContain('Un día como hoy, 2018');
+    expect(html).toContain('<b>Un día como hoy</b>');
     expect(html).toContain('data-photo-open');
   });
 

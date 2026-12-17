@@ -64,7 +64,7 @@ export function buildPill(input: PillInput, zone?: string): CalendarPill {
   });
 
   if (covering.length === 0) {
-    return { kind: 'free', label, until: null, until_label: null, text: `${label} está libre` };
+    return { kind: 'free', label, until: null, until_label: null, text: `${label}: libre` };
   }
 
   const untilMs = Math.max(...covering.map((event) => Date.parse(event.end!)));
@@ -74,6 +74,6 @@ export function buildPill(input: PillInput, zone?: string): CalendarPill {
     label,
     until: new Date(untilMs).toISOString(),
     until_label: untilLabel,
-    text: `${label} tiene algo hasta las ${untilLabel}`,
+    text: `${label}: ocupado hasta las ${untilLabel}`,
   };
 }

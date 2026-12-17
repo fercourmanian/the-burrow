@@ -458,7 +458,7 @@ describe('start: at most three taps (ISC-95)', () => {
   test('the header button: the wide TIMER, or the round plus beside running timers', () => {
     const wide = renderToStaticMarkup(createElement(TimerButtonView, { beside: false, onOpen: () => {} }));
     expect(wide).toContain('data-timer-start="button"');
-    expect(wide).toContain('<b>RELOJ</b>');
+    expect(wide).toContain('<b>TIMER</b>');
     expect(wide).toContain('src="/wall/kit/mark/timer.ground.svg"');
     expect(wide).toContain('width="52"');
     const round = renderToStaticMarkup(createElement(TimerButtonView, { beside: true, onOpen: () => {} }));

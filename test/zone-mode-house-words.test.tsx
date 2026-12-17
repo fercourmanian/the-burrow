@@ -52,7 +52,7 @@ describe('C20 a house part waiting on Home Assistant reads "…", never done', (
     expect(said).toContain('Música …');
     expect(said).not.toContain('announced it');
     expect(said).not.toContain('zone blue');
-    expect(zoneDoneLine('start', v)).toBe('Empezó el modo zonas.');
+    expect(zoneDoneLine('start', v)).toBe('Empezó el modo orden.');
   });
 
   test('the wall shows "…" for each part', () => {

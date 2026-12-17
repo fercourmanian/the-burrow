@@ -31,7 +31,7 @@ export function wallSessionTransport(options:{current:()=>TaskWallSession|null;l
 }
 export const TASK_PART_LABEL = {morning:'Mañana',afternoon:'Tarde',evening:'Noche',anytime:'En cualquier momento del día'};
 /** "es de mañana", "es de noche": the part of the day that is now, as a child says it. */
-export const TASK_PART_NOW = {morning:'es de mañana',afternoon:'es de tarde',evening:'es de noche',anytime:'cualquier momento'};
+export const TASK_PART_NOW = {morning:'esta mañana',afternoon:'esta tarde',evening:'esta noche',anytime:'cualquier momento'};
 export const taskKey = (item: {id:string;part:string}) => `${item.id}:${item.part}`;
 /** Presentation order only; membership, due dates and turns remain server-owned. */
 export function taskPartOrder(current:TaskPart):TaskPart[] {

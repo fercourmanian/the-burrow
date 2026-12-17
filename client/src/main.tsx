@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { documentRetired, onRetired, takeDown, watchDocument } from './kept.ts';
 import { personActed } from './kept.ts';
-import '@fontsource-variable/nunito/wght.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/dm-sans/wght-italic.css';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';
@@ -57,24 +58,24 @@ function neutralScreen(reload: () => void): HTMLElement {
   screen.className = 'app';
   screen.setAttribute('role', 'status');
   const words = document.createElement('p');
-  words.textContent = 'Opening the Burrow again…';
+  words.textContent = 'Abriendo La Madriguera otra vez…';
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'btn';
-  button.textContent = 'Reload';
+  button.textContent = 'Recargar';
   button.addEventListener('click', reload);
   screen.append(words, button);
   return screen;
 }
 
-// Las Cuatro Casas draws in Nunito, bundled with the client (no network fetch).
+// Salvia y roble draws in DM Sans, bundled with the client (no network fetch).
 // The wall fits words to the face they are drawn in, so the first render waits
 // for the face to be loaded: it is local, so this is milliseconds, and it is
 // capped so a missing file can never hold the page.
 const FACE_WAIT_MS = 1200;
 function faceReady(): Promise<unknown> {
   if (typeof document === 'undefined' || !document.fonts?.load) return Promise.resolve();
-  const loads = ['500 20px "Nunito Variable"', '800 20px "Nunito Variable"'].map((f) => document.fonts.load(f));
+  const loads = ['500 20px "DM Sans Variable"', '700 20px "DM Sans Variable"', 'italic 500 20px "DM Sans Variable"'].map((f) => document.fonts.load(f));
   return Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, FACE_WAIT_MS))]).catch(() => undefined);
 }
 

@@ -959,7 +959,7 @@ describe('ISC-57, ISC-58, ISC-59: her own feed, reconnecting, and screens withou
     const api = patApiOf(r.feed.state(), () => {});
     expect(api.available).toBe(false);
     const html = renderToStaticMarkup(createElement(PatButtonView, { state: r.feed.state(), onTap: () => {} }));
-    expect(html).toContain('vive en la pared de la cocina');
+    expect(html).toContain('tocalo y hablale');
     expect(html).toContain('data-pat="button"');
     expect(html).toMatch(/^<button type="button"/);
   });
@@ -977,7 +977,7 @@ describe('ISC-57, ISC-58, ISC-59: her own feed, reconnecting, and screens withou
   test('no service: outside a provider, the parts render as Pat away and do not throw', () => {
     const Probe = () => createElement('i', { 'data-available': String(usePat().available) });
     expect(renderToStaticMarkup(createElement(Probe))).toContain('data-available="false"');
-    expect(renderToStaticMarkup(createElement(PatButton))).toContain('vive en la pared de la cocina');
+    expect(renderToStaticMarkup(createElement(PatButton))).toContain('tocalo y hablale');
     expect(renderToStaticMarkup(createElement(PatLayer))).toContain('data-pat-phase="idle"');
   });
 });
@@ -1530,12 +1530,12 @@ describe('review read 2, disproved: her answer is fitted in the face it is drawn
     }
     expect(source('client/index.html')).not.toContain('@font-face');
     expect(source('design/tokens.css')).not.toContain('@font-face');
-    // Las Cuatro Casas (2026-12-16): the one face the client brings is Nunito, bundled from
+    // Salvia y roble (2026-12-17): the one face the client brings is DM Sans, bundled from
     // @fontsource-variable (no network), and the first render waits for it to load, so the
     // wall still fits every word in the face it is drawn in from the first layout.
-    expect(source('design/tokens.css')).toContain("--wall-serif: 'Nunito Variable',");
+    expect(source('design/tokens.css')).toContain("--wall-serif: 'DM Sans Variable',");
     const main = source('client/src/main.tsx');
-    expect(main).toContain("import '@fontsource-variable/nunito/wght.css';");
+    expect(main).toContain("import '@fontsource-variable/dm-sans/wght.css';");
     expect(main).toMatch(/faceReady\(\)\.then\(\(\) => root\.render\(/);
   });
 });

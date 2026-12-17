@@ -86,7 +86,7 @@ export function FeedRow({
   pending: string | null;
   onAction: (feed: CalendarFeed, action: CalendarFeedAction) => void;
 }) {
-  const fallback = id === 'family' ? 'Family' : 'Work';
+  const fallback = id === 'family' ? 'Familia' : 'Trabajo';
   return (
     <li className="card cal-keeper-feed" data-feed={id}>
       <div className="cal-keeper-feed-head">

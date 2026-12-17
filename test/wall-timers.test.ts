@@ -1215,7 +1215,7 @@ describe('ISC-95 for timers: a timer\'s name is something a person said', () => 
     expect(timersHoldReload(quiet.state())).toBe(false);
     const now = new Date('2026-11-21T20:34:10Z');
     const html = renderToStaticMarkup(createElement(WallHeader, { now, lost: null }));
-    expect(html).toBe('<header class="wall-header" data-wall-card="header"><div class="wall-word">La Madriguera<small>Portal familiar</small></div><div class="wall-when"><div class="wall-date">Sábado 21 de noviembre</div><div class="wall-clock">14:34</div></div></header>');
+    expect(html).toBe('<header class="wall-header" data-wall-card="header"><div class="wall-word">La Madriguera<small>Nuestra casa</small></div><div class="wall-when"><div class="wall-date">Sábado 21 de noviembre</div><div class="wall-clock">14:34</div></div></header>');
     // A bridge with no feed behind it sends nothing and never throws.
     const bridge = createFeedBridge();
     expect(bridge.send('stop_timer_ringing')).toBe(false);

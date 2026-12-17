@@ -441,7 +441,7 @@ export function patNextDeadline(state: PatState): number | null {
 
 /** The small line under PAT on her button, in words (ISC-59, ISC-98). */
 export function patButtonLine(state: PatState): string {
-  if (!state.wanted) return 'vive en la pared de la cocina';
+  if (!state.wanted) return 'tocalo y hablale';
   if (inTurn(state)) return 'tocá para parar';
   if (state.link !== 'open') return "no puede escuchar ahora";
   if (state.muted) return 'micrófono apagado';
