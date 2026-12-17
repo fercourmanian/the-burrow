@@ -170,6 +170,21 @@ describe('the family feed from an Apple link', () => {
     expect(isCalendarDemo(db)).toBe(false);
   });
 
+  test('with the link already set when the house starts, the feed is not refused for want of a Google client', async () => {
+    process.env.BURROW_CAL_FAMILY_ICS_URL = LINK;
+    const fresh = openDb(join(dir, 'fresh.sqlite'), allMigrations());
+    try {
+      seedUsers(fresh);
+      seedFeeds(fresh, NOW);
+      expect(feedRow(fresh, 'family')).toMatchObject({ state: 'not_connected', last_error: null });
+      setCalendarFetch(async () => new Response(ICS, { status: 200 }));
+      const [family] = await tick(fresh, NOW);
+      expect(family).toMatchObject({ feed: 'family', result: 'synced' });
+    } finally {
+      fresh.close();
+    }
+  });
+
   test('Google wins when both are set: it is the calendar the wall can write to', () => {
     process.env.BURROW_CAL_FAMILY_ICS_URL = LINK;
     process.env.BURROW_CAL_FAMILY_REFRESH_TOKEN = 'refresh';
