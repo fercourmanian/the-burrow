@@ -195,7 +195,7 @@ export function PatButtonView({ state, onTap }: { state: PatState; onTap: () => 
         <i className="wall-pat-orb-mark" />
       </span>
       <span className="wall-pat-door-words">
-        <b>PAT</b>
+        <b>Pat</b>
         <span>{line}</span>
       </span>
     </button>

@@ -1126,7 +1126,7 @@ describe('ISC-9, ISC-94 and the repo guards: told without colour, moved without 
       { ...initialPatState(true, 0), link: 'open' as const },
       { ...initialPatState(true, 0), link: 'open' as const, phase: 'listening' as const },
     ]) {
-      lines.add(/<b>PAT<\/b><span>([^<]*)</.exec(renderToStaticMarkup(createElement(PatButtonView, { state: st, onTap: () => {} })))![1]!);
+      lines.add(/<b>Pat<\/b><span>([^<]*)</.exec(renderToStaticMarkup(createElement(PatButtonView, { state: st, onTap: () => {} })))![1]!);
     }
     expect(lines.size).toBe(6);
   });
@@ -1530,12 +1530,12 @@ describe('review read 2, disproved: her answer is fitted in the face it is drawn
     }
     expect(source('client/index.html')).not.toContain('@font-face');
     expect(source('design/tokens.css')).not.toContain('@font-face');
-    // Salvia y roble (2026-12-17): the one face the client brings is DM Sans, bundled from
+    // The everyday look (2026-12-17): the one face the client brings is Figtree, bundled from
     // @fontsource-variable (no network), and the first render waits for it to load, so the
     // wall still fits every word in the face it is drawn in from the first layout.
-    expect(source('design/tokens.css')).toContain("--wall-serif: 'DM Sans Variable',");
+    expect(source('design/tokens.css')).toContain("--wall-serif: 'Figtree Variable',");
     const main = source('client/src/main.tsx');
-    expect(main).toContain("import '@fontsource-variable/dm-sans/wght.css';");
+    expect(main).toContain("import '@fontsource-variable/figtree/wght.css';");
     expect(main).toMatch(/faceReady\(\)\.then\(\(\) => root\.render\(/);
   });
 });

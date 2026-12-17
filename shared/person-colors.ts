@@ -1,5 +1,5 @@
 /**
- * Each person's colour (Salvia y roble, 2026-12-17): the four door colours of
+ * Each person's colour (2026-12-17): the four door colours of
  * the kitchen, one per person, as a family calendar paints them. Stored on
  * `users.color` (core 013), set from the family file; a person with none takes
  * the next colour in family order, so everyone always has one.

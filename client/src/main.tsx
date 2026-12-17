@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { documentRetired, onRetired, takeDown, watchDocument } from './kept.ts';
 import { personActed } from './kept.ts';
-import '@fontsource-variable/dm-sans/wght.css';
-import '@fontsource-variable/dm-sans/wght-italic.css';
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/figtree/wght-italic.css';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';
@@ -68,14 +68,14 @@ function neutralScreen(reload: () => void): HTMLElement {
   return screen;
 }
 
-// Salvia y roble draws in DM Sans, bundled with the client (no network fetch).
+// The everyday look draws in Figtree, bundled with the client (no network fetch).
 // The wall fits words to the face they are drawn in, so the first render waits
 // for the face to be loaded: it is local, so this is milliseconds, and it is
 // capped so a missing file can never hold the page.
 const FACE_WAIT_MS = 1200;
 function faceReady(): Promise<unknown> {
   if (typeof document === 'undefined' || !document.fonts?.load) return Promise.resolve();
-  const loads = ['500 20px "DM Sans Variable"', '700 20px "DM Sans Variable"', 'italic 500 20px "DM Sans Variable"'].map((f) => document.fonts.load(f));
+  const loads = ['500 20px "Figtree Variable"', '700 20px "Figtree Variable"', 'italic 500 20px "Figtree Variable"'].map((f) => document.fonts.load(f));
   return Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, FACE_WAIT_MS))]).catch(() => undefined);
 }
 

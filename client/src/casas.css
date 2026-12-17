@@ -1,16 +1,18 @@
 /* ============================================================
-   SALVIA Y ROBLE — the everyday look (2026-12-17; the file keeps the
-   name of the look it was first written for, Las Cuatro Casas).
-   Loaded last, and every rule is scoped to the base theme, so the seasonal
-   themes keep the Illuminated look until they are redrawn. Colours are
-   tokens only (design/tokens.css); this file changes shape, weight and fill.
+   THE EVERYDAY LOOK (2026-12-17): bright and flat, after the Headspace
+   meditation page (the file keeps the name of the first look it carried,
+   Las Cuatro Casas). Cream cards on white, 32px corners, pill buttons, no
+   outlines and no shadows, Figtree. Loaded last, and every rule is scoped
+   to the base theme, so the seasonal themes keep the Illuminated look
+   until they are redrawn. Colours are tokens only (design/tokens.css);
+   this file changes shape, weight and fill.
    ============================================================ */
 
 :root[data-theme="base"] body,
 :root:not([data-theme]) body { font-weight: 500; }
 
 :root[data-theme="base"] :is(h1, h2, h3, h4, b, strong) { font-weight: 700; }
-:root[data-theme="base"] h1 { letter-spacing: -.02em; }
+:root[data-theme="base"] h1 { letter-spacing: -.03em; }
 
 /* the woven wallpaper is noise in a quiet kitchen: gone */
 :root[data-theme="base"] .weave { display: none; }
@@ -32,34 +34,41 @@
 /* ---------- the kitchen wall ---------- */
 :root[data-theme="base"] .wall-word {
   background: none; color: var(--ink); -webkit-text-fill-color: var(--ink);
-  letter-spacing: -.02em; font-weight: 700;
+  letter-spacing: -.035em; font-weight: 700;
 }
-:root[data-theme="base"] .wall-word small { letter-spacing: .12em; font-weight: 600; }
+/* the house's orange dot before its name */
+:root[data-theme="base"] .wall-word::before {
+  content: ''; display: inline-block; width: 30px; height: 30px; margin-right: 14px;
+  border-radius: 50%; background: var(--house-red); vertical-align: .02em;
+}
+:root[data-theme="base"] .wall-word small { letter-spacing: .08em; font-weight: 600; color: var(--ink-2); -webkit-text-fill-color: var(--ink-2); }
+:root[data-theme="base"] .wall-word small:empty { display: none; }
 :root[data-theme="base"] .wall-header::after { display: none; }
-:root[data-theme="base"] .wall-clock { font-weight: 600; letter-spacing: -.04em; }
-:root[data-theme="base"] .wall-date { font-weight: 600; }
+:root[data-theme="base"] .wall-clock { font-weight: 700; letter-spacing: -.04em; }
+:root[data-theme="base"] .wall-date { font-weight: 500; color: var(--ink-2); }
 
 :root[data-theme="base"] .wall-card {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
+  border: 0;
+  border-radius: 32px;
+  box-shadow: none;
 }
 :root[data-theme="base"] .wall-card::before { display: none; }
-:root[data-theme="base"] .wall-label { letter-spacing: .08em; font-weight: 700; color: var(--ink-2); }
+/* card labels in sentence case, quiet: "Hoy", "Tareas" */
+:root[data-theme="base"] .wall-label { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink-2); }
 
-/* the dock: one kitchen colour per door, each in the window's fine black frame */
+/* the dock: four flat fills, no frame */
 :root[data-theme="base"] .wall-door,
 :root[data-theme="base"] .wall-pat-door {
-  border: 2px solid var(--frame); border-radius: 24px;
+  border: 0; border-radius: 32px;
   color: var(--on-house);
   box-shadow: none;
 }
-:root[data-theme="base"] .wall-door-slot:nth-child(1) .wall-door { background: var(--house-blue); }
+:root[data-theme="base"] .wall-door-slot:nth-child(1) .wall-door { background: var(--house-blue); color: var(--on-house-blue); }
 :root[data-theme="base"] .wall-door-slot:nth-child(2) .wall-door { background: var(--house-red); }
 :root[data-theme="base"] .wall-door-slot:nth-child(4) .wall-door { background: var(--house-yellow); color: var(--on-house); }
 :root[data-theme="base"] .wall-pat-door { background: var(--house-green); color: var(--on-charcoal); }
 :root[data-theme="base"] .wall-door svg { stroke: currentColor; }
-:root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) b { letter-spacing: .01em; font-weight: 700; }
+:root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) b { letter-spacing: -.02em; font-weight: 700; text-transform: none; }
 :root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) > span { color: inherit; opacity: .88; font-weight: 600; }
 
 /* the open door in the menu: a white pill with blue ink */
@@ -69,17 +78,17 @@
 /* the printed cards' inner keyline belongs to the Illuminated look */
 :root[data-theme="base"] :is(.home-next, .zm, .wall-month-sheet, .wall-week-fail, .wall-week-sheet, .wall-ts-sheet, .wall-kit-pad)::before { display: none; }
 
-/* Pat's door: charcoal, cream words */
+/* Pat's door: near-black, white words */
 :root[data-theme="base"] .wall-pat-button {
-  border: 2px solid var(--frame); border-radius: 24px; background: var(--house-green); color: var(--on-charcoal);
+  border: 0; border-radius: 32px; background: var(--house-green); color: var(--on-charcoal);
   box-shadow: none;
 }
-:root[data-theme="base"] .wall-pat-door-words b { letter-spacing: .01em; font-weight: 700; }
+:root[data-theme="base"] .wall-pat-door-words b { letter-spacing: -.02em; font-weight: 700; text-transform: none; }
 :root[data-theme="base"] .wall-pat-door-words span { color: var(--on-charcoal-2); font-weight: 600; }
 
-/* the header's timer button: a white chip in the fine black frame */
+/* the header's timer button: a cream pill */
 :root[data-theme="base"] .wall-ts-button {
-  border: 2px solid var(--frame); border-radius: 20px; background: var(--surface);
+  border: 0; border-radius: 999px; background: var(--surface);
   box-shadow: none;
 }
 
@@ -93,3 +102,39 @@
 :root[data-theme="base"] .rule { display: none; }
 :root[data-theme="base"] .side .wordmark .drop { color: var(--house-yellow); }
 :root[data-theme="base"] .side .wordmark { font-size: 24px; }
+
+/* ---------- the rest of the wall, flat (2026-12-17) ---------- */
+/* words in sentence case, close-set: no letterspaced caps anywhere on the wall */
+:root[data-theme="base"] :is(.wall-ts-button b, .wall-dinner-word, .wall-note-slip-label, .wall-door-words b, .wall-pat-door-words b) {
+  letter-spacing: -.01em; text-transform: none;
+}
+:root[data-theme="base"] .wall-ts-button b { font-weight: 700; }
+:root[data-theme="base"] .wall-dinner-word { color: var(--ink); font-weight: 700; }
+:root[data-theme="base"] .wall-place { border: 0; }
+
+/* music: white round controls and white chips, no outline; play is the orange pill */
+:root[data-theme="base"] :is(.wall-ctl-small, .wall-chip) { border: 0; background: var(--surface-3); }
+:root[data-theme="base"] .wall-chip-rooms { background: transparent; border: 2px dashed var(--line); }
+:root[data-theme="base"] .wall-ctl-big { border: 0; background: var(--house-red); }
+:root[data-theme="base"] .wall-ctl-big svg { fill: var(--on-house); }
+
+/* the note: a flat yellow block, upright; the photo: upright, rounded */
+:root[data-theme="base"] .wall-note-slip { transform: none; background: var(--house-yellow); border: 0; border-radius: 32px; box-shadow: none; }
+:root[data-theme="base"] .wall-note-slip-pin { display: none; }
+:root[data-theme="base"] .wall-note-slip-label { color: var(--on-house); font-weight: 700; }
+:root[data-theme="base"] .wall-note-slip-sheet { background: transparent; border: 0; box-shadow: none; }
+:root[data-theme="base"] .wall-note-slip-foot { color: var(--on-house); font-weight: 700; }
+:root[data-theme="base"] .wall-note-slip-foot .wall-note-mark { stroke: var(--on-house); }
+:root[data-theme="base"] .wall-photo { transform: none; }
+:root[data-theme="base"] .wall-pic { border-radius: 22px; }
+:root[data-theme="base"] .wall-photo-word { border: 0; background: var(--surface-3); }
+
+/* the verse: upright and heavy, as the mock */
+:root[data-theme="base"] .wall-v { font-style: normal; font-weight: 600; letter-spacing: -.02em; }
+
+
+/* the koin pill and the ring's count: white chips, no outline */
+:root[data-theme="base"] :is(.wall-koin, .wall-girl-count) { box-shadow: none; border: 0; background: var(--surface-3); }
+:root[data-theme="base"] .wall-home > .wall-place[data-place="note"] { transform: none; }
+:root[data-theme="base"] .wall[data-places~="note"] .wall-photo { transform: none; }
+:root[data-theme="base"] .wall-home > .wall-place[data-place="note"] { top: 156px; height: 376px; }

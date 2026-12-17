@@ -52,8 +52,8 @@
   /* Palatino-family serif. Every device in this house is Apple, so this
      resolves to Iowan Old Style and needs no web font — which keeps the
      app renderable with zero external fetches. */
-  --display: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --body:    'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body:    'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --track: .08em;   /* letterspacing for caps labels */
   /* The Marauder's Map keeps its inked serif: it is a parchment in the story, not chrome. */
   --map-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
@@ -87,7 +87,7 @@
      look follows the season through the theme tokens it reads, and these
      only carry the approved mockup's fixed light, shade and Pat's glow.
      The wall draws in one stack: P052 is the Palatino-style face the Pi has. */
-  --wall-serif: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wall-serif: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wall-foil:    #ffe9a6;               /* the gold foil's bright stop on THE BURROW */
   --wall-speck-1: rgba(255,255,255,.10); /* the ground's flecks, and the doors' top light */
   --wall-speck-2: rgba(255,255,255,.07);
@@ -143,102 +143,102 @@
   --map-ink-fine: #6a4528;                 /* furniture and fine detail; decoration, never text */
 }
 
-/* ---------------- BASE · SALVIA Y ROBLE ----------------
-   Chosen 2026-12-17 to sit in the family's kitchen: sage lower cabinets,
-   light oak uppers, warm white walls, a thin black window frame and a bowl
-   of lemons. Low saturation, warm light ground, white cards, black only as
-   a fine outline. The ground is LIGHT here, so the --on-* scale is dark ink;
-   the split between the two scales still holds and still matters.
-   The four --house-* names are the four doors' colours: blue is El día
-   (sage), red is Familia (oak), green is Pat (charcoal), yellow is La casa
-   (lemon). */
+/* EVERYDAY (2026-12-17): bright and flat, after the Headspace meditation page.
+   A white ground, warm cream cards, near-black ink, and four strong fills
+   kept under their old token names: --house-blue blue (El día, Fran),
+   --house-red orange (Familia, Mamá), --house-yellow yellow (La casa,
+   Joaco), --house-green near-black (Pat, Papá). No outlines and no shadows:
+   colour and roundness carry the shape. The ground is LIGHT, so the --on-*
+   scale is dark ink; text on blue or charcoal uses its own --on-* token,
+   and orange and yellow carry dark ink (white on that orange is 2.9:1). */
 :root[data-theme="base"],
 :root:not([data-theme]) {
-  /* the four doors, for people, doors and tiles */
-  --house-red:    #c99a6b;   /* oak */
-  --house-yellow: #f1cf5e;   /* lemon */
-  --house-blue:   #86a68d;   /* sage */
-  --house-green:  #2b2e29;   /* charcoal, the window frame */
-  --house-red-soft:    #f3e6d6;
-  --house-yellow-soft: #fbf1cc;
-  --house-blue-soft:   #e3ece4;
-  --house-green-soft:  #e6e5e1;
+  /* the four fills, for people, doors and tiles */
+  --house-red:    #ff7300;   /* orange */
+  --house-yellow: #ffce00;   /* yellow */
+  --house-blue:   #0061ef;   /* blue */
+  --house-green:  #2d2c2b;   /* near-black */
+  --house-red-soft:    #ffe3cc;
+  --house-yellow-soft: #fff3c2;
+  --house-blue-soft:   #d6e5fd;
+  --house-green-soft:  #e5e3e0;
 
-  --on-house:     #1e241f;   /* ink on a sage, oak or lemon fill */
-  --on-house-2:   rgba(30,36,31,.80);
-  --on-charcoal:  #fbf8f2;   /* ink on the charcoal fill */
-  --on-charcoal-2: rgba(251,248,242,.80);
-  --house-veil:   rgba(30,36,31,.10);  /* an icon's tile on a door fill */
-  --house-lip:    rgba(34,38,31,.10);  /* the pressed lip under a filled door or button */
-  --frame:        #22261f;   /* the fine black outline, as the window frame */
+  --on-house:     #2d2c2b;   /* ink on an orange or yellow fill */
+  --on-house-2:   rgba(45,44,43,.80);
+  --on-house-blue: #ffffff;  /* ink on the blue fill (5.3:1) */
+  --on-charcoal:  #ffffff;   /* ink on the near-black fill */
+  --on-charcoal-2: rgba(255,255,255,.80);
+  --house-veil:   rgba(255,255,255,.22);  /* an icon's tile on a door fill */
+  --house-lip:    rgba(45,44,43,.0);      /* flat: no pressed lip */
+  --frame:        #d9d2ca;   /* a soft warm grey: the whole family's mark, and a disc's hairline */
 
-  /* the wall's fixed light and shade, re-cut for a warm light ground */
-  --wall-foil:    #52775a;
-  --wall-speck-1: rgba(255,255,255,.0);
-  --wall-speck-2: rgba(82,119,90,.05);
-  --wall-speck-3: rgba(201,154,107,.05);
-  --wall-shade-1: rgba(34,38,31,.04);
-  --wall-shade-2: rgba(34,38,31,.14);
-  --wall-shade-3: rgba(34,38,31,.05);
-  --wall-shade-4: rgba(34,38,31,.03);
-  --pat-door-1:    #2b2e29;
-  --pat-door-2:    #22251f;
-  --pat-door-line: rgba(255,255,255,.0);
-  --pat-scrim:     rgba(34,38,31,.20);
+  /* the wall's fixed light and shade: flat */
+  --wall-foil:    #0061ef;
+  --wall-speck-1: rgba(255,255,255,0);
+  --wall-speck-2: rgba(255,255,255,0);
+  --wall-speck-3: rgba(255,255,255,0);
+  --wall-shade-1: rgba(45,44,43,0);
+  --wall-shade-2: rgba(45,44,43,.08);
+  --wall-shade-3: rgba(45,44,43,0);
+  --wall-shade-4: rgba(45,44,43,0);
+  --pat-door-1:    #2d2c2b;
+  --pat-door-2:    #2d2c2b;
+  --pat-door-line: rgba(255,255,255,0);
+  --pat-scrim:     rgba(45,44,43,.20);
 
-  /* ground: the warm white of the walls */
-  --bg:         #f3efe7;
-  --bg-2:       #e9e3d7;
+  /* ground: white */
+  --bg:         #ffffff;
+  --bg-2:       #f9f4f2;
 
-  /* card surfaces */
-  --surface:    #fffdf9;
-  --surface-2:  #faf7f1;
-  --surface-3:  #f1ece2;
+  /* card surfaces: warm cream */
+  --surface:    #f9f4f2;
+  --surface-2:  #f4eeeb;
+  --surface-3:  #ffffff;
 
   /* rules and keylines */
-  --line:       #e4ddd0;
-  --line-soft:  #eee8dd;
+  --line:       #e2ded9;
+  --line-soft:  #ece8e4;
 
   /* ink ON A CARD */
-  --ink:        #22261f;
-  --ink-2:      #5b6157;
-  --ink-3:      #9aa093;   /* decoration only, never text */
+  --ink:        #2d2c2b;
+  --ink-2:      #44423f;
+  --ink-3:      #a29d97;   /* decoration only, never text */
 
   /* ink ON THE GROUND */
-  --on-bg:      #22261f;
-  --on-bg-2:    #5b6157;
-  --on-bg-3:    #5b6157;
-  --on-accent:  #46684e;   /* accent legible on the ground */
-  --on-ok:      #46684e;   /* success legible on the ground */
+  --on-bg:      #2d2c2b;
+  --on-bg-2:    #44423f;
+  --on-bg-3:    #63605d;
+  --on-accent:  #b34d00;   /* accent legible on the ground */
+  --on-ok:      #02873e;   /* success legible on the ground */
 
   /* accents */
-  --accent:     #52775a;   /* deep sage: actions, counts, CTA */
-  --accent-ink: #46684e;   /* accent TEXT on a card, including surface-3 */
-  --accent-2:   #52775a;   /* success, secondary */
-  --gold:       #d9a93c;
-  --gold-ink:   #8a6516;   /* readable on the deepest card */
-  --disabled-bg: #f1ece2;
-  --disabled-ink: #636860;
-  --disabled-line: #d6cfc1;
+  --accent:     #b84f00;   /* deep orange: actions and CTA fills; cream text on it is 4.6:1 */
+  --accent-ink: #b34d00;   /* accent TEXT on a card */
+  --accent-2:   #02873e;   /* success, secondary */
+  --gold:       #ffce00;
+  --gold-ink:   #b34d00;   /* coins and counts: the accent ink, readable on every card */
+  --disabled-bg: #f4eeeb;
+  --disabled-ink: #63605d;
+  --disabled-line: #e2ded9;
 
   /* The Calendar — one hue per feed, in BOTH ink scales. */
-  --cal-family:    #46684e;
-  --cal-work:      #8a5a2b;
-  --cal-today:     #46684e;
-  --on-cal-family: #46684e;
-  --on-cal-work:   #8a5a2b;
-  --on-cal-today:  #46684e;
+  --cal-family:    #0061ef;
+  --cal-work:      #b34d00;
+  --cal-today:     #0061ef;
+  --on-cal-family: #0052cc;
+  --on-cal-work:   #b34d00;
+  --on-cal-today:  #0052cc;
 
-  --glow:       rgba(201,154,107,.10);
-  --glow-2:     rgba(82,119,90,.08);
-  --backdrop:   rgba(34,38,31,.45);
-  --shadow:     0 1px 0 rgba(34,38,31,.04), 0 14px 34px -18px rgba(34,38,31,.28);
-  --shadow-sm:  0 6px 16px -10px rgba(34,38,31,.30);
+  --glow:       rgba(255,115,0,.08);
+  --glow-2:     rgba(0,97,239,.06);
+  --backdrop:   rgba(45,44,43,.45);
+  --shadow:     0 0 0 0 rgba(45,44,43,0);   /* flat, but still a shadow so it can sit in a list */
+  --shadow-sm:  0 4px 14px -8px rgba(45,44,43,.25);
 
   /* Marauder's Map */
-  --candle:      #f1cf5e;
-  --candle-halo: rgba(241,207,94,.28);
-  --wash:        rgba(241,207,94,.14);
+  --candle:      #ffce00;
+  --candle-halo: rgba(255,206,0,.28);
+  --wash:        rgba(255,206,0,.14);
   --parch-stain: rgba(122,111,86,.08);
 }
 

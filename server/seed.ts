@@ -103,7 +103,8 @@ export function readFamilyConfig(configPath = resolveFamilyConfigPath()): Family
   };
   return {
     houseName: typeof raw.houseName === 'string' && raw.houseName.trim() ? raw.houseName.trim() : 'The Burrow',
-    wallSubtitle: typeof raw.wallSubtitle === 'string' && raw.wallSubtitle.trim() ? raw.wallSubtitle.trim() : 'Nuestra casa',
+    // An empty string is a choice: no second line under the house's name.
+    wallSubtitle: typeof raw.wallSubtitle === 'string' ? raw.wallSubtitle.trim() : 'Nuestra casa',
     dailyTitle: typeof raw.dailyTitle === 'string' && raw.dailyTitle.trim() ? raw.dailyTitle.trim() : 'The Daily Burrow',
     coinName: typeof raw.coinName === 'string' && raw.coinName.trim() ? raw.coinName.trim() : 'Galeones',
     members: (raw.members ?? []).map((m, idx) => {
