@@ -11,11 +11,11 @@ export const ZONES: readonly [string, readonly string[]][] = readFamilyConfig().
 const STARTER_BALANCES = [12, 18, 9, 15] as const;
 
 function shopPictureFor(name: string): string {
-  if (/movie|popcorn|film/i.test(name)) return 'popcorn';
-  if (/late|stay up|bedtime|moon/i.test(name)) return 'moon';
-  if (/ice cream|cone|sundae/i.test(name)) return 'ice-cream';
-  if (/pizza/i.test(name)) return 'pizza';
-  if (/game|dice/i.test(name)) return 'dice';
+  if (/movie|popcorn|film|peli|pochoclo/i.test(name)) return 'popcorn';
+  if (/late|stay up|bedtime|moon|despierto|más tarde|dormir/i.test(name)) return 'moon';
+  if (/ice cream|cone|sundae|helado/i.test(name)) return 'ice-cream';
+  if (/pizza|cena/i.test(name)) return 'pizza';
+  if (/game|dice|juego|pantalla/i.test(name)) return 'dice';
   if (/paint|art/i.test(name)) return 'paint';
   if (/fort/i.test(name)) return 'fort';
   if (/camp/i.test(name)) return 'campfire';
@@ -25,9 +25,9 @@ function shopPictureFor(name: string): string {
 }
 
 function habitIdFor(name: string, index: number): string {
-  if (/bed/i.test(name)) return 'task_seed_bed';
-  if (/teeth/i.test(name)) return 'task_seed_teeth';
-  if (/read/i.test(name)) return 'task_seed_read';
+  if (/bed|cama/i.test(name)) return 'task_seed_bed';
+  if (/teeth|dientes/i.test(name)) return 'task_seed_teeth';
+  if (/read|\bleer\b/i.test(name)) return 'task_seed_read';
   return `task_seed_habit_${index}`;
 }
 

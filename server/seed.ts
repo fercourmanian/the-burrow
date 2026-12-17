@@ -51,8 +51,13 @@ export function familyConfigPath(): string {
   return resolveFamilyConfigPath();
 }
 
-const VERSES = join(repoRoot(), 'data', 'family-verses.md');
-const CATECHISM = join(repoRoot(), 'data', 'family-catechism.md');
+/** A family's own `<name>.local.md` (gitignored) wins over the tracked starter file, as family.local.json does. */
+const localFirst = (name: string): string => {
+  const local = join(repoRoot(), 'data', `${name}.local.md`);
+  return existsSync(local) ? local : join(repoRoot(), 'data', `${name}.md`);
+};
+const VERSES = localFirst('family-verses');
+const CATECHISM = localFirst('family-catechism');
 
 export type SeedUser = {
   name: string;
