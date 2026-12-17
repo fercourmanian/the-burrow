@@ -325,10 +325,10 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
         blocks: { pensieve: { front?: { weather?: { temp: number; summary: string; high: number; low: number } } } };
       };
       expect(panelBody.blocks.pensieve.front?.weather).toEqual({
-        temp: 72,
-        summary: 'Clear skies',
-        high: 75,
-        low: 54,
+        temp: 28,
+        summary: 'Cielo despejado',
+        high: 30,
+        low: 18,
       });
     } finally {
       app.db.close();

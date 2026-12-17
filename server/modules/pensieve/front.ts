@@ -96,7 +96,7 @@ export function panelFront(ctx: ViewCtx): FrontView | undefined {
     return {
       rest: restOf(ctx.db),
       live: motion.motionLive(ctx.db),
-      weather: { temp: 72, summary: 'Clear skies', high: 75, low: 54 },
+      weather: { temp: 28, summary: 'Cielo despejado', high: 30, low: 18 },
     };
   }
   if (ctx.ip && inNets(ctx.ip, process.env.BURROW_WALL_NETS)) {

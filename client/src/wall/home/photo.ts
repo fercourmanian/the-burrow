@@ -20,7 +20,7 @@ export function photoCard(block: PensievePanelBlock | null | undefined, index: n
   if (slides.length === 0) return { kind: 'empty', line: statusLine(block.status, false) ?? 'Todavía no hay fotos de este día.' };
   const at = ((index % slides.length) + slides.length) % slides.length;
   const slide = slides[at]!;
-  return { kind: 'photo', src: slide.src, caption: `Un día como hoy, ${slide.year}`, ago: slide.ago };
+  return { kind: 'photo', src: slide.src, caption: 'Un día como hoy', ago: `${slide.year} · ${slide.ago}` };
 }
 
 /** A photo that would not open is tried again this long after it failed. */

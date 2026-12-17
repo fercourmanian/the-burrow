@@ -276,7 +276,7 @@ describe('F2 · going through the photos (ISC-5 to ISC-10, ISC-32, ISC-35)', () 
     expect(html).toMatch(/<button type="button" class="wall-mem-year is-on" data-mem-year="2018" aria-current="true">/);
     expect(count(html, 'aria-current="true"')).toBe(2); // the year, and its thumbnail
     expect(html).toContain('<b>2020</b><span>3 fotos</span>');
-    expect(html).toContain('<b>2018</b><span>1 photo</span>');
+    expect(html).toContain('<b>2018</b><span>1 foto</span>');
     expect(html).not.toContain('data-mem-years=');
 
     const twenty = Array.from({ length: 20 }, (_, at) => 2025 - at);

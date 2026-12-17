@@ -958,11 +958,11 @@
     "state": "sunny",
     "attributes": {
       "friendly_name": "Home Weather",
-      "temperature": 72,
-      "temperature_unit": "°F",
+      "temperature": 28,
+      "temperature_unit": "°C",
       "humidity": 45,
-      "wind_speed": 6,
-      "wind_speed_unit": "mph",
+      "wind_speed": 10,
+      "wind_speed_unit": "km/h",
       "attribution": "Sample Weather Service"
     },
     "last_changed": "2026-11-01T12:00:00.000000+00:00",
