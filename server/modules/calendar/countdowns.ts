@@ -245,7 +245,7 @@ function eventById(db: DB, id: string) {
 
 /** How an event reads on a countdown: a family member's birthday by their name, any other birthday with no age, else its title. */
 function eventLabel(title: string, people: readonly Member[]): string {
-  if (!isBirthdayTitle(title)) return squash(title) || 'An event';
+  if (!isBirthdayTitle(title)) return squash(title) || 'Un evento';
   const named = peopleInTitle(title, people)[0];
   const member = named ? people.find((entry) => entry.id === named) : undefined;
   return member ? birthdayOf(member.name) : withoutAge(title);
@@ -464,8 +464,8 @@ function means(said: string, title: string): boolean {
 
 /** What Pat says back: what she counts down to and the time left. Never stored. */
 export function saidBack(label: string, left: number, added: boolean): string {
-  const when = left <= 0 ? "it's today!" : left === 1 ? "it's tomorrow." : `${left} days to go.`;
-  return `${added ? 'Counting down to' : 'Already counting down to'} ${label}, ${when}`;
+  const when = left <= 0 ? '¡es hoy!' : left === 1 ? 'es mañana.' : `faltan ${left} días.`;
+  return `${added ? 'Listo, cuento los días para' : 'Ya estaba contando los días para'} ${label}: ${when}`;
 }
 
 function exact(said: string, title: string): boolean {
@@ -488,7 +488,9 @@ function voicePlan(db: DB, name: string, day: unknown, at: number): { write: Wha
     .map((event) => ({ event, first: event.days.find((d) => d >= today) }))
     .filter((entry): entry is { event: typeof entry.event; first: string } => entry.first !== undefined);
 
-  const exactShown = visible.find(({ item }) => exact(name, item.label));
+  // "Cora's birthday" or "cumple de Cora" is said the way the card reads it: "Cumpleaños de Cora".
+  const spoken = ['christmas', 'christmas day', 'navidad'].includes(plain(name)) ? 'Navidad' : eventLabel(name, family(db, at));
+  const exactShown = visible.find(({ item }) => exact(name, item.label) || exact(spoken, item.label));
   if (exactShown) return { id: exactShown.item.id };
   const exactEvent = upcoming.find(({ event }) => exact(name, event.title));
   if (exactEvent) return { write: { event: exactEvent.event.id, day: exactEvent.first } };
@@ -498,15 +500,15 @@ function voicePlan(db: DB, name: string, day: unknown, at: number): { write: Wha
   const partialEvent = upcoming.find(({ event }) => means(name, event.title));
   if (partialEvent) return { write: { event: partialEvent.event.id, day: partialEvent.first } };
 
-  if (plain(name) === 'christmas' || plain(name) === 'christmas day') return { write: { name: 'Navidad', day: nextYearly(today, '12-25') } };
-  throw new HttpError(404, `I couldn't find ${name} on the calendar. Say the day too, or add it on a phone.`, 'not_found');
+  if (['christmas', 'christmas day', 'navidad'].includes(plain(name))) return { write: { name: 'Navidad', day: nextYearly(today, '12-25') } };
+  throw new HttpError(404, `No encontré ${name} en el calendario. Decime también el día, o agregalo desde un celular.`, 'not_found');
 }
 
 /** Pat's answer: look up by exact id before label+date deduplication, and build the words she says back. */
 function voiceAnswer(db: DB, id: string, added: boolean, name: string, at: number) {
   const { today, items } = rawItems(db, at);
   const found = items.find((item) => item.id === id);
-  if (!found) throw notFound(`I couldn't find ${name} coming up.`);
+  if (!found) throw notFound(`No encontré ${name} entre lo que viene.`);
   const countdown = toCountdown(found, today);
   return { countdown, added, said: saidBack(countdown.label, countdown.days_left, added) };
 }
