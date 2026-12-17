@@ -612,7 +612,7 @@ export function weekDayCard(day: string, model: WeekModel, data: WallCalendarWee
   const rows: DayRow[] = [
     ...bandEvents.map((event): DayRow => {
       const long = event.days.length >= LONG_EVENT_DAYS;
-      let time = long ? 'Todo el día' : event.days.length > 1 ? rangeWords(event) : 'All day';
+      let time = long ? 'Todo el día' : event.days.length > 1 ? rangeWords(event) : 'Todo el día';
       if (!event.all_day && event.start) {
         const start = houseMinutes(event.start, zone);
         const end = event.end ? houseMinutes(event.end, zone) : null;

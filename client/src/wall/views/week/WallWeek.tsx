@@ -196,7 +196,7 @@ function MoreWords({ start, count, faces }: { start: number; count: number; face
   return (
     <>
       <span className="wall-week-bh"><time>{shortClock(start)}</time></span>
-      <b className="wall-week-bt">+{count} more</b>
+      <b className="wall-week-bt">+{count} más</b>
       <span className="wall-week-mf"><EventRings faces={faces} size="tiny" /></span>
     </>
   );
@@ -394,7 +394,7 @@ export function WallWeek({ panel, now, visible }: WallWeekProps) {
           aria-label={`${more.count} más de todo el día: abrir el día`}
           onClick={() => setOpen({ kind: 'day', day: model.days[column]!.day })}
         >
-          <b>+{more.count} more</b>
+          <b>+{more.count} más</b>
         </button>
       ) : null))}
 

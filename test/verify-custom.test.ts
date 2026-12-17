@@ -59,9 +59,9 @@ describe('ISC-27, ISC-48, ISC-50 verify-custom customization & documentation val
       writeFileSync(
         join(tmp, 'data', 'family.json'),
         JSON.stringify({
-          houseName: 'The Burrow',
+          houseName: 'La Madriguera',
           dailyTitle: 'The Daily Burrow',
-          coinName: 'Burrow Koin',
+          coinName: 'Galeones',
           members: [{ name: 'Alex', username: 'alex', role: 'parent' }],
         }),
       );

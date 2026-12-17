@@ -26,10 +26,10 @@ import { LOCALE } from '../../../shared/locale.ts';
  * Date is needed, so no arithmetic can fall through a DST seam.
  */
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+const WEEKDAYS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] as const;
 const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
 ] as const;
 
 /** How many chips a cell prints before it says "+N more" instead of growing. */
@@ -210,7 +210,7 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
 }
 
 export function feedLabel(feeds: CalendarFeed[], id: CalendarFeedId): string {
-  return feeds.find((feed) => feed.id === id)?.label ?? (id === 'family' ? 'Family' : 'Work');
+  return feeds.find((feed) => feed.id === id)?.label ?? (id === 'family' ? 'Familia' : 'Trabajo');
 }
 
 /**
@@ -234,13 +234,13 @@ export function clockLabel(iso: string, tz?: string | null): string {
 
 export function agoLabel(iso: string, now: Date): string {
   const at = new Date(iso);
-  if (!Number.isFinite(at.getTime())) return 'a while ago';
+  if (!Number.isFinite(at.getTime())) return 'hace un rato';
   const minutes = Math.floor((now.getTime() - at.getTime()) / 60_000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 1) return 'recién';
+  if (minutes < 60) return `hace ${minutes} min`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 48) return `${plural(hours, 'hour')} ago`;
-  return `${plural(Math.floor(hours / 24), 'day')} ago`;
+  if (hours < 48) return `hace ${plural(hours, 'hora')}`;
+  return `hace ${plural(Math.floor(hours / 24), 'día')}`;
 }
 
 export type CalendarSync = {
@@ -265,13 +265,13 @@ export function calendarSync(input: {
 }): CalendarSync {
   const live = input.feeds.filter((feed) => feed.state !== 'not_connected');
   if (!input.reachable || live.length === 0) {
-    return { kind: 'none', text: "The Calendar isn't connected yet" };
+    return { kind: 'none', text: "El Calendario todavía no está conectado" };
   }
-  if (!input.synced_at) return { kind: 'never', text: 'never synced yet' };
+  if (!input.synced_at) return { kind: 'never', text: 'todavía no se sincronizó' };
   if (input.stale) {
     return {
       kind: 'stale',
-      text: `last checked ${clockLabel(input.synced_at, input.tz)} — may be out of date`,
+      text: `se revisó a las ${clockLabel(input.synced_at, input.tz)}, puede estar desactualizado`,
     };
   }
   return { kind: 'fresh', text: `synced ${agoLabel(input.synced_at, input.now)}` };
@@ -279,16 +279,16 @@ export function calendarSync(input: {
 
 export function feedStateNote(feed: CalendarFeed): string | null {
   if (feed.state === 'paused') return 'paused';
-  if (feed.state === 'disconnected') return 'disconnected — the Keeper can reconnect it';
-  if (feed.state === 'not_connected') return 'not connected yet';
-  if (feed.stale) return 'may be out of date';
+  if (feed.state === 'disconnected') return 'desconectado: el Guardián lo puede volver a conectar';
+  if (feed.state === 'not_connected') return 'todavía no está conectado';
+  if (feed.stale) return 'puede estar desactualizado';
   return null;
 }
 
 /** All-day first, then the clock. Never a rewritten or filtered title. */
 export function eventTimeLabel(event: CalendarEvent): string {
-  if (event.all_day) return 'All day';
-  if (!event.start_label) return 'Sometime today';
+  if (event.all_day) return 'Todo el día';
+  if (!event.start_label) return 'En algún momento de hoy';
   return event.end_label ? `${event.start_label} – ${event.end_label}` : event.start_label;
 }
 
@@ -345,7 +345,7 @@ export function DayCell({
       data-outside={outside ? 'true' : 'false'}
       data-today={day === today ? 'true' : 'false'}
       aria-pressed={selected === day}
-      aria-label={`${heading}${day === today ? ' · today' : ''} — ${events.length === 0 ? 'nothing on' : plural(events.length, 'event')}`}
+      aria-label={`${heading}${day === today ? ' · hoy' : ''}: ${events.length === 0 ? 'nada' : plural(events.length, 'evento')}`}
       onClick={() => onOpen(day)}
     >
       <span className="cal-cell-date" aria-hidden="true">
@@ -356,7 +356,7 @@ export function DayCell({
           <EventChip event={event} feeds={feeds} key={`${day}:${event.id}`} />
         ))}
       </span>
-      {overflow > 0 ? <span className="cal-cell-more">+{overflow} more</span> : null}
+      {overflow > 0 ? <span className="cal-cell-more">+{overflow} más</span> : null}
     </button>
   );
 }
@@ -367,11 +367,11 @@ export function CalendarLegend({ feeds }: { feeds: CalendarFeed[] }) {
     <ul className="cal-legend">
       {rows.map((id) => {
         const feed = feeds.find((row) => row.id === id) ?? null;
-        const note = feed ? feedStateNote(feed) : 'not connected yet';
+        const note = feed ? feedStateNote(feed) : 'todavía no está conectado';
         return (
           <li className="cal-legend-row" data-feed={id} key={id}>
             <span className="cal-legend-swatch" aria-hidden="true" />
-            <span className="cal-legend-label">{feed?.label ?? (id === 'family' ? 'Family' : 'Work')}</span>
+            <span className="cal-legend-label">{feed?.label ?? (id === 'family' ? 'Familia' : 'Trabajo')}</span>
             {note ? <span className="cal-legend-note">{note}</span> : null}
           </li>
         );
@@ -405,7 +405,7 @@ export function DayDetail({
     <section
       className="card cal-detail"
       role="group"
-      aria-label={`${LONG_DATE(noonUtc(day))} in The Calendar`}
+      aria-label={`${LONG_DATE(noonUtc(day))} en el Calendario`}
       data-cal-detail={day}
     >
       <div className="cal-detail-head">
@@ -413,14 +413,14 @@ export function DayDetail({
         <button
           className="cal-detail-close"
           type="button"
-          aria-label="Close this day"
+          aria-label="Cerrar este día"
           onClick={onClose}
         >
           <Icon name="close" />
         </button>
       </div>
       {events.length === 0 ? (
-        <p className="cal-detail-empty">Nothing on this day.</p>
+        <p className="cal-detail-empty">No hay nada este día.</p>
       ) : (
         <ul className="cal-detail-list">
           {events.map((event) => (
@@ -495,19 +495,18 @@ export function CalendarView({
 
   return (
     <main className="cal-page">
-      <Masthead title="The Calendar" sub={sync.text} />
+      <Masthead title="El Calendario" sub={sync.text} />
       <div className="cal-stack">
         <CalendarLegend feeds={feeds} />
 
         {sync.kind === 'none' ? (
           <p className="cal-quiet" role="status" data-cal-state="not-connected">
-            The Calendar isn&apos;t connected yet. Once the Keeper drops the Google
-            credentials in, the family and work months appear here on their own.
+            El Calendario todavía no está conectado. Cuando el Guardián cargue las credenciales de Google, los meses de la familia y del trabajo aparecen acá solos.
           </p>
         ) : null}
 
         <div className="cal-viewbar">
-          <div className="cal-viewtoggle" role="group" aria-label="View">
+          <div className="cal-viewtoggle" role="group" aria-label="Vista">
             <button
               className="cal-view"
               type="button"
@@ -515,7 +514,7 @@ export function CalendarView({
               aria-pressed={view === 'month'}
               onClick={() => onView('month')}
             >
-              Month
+              Mes
             </button>
             <button
               className="cal-view"
@@ -524,16 +523,16 @@ export function CalendarView({
               aria-pressed={view === 'week'}
               onClick={() => onView('week')}
             >
-              Week
+              Semana
             </button>
           </div>
           <button
             className="cal-today-btn"
             type="button"
-            aria-label="Go to today"
+            aria-label="Ir a hoy"
             onClick={onToday}
           >
-            Today
+            Hoy
           </button>
         </div>
 
@@ -543,7 +542,7 @@ export function CalendarView({
               className="cal-step"
               type="button"
               data-cal-step="prev"
-              aria-label="The month before"
+              aria-label="El mes anterior"
               onClick={() => onMonth(-1)}
             >
               ‹
@@ -553,7 +552,7 @@ export function CalendarView({
               className="cal-step"
               type="button"
               data-cal-step="next"
-              aria-label="The month after"
+              aria-label="El mes siguiente"
               onClick={() => onMonth(1)}
             >
               ›
@@ -565,7 +564,7 @@ export function CalendarView({
               className="cal-step"
               type="button"
               data-cal-step="prev"
-              aria-label="The week before"
+              aria-label="La semana anterior"
               onClick={() => onWeek(-1)}
             >
               ‹
@@ -575,7 +574,7 @@ export function CalendarView({
               className="cal-step"
               type="button"
               data-cal-step="next"
-              aria-label="The week after"
+              aria-label="La semana siguiente"
               onClick={() => onWeek(1)}
             >
               ›
@@ -625,7 +624,7 @@ export function CalendarView({
                     data-cal-day={day}
                     data-today={day === today ? 'true' : 'false'}
                     aria-pressed={selected === day}
-                    aria-label={`${heading}${day === today ? ' · today' : ''} — ${events.length === 0 ? 'nothing on' : plural(events.length, 'event')}`}
+                    aria-label={`${heading}${day === today ? ' · hoy' : ''}: ${events.length === 0 ? 'nada' : plural(events.length, 'evento')}`}
                     onClick={() => onOpenDay(day)}
                     key={day}
                   >
@@ -658,7 +657,7 @@ export function CalendarView({
                 className="cal-detail-backdrop touch-only"
                 type="button"
                 tabIndex={-1}
-                aria-label="Close this day"
+                aria-label="Cerrar este día"
                 onClick={onCloseDay}
               />
               <DayDetail
@@ -673,7 +672,7 @@ export function CalendarView({
 
         {keeper ? (
           <button className="cal-keeper-link" type="button" onClick={onKeeper}>
-            Open the Keeper&apos;s calendar desk
+            Abrir el escritorio del calendario del Guardián
           </button>
         ) : null}
       </div>

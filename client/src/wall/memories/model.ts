@@ -231,11 +231,11 @@ export function fitPhoto(width: number, height: number): { width: number; height
 }
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-/** "November 22" from the stored set's own date key (`2026-11-22`); null for anything else. */
+/** "22 de noviembre" from the stored set's own date key (`2026-11-22`); null for anything else. */
 export function dayWords(date: string | null): string | null {
   const match = date ? /^\d{4}-(\d{2})-(\d{2})$/.exec(date) : null;
   const month = match ? MONTHS[Number(match[1]) - 1] : undefined;
-  return match && month ? `${month} ${Number(match[2])}` : null;
+  return match && month ? `${Number(match[2])} de ${month}` : null;
 }
 
 /**
@@ -268,5 +268,5 @@ export function whoWords(people: readonly string[], lines: 2 | 3 | 4 = 2): strin
 
 /** "3 photos", "1 photo". */
 export function photosWords(count: number): string {
-  return `${count} ${count === 1 ? 'photo' : 'photos'}`;
+  return `${count} ${count === 1 ? 'foto' : 'fotos'}`;
 }

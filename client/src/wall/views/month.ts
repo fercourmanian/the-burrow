@@ -208,7 +208,7 @@ export function workMark(workLabel: string): string {
  */
 export function workOwner(workLabel: string): string | null {
   const name = workLabel.trim();
-  return name && name.toLowerCase() !== 'work' ? name : null;
+  return name && !['work', 'trabajo'].includes(name.toLowerCase()) ? name : null;
 }
 
 // ── a month's calendar health in words (ISC-90 on this page) ──

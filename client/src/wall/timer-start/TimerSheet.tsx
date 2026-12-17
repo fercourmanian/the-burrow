@@ -75,7 +75,7 @@ export type TimerSheetViewProps = {
 export function sheetHow(state: TimerSheetState): string {
   const name = nameWord(state.name);
   if (state.sending) return name ? `Arrancando el temporizador de ${name.toLowerCase()}` : 'Arrancando el temporizador';
-  return name ? `${name} elegido: ahora cuánto tiempo, y arranca` : 'dos toques: elegí cuánto tiempo y arranca';
+  return name ? `Elegiste ${name}: ahora cuánto tiempo, y arranca` : 'dos toques: elegí cuánto tiempo y arranca';
 }
 
 /** The words under "How long". */
@@ -94,8 +94,9 @@ export function startWords(state: TimerSheetState): { go: boolean; line: string 
 
 /** The voice line under START: the timer by its name, as Pat knows it. */
 export function voiceLine(state: TimerSheetState): ReactNode {
-  const name = nameWord(state.name);
-  return <>Suena fuerte, y Pat lo sabe:<br />“Hey Pat, cancel the {name ? `${name.toLowerCase()} ` : ''}timer”</>;
+  // Pat listens in English (Home Assistant's language), so the name is the house's own key, never the Spanish word.
+  const name = state.name;
+  return <>Suena fuerte, y Pat lo sabe:<br />decile “Hey Pat, cancel the {name ? `${name.toLowerCase()} ` : ''}timer”</>;
 }
 
 export function TimerSheetView({ state, onTap, onTouch }: TimerSheetViewProps) {

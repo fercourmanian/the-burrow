@@ -35,10 +35,10 @@ export type CardActionId = 'bury' | 'suspend' | 'forget' | 'set_due';
 
 /** The More menu, in Anki's order and Anki's words (`studying_bury_card`, `actions_suspend_card`, `actions_forget_card`, `actions_set_due_date`). */
 export const CARD_ACTIONS: readonly { id: CardActionId; label: string }[] = Object.freeze([
-  { id: 'bury', label: 'Bury Card' },
-  { id: 'suspend', label: 'Suspend Card' },
-  { id: 'forget', label: 'Reset Card' },
-  { id: 'set_due', label: 'Set Due Date' },
+  { id: 'bury', label: 'Dejar para mañana' },
+  { id: 'suspend', label: 'Pausar tarjeta' },
+  { id: 'forget', label: 'Empezar de cero' },
+  { id: 'set_due', label: 'Elegir fecha' },
 ]);
 
 /** The longest Set Due Date takes, in days: the deck's maximum interval ceiling. */

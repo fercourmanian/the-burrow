@@ -394,7 +394,7 @@ describe('ISC-192 zone without a board: the wall\'s reader holding a session dra
     try {
       const tree = await rig.settle();
       expect(drawn(tree, ZoneWall)).toBeNull();
-      expect(renderToStaticMarkup(tree)).toBe('<p role="status">Opening the Tasks board…</p>');
+      expect(renderToStaticMarkup(tree)).toBe('<p role="status">Abriendo el tablero de tareas…</p>');
     } finally { rig.close(); }
   });
 });

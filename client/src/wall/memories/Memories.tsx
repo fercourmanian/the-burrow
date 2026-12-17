@@ -81,7 +81,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
       </div>
       {current ? (
         <div className="wall-mem-count" data-mem-count="">
-          <b>{photos.indexOf(current) + 1} of {photos.length}</b>
+          <b>{photos.indexOf(current) + 1} de {photos.length}</b>
           <span>{set.years.length === 1 ? 'fotos de 1 año' : `fotos de ${set.years.length} años`}</span>
         </div>
       ) : null}
@@ -223,7 +223,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
         <div className="wall-mem-rule" />
         <p className="wall-mem-set">
           <b>Este día en {current.year}</b>
-          <span>{year.items.length < 100 ? 'photo ' : ''}{place} of {year.items.length}</span>
+          <span>{year.items.length < 100 ? 'foto ' : ''}{place} de {year.items.length}</span>
         </p>
         {more > 0 && onMore ? (
           <button type="button" className="wall-mem-more-btn" data-mem-more={more} disabled={fetching === 'loading'} onClick={() => onMore(year.year)}>
@@ -261,7 +261,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
             <button type="button" className="wall-mem-page" data-mem-page="before" aria-label="Las fotos anteriores" disabled={thumbs.page === 0} onClick={() => turnThumbs(-1)}>
               <Arrow way="before" />
             </button>
-            <span>{firstThumb} to {firstThumb + thumbs.shown.length - 1} of {year.items.length}</span>
+            <span>{firstThumb} a {firstThumb + thumbs.shown.length - 1} de {year.items.length}</span>
             <button type="button" className="wall-mem-page" data-mem-page="after" aria-label="Las fotos siguientes" disabled={thumbs.page === thumbs.pages - 1} onClick={() => turnThumbs(1)}>
               <Arrow way="after" />
             </button>

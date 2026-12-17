@@ -116,7 +116,7 @@ describe('the home board Music card (WallPage.tsx)', () => {
   });
 
   test('a refused or failed command changes nothing in the house, so a poll already out is still shown', async () => {
-    for (const answer of [async () => ({ ok: false, reason: 'busy', message: 'The speaker is busy.' }), async () => { throw new Error('La música no respondió.'); }]) {
+    for (const answer of [async () => ({ ok: false, reason: 'busy', message: 'El parlante está ocupado.' }), async () => { throw new Error('La música no respondió.'); }]) {
       const rig = heldReader();
       const first = rig.reader.read();
       rig.answers[0]!(panelWith('paused'));
@@ -125,7 +125,7 @@ describe('the home board Music card (WallPage.tsx)', () => {
       await flush();
       const run = media(rig, answer);
       await run.done;
-      expect(run.problems.at(-1)).toMatch(/busy|would not answer/);
+      expect(run.problems.at(-1)).toMatch(/ocupad|no respondió/);
       rig.answers[1]!(panelWith('playing'));
       await poll;
       expect(speakerOn(rig.screen())).toBe('playing');

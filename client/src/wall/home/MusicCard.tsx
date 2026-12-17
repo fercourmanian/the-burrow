@@ -88,7 +88,7 @@ export function MusicCard({
   const state = live.state;
   const { chips, more } = wallMusicChips(state.lists);
   const chosenNames = state.rooms.filter((r) => chosen.includes(r.id) && r.playable).map((r) => r.name);
-  const where = chosenNames.length ? chosenNames.join(' + ') : state.rooms.find((r) => r.id === state.home)?.name ?? 'the Kitchen';
+  const where = chosenNames.length ? chosenNames.join(' + ') : state.rooms.find((r) => r.id === state.home)?.name ?? 'la cocina';
   const play = (list: WallMusicList) => {
     const rooms = wallPlayRooms(state, chosen);
     live.run((confirmation) => api.panelMusicPlay(list.id, rooms, confirmation));

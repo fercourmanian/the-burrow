@@ -131,9 +131,9 @@ describe('when a send fails, the page says whether it knows', () => {
     expect(typeof words).toBe('function');
     const refused = Object.assign(new Error('switch her on to earn Koin first'), { status: 400 });
     expect(words(refused, 'Tap again.')).toBe('switch her on to earn Koin first That was not saved.');
-    for (const lost of [new TypeError('Failed to fetch'), new SyntaxError('Unexpected end of JSON input'), Object.assign(new Error('algo salió mal'), { status: 502 }), 'gone']) {
+    for (const lost of [new TypeError('Failed to fetch'), new SyntaxError('Unexpected end of JSON input'), Object.assign(new Error('something went wrong'), { status: 502 }), 'gone']) {
       const said = words(lost, 'Tap again: it will not give twice.');
-      expect(said, String(lost)).toContain('no sabemos');
+      expect(said, String(lost)).toContain('not sure');
       expect(said, String(lost)).not.toContain('not saved');
       expect(said, String(lost)).toContain('Tap again: it will not give twice.');
     }
@@ -153,8 +153,8 @@ describe('her own list says what a task pays (ISC-121)', () => {
     const { TaskRow } = await import('../client/src/screens/TaskList.tsx');
     const item = { id: 't1', name: 'Water the made-up fern', picture: 'fern', part: 'anytime', day: '2026-11-22', done: false, state: 'to_do', steps: [], note: null, habit: false, streak: null, your_turn: false, repeat: 'every day', pays: 3 } as never;
     const actions = { onMark: noop, onHear: noop };
-    expect(render(createElement(TaskRow, { item, readAloud: false, actions }))).toContain('Any time today · pays 3 Koin');
-    expect(render(createElement(TaskRow, { item: { ...(item as object), done: true, state: 'done' } as never, readAloud: false, actions }))).toContain('Any time today · earned 3 Koin');
+    expect(render(createElement(TaskRow, { item, readAloud: false, actions }))).toContain('En cualquier momento del día · paga 3 galeones');
+    expect(render(createElement(TaskRow, { item: { ...(item as object), done: true, state: 'done' } as never, readAloud: false, actions }))).toContain('En cualquier momento del día · ganó 3 galeones');
     const wall = render(createElement(TaskRow, { item, readAloud: false, actions, links: false }));
     expect(wall).not.toContain('Any time today · pays');
     expect(wall).toContain('class="tasks-pays"');

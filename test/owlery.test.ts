@@ -1347,7 +1347,7 @@ describe('owlery client surface contract', () => {
 
     expect(composeRecipients(people, 'me')).toEqual([
       { id: 'maya', name: 'Maya', glyph: '🦊' },
-      { id: 'everyone', name: 'Everyone', glyph: '❧' },
+      { id: 'everyone', name: 'Todos', glyph: '❧' },
     ]);
     expect(initialAudience(people, 'me', 'maya')).toBe('maya');
     expect(initialAudience(people, 'me', 'everyone')).toBe('everyone');
@@ -1562,29 +1562,29 @@ describe('owlery client surface contract', () => {
       expect(source).toContain(binding);
     }
     for (const copy of [
-      'Home.',
-      'Ready to fly.',
-      'Away',
-      '— flying your letter to',
-      'An owl is winging its way to you…',
-      "You'll know whose when it lands.",
-      'Sealed letters',
-      'Break the seal',
-      'To everyone',
-      '✒ Send a letter',
-      "The button waits with you. That's the whole rate limit.",
-      'Sent letters ·',
-      'Flying to everyone…',
-      'has her ways',
-      'Landed ',
+      'En casa.',
+      'Lista para volar.',
+      'Afuera',
+      ': llevando tu carta a',
+      'Una lechuza viene volando hacia vos…',
+      "Cuando llegue vas a saber de quién es.",
+      'Cartas selladas',
+      'Romper el sello',
+      'Para todos',
+      '✒ Mandar una carta',
+      "El botón espera con vos. Ese es todo el límite.",
+      'Cartas enviadas ·',
+      'Volando hacia todos…',
+      'Tiene sus mañas',
+      'Llegó ',
       'still sealed',
       'Opened ',
-      'Sent to everyone',
-      'Choose your owl',
-      'And her name?',
-      'She will carry every letter you ever send. Choose well.',
+      'Enviada a todos',
+      'Elegí tu lechuza',
+      '¿Y cómo se llama?',
+      'Va a llevar todas las cartas que mandes. Elegí bien.',
       "She's mine ❧",
-      'You can visit her whenever you like. She likes that.',
+      'La podés visitar cuando quieras. Le gusta.',
     ]) {
       expect(source).toContain(copy);
     }
@@ -1608,11 +1608,11 @@ describe('owlery client surface contract', () => {
     expect(source).toContain('controls');
     expect(source).toContain('`/api/media/${layers.voice.media_id}`');
     expect(source).toContain('className="ow-voiceblock"');
-    expect(source).toContain("aria-label={`Play ${from}'s voice`}");
-    expect(source).toContain('Send a letter');
-    expect(source).toContain('A letter');
-    expect(source).toContain('The keepsake chest');
-    expect(source).toContain('← back');
+    expect(source).toContain("aria-label={`Escuchar la voz de ${from}`}");
+    expect(source).toContain('Mandar una carta');
+    expect(source).toContain('Una carta');
+    expect(source).toContain('El cofre de recuerdos');
+    expect(source).toContain('← volver');
   });
 
   test('App wires /owlery and the phase CSS stays isolated under ow- selectors', () => {
@@ -1675,16 +1675,16 @@ describe('owlery client surface contract', () => {
     const css = client('app.css');
 
     for (const copy of [
-      'To whom?',
-      '✎ Write',
-      '✏ Draw',
-      '✪ Stamp',
-      '🎙 Voice',
-      '🎙 Your voice rides along ·',
-      'Mommy and Daddy can read the post.',
-      'That is the house rule, said out loud — the owls keep everything else to themselves.',
-      'Give it to',
-      'takes somewhere between two and ten minutes. She has her ways.',
+      '¿Para quién?',
+      '✎ Escribir',
+      '✏ Dibujar',
+      '✪ Estampilla',
+      '🎙 Voz',
+      '🎙 Tu voz va con la carta ·',
+      'Mamá y papá pueden leer el correo.',
+      'Es la regla de la casa, dicha en voz alta: las lechuzas se guardan todo lo demás.',
+      'Dársela a',
+      'tarda entre dos y diez minutos. Tiene sus mañas.',
     ]) {
       expect(source).toContain(copy);
     }
@@ -1707,7 +1707,7 @@ describe('owlery client surface contract', () => {
     expect(inkWrap).not.toBe('');
     for (const interaction of [
       'role="application"',
-      'aria-label="Letter drawing. Press Enter to start or finish, then use arrow keys to draw."',
+      'aria-label="Dibujo de la carta. Apretá Enter para empezar o terminar y usá las flechas para dibujar."',
       "tabIndex={tool === 'draw' && !draftLocked ? 0 : -1}",
       'onPointerDown={startInk}',
       'onPointerMove={moveInk}',
@@ -1754,14 +1754,14 @@ describe('owlery client surface contract', () => {
     expect(source).toContain('mountedRef.current = true;');
     expect(source).toContain('letterSentRef.current');
     expect(source).toContain('sentAwaitingMailbox');
-    expect(source).toContain('Try the mailbox again');
-    expect(source).toContain('The letter is flying, but the mailbox did not open yet.');
+    expect(source).toContain('Probar el buzón de nuevo');
+    expect(source).toContain('La carta está volando, pero el buzón todavía no se abrió.');
     expect(source).toContain('if (!positionedTextAcceptsGrowth(');
     expect(source).not.toContain('scrollHeight > event.currentTarget.clientHeight');
-    expect(source).toContain('The parchment is full — this letter is ready to fly.');
+    expect(source).toContain('El pergamino está lleno: esta carta está lista para volar.');
     expect(source).toContain('requestingVoice');
-    expect(source).toContain('Asking for the microphone…');
-    expect(source).toContain('your microphone did not open — please ask a grown-up to check it');
+    expect(source).toContain('Pidiendo el micrófono…');
+    expect(source).toContain('el micrófono no se abrió, pedile a un grande que lo revise');
     expect(source).toContain('const draftLocked = pending || sentAwaitingMailbox;');
     expect(source).toContain("tabIndex={tool === 'write' && !draftLocked ? 0 : -1}");
     expect(source).toContain("tabIndex={tool === 'draw' && !draftLocked ? 0 : -1}");
@@ -1774,9 +1774,9 @@ describe('owlery client surface contract', () => {
     expect(source).not.toContain('disabled={sentAwaitingMailbox}');
     expect(source).not.toContain('!sentAwaitingMailbox ? 0 : -1');
     expect(source).toContain('className="ow-pressed ow-compose-stamp ow-positioned-stamp"');
-    expect(source).toContain("aria-label={`Remove ${stamp.g} stamp`}");
-    expect(source).toContain("She'll be home when the letter is delivered.");
-    expect(source).toContain('You can send your next one then.');
+    expect(source).toContain("aria-label={`Quitar la estampilla ${stamp.g}`}");
+    expect(source).toContain("Vuelve a casa cuando entregue la carta.");
+    expect(source).toContain('Ahí podés mandar la próxima.');
     expect(css).toMatch(
       /\.ow-inkwrap\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0[^}]*z-index:\s*2[^}]*pointer-events:\s*none/s,
     );
@@ -1849,19 +1849,19 @@ describe('owlery client surface contract', () => {
     const source = client('screens/Owlery.tsx');
 
     for (const copy of [
-      'For ',
+      'Para ',
       'from ',
-      'carried by',
-      'Break the seal ❧',
-      'It waited, sealed, until you came.',
-      'Delivered by',
-      'Send one back ❧',
-      'It settles into your keepsake chest on its own.',
-      'The keepsake chest',
+      'la trajo',
+      'Romper el sello ❧',
+      'Esperó sellada hasta que llegaste.',
+      'La entregó',
+      'Contestar ❧',
+      'Se guarda sola en tu cofre de recuerdos.',
+      'El cofre de recuerdos',
       'All',
-      'From Mommy & Daddy',
-      'You sent',
-      'This chest only grows.',
+      'De mamá y papá',
+      'Las que mandaste',
+      'Este cofre solo crece.',
     ]) {
       expect(source).toContain(copy);
     }
@@ -1904,11 +1904,11 @@ describe('owlery client surface contract', () => {
     expect(plan).not.toContain('opened_at');
 
     expect(panel).toContain('<WallPost key="post" post={blocks.owlery} />,');
-    expect(panel).toContain('The post');
-    expect(panel).toContain('An owl is winging its way to {flight.to}…');
+    expect(panel).toContain('El correo');
+    expect(panel).toContain('Una lechuza va volando hacia {flight.to}…');
     expect(panel).toContain('post.broadcasts.map');
     expect(panel).toContain('<LayeredLetter');
-    expect(panel).toContain('Sealed letters stay sealed. The wall only ever knows that an owl flew.');
+    expect(panel).toContain('Las cartas cerradas siguen cerradas. La pared solo sabe que voló una lechuza.');
     // Its approved position: one tap from the home board, behind THE DAY; since 2026-11-22 the home board also
     // carries the family's note from this block (run ISA wall-kit F6, mockup beats-1-home).
     expect(contract).toContain("owlery: ['home', 'day'],");

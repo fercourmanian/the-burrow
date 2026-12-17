@@ -26,7 +26,7 @@ describe('wall photo · caption', () => {
     expect(photoCard(BLOCK, 0)).toMatchObject({ kind: 'photo', src: '/api/panel/m/pensieve/a', caption: 'Un día como hoy, 2018', ago: 'hace ocho años' });
     const html = renderToStaticMarkup(createElement(PhotoCard, { block: BLOCK, index: 0 }));
     expect(html).toContain('data-wall-card="photo"');
-    expect(html).toContain('On this day, 2018');
+    expect(html).toContain('Un día como hoy, 2018');
     expect(html).toContain('hace ocho años');
     expect(html).toContain('src="/api/panel/m/pensieve/a"');
   });
@@ -40,8 +40,8 @@ describe('wall photo · caption', () => {
 describe('wall photo · rotate', () => {
   test('the card moves to the next slide on the Pensieve\'s own interval, and wraps', () => {
     expect(PHOTO_TURN_MS).toBe(PENSIEVE_TURN_MS);
-    expect(photoCard(BLOCK, 1)).toMatchObject({ caption: 'On this day, 2020' });
-    expect(photoCard(BLOCK, 2)).toMatchObject({ caption: 'On this day, 2018' });
+    expect(photoCard(BLOCK, 1)).toMatchObject({ caption: 'Un día como hoy, 2020' });
+    expect(photoCard(BLOCK, 2)).toMatchObject({ caption: 'Un día como hoy, 2018' });
   });
 });
 

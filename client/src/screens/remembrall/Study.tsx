@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, type StudyCardActionId, type StudyCounts, type StudyGrade, type StudyNext } from '../../api.ts';
 import { CardFace, type Side } from './CardFace.tsx';
+
+/** The four grades in the family's words; the server keeps its own English labels. */
+const GRADE_WORDS = ['Otra vez', 'Difícil', 'Bien', 'Fácil'] as const;
 import { goTo, REMEMBRALL_PATHS } from './paths.ts';
 
 /**
@@ -19,7 +22,7 @@ import { goTo, REMEMBRALL_PATHS } from './paths.ts';
  * - A save that fails keeps the same card and says so, with Try again (ISC-34).
  */
 
-export const CONGRATULATIONS = 'Congratulations! You have finished this deck for now.';
+export const CONGRATULATIONS = '¡Felicitaciones! Por ahora terminaste este mazo.';
 
 type Failure =
   | { what: 'load' }
@@ -28,14 +31,14 @@ type Failure =
   | { what: 'undo' };
 
 export const FAILURE_WORDS: Record<Failure['what'], string> = {
-  load: 'The cards did not load.',
-  answer: 'Not saved: your answer did not reach the Burrow.',
-  act: 'Not saved: that did not reach the Burrow.',
-  undo: 'Undo did not reach the Burrow.',
+  load: 'Las tarjetas no se cargaron.',
+  answer: 'No se guardó: tu respuesta no llegó a la Madriguera.',
+  act: 'No se guardó: no llegó a la Madriguera.',
+  undo: 'Deshacer no llegó a la Madriguera.',
 };
 
 /** Anki's Set Due Date question; the Burrow takes a whole number of days. */
-export const SET_DUE_QUESTION = 'Show card in how many days?\n0 = today';
+export const SET_DUE_QUESTION = '¿En cuántos días mostrar la tarjeta? 0 = hoy';
 
 /** An answer id the server accepts (`[A-Za-z0-9_.:-]{8,128}`); random enough on the house's plain-HTTP origin. */
 export function newAnswerId(): string {
@@ -57,10 +60,10 @@ export function StudyCountsLine({ counts, current }: { counts: StudyCounts; curr
     </li>
   );
   return (
-    <ul className="ak-counts" aria-label="Cards left today">
-      {one('new', 'New')}
-      {one('learn', 'Learn')}
-      {one('due', 'Due')}
+    <ul className="ak-counts" aria-label="Tarjetas que quedan hoy">
+      {one('new', 'Nuevas')}
+      {one('learn', 'Aprendiendo')}
+      {one('due', 'Para hoy')}
     </ul>
   );
 }
@@ -89,12 +92,12 @@ export function StudyView(p: StudyViewProps) {
   const failure = failed && (
     <p className="ak-failed" role="alert">
       {FAILURE_WORDS[failed.what]}{' '}
-      <button className="ak-link" type="button" onClick={p.onRetry} disabled={pending}>Try again</button>
+      <button className="ak-link" type="button" onClick={p.onRetry} disabled={pending}>Probar de nuevo</button>
     </p>
   );
   const undo = (
     <button className="ak-link" type="button" onClick={p.onUndo} disabled={pending || view.undo < 1} title="Undo (Z)" aria-keyshortcuts="z">
-      Undo
+      Deshacer
     </button>
   );
 
@@ -102,7 +105,7 @@ export function StudyView(p: StudyViewProps) {
     return (
       <section className="ak-study" aria-label={view.deck.name}>
         <div className="ak-study-top">
-          <a className="ak-link" href={p.decks} onClick={p.onDecks}>Decks</a>
+          <a className="ak-link" href={p.decks} onClick={p.onDecks}>Mazos</a>
           <p className="ak-study-deck">{view.deck.name}</p>
         </div>
         <div className="card ak-congrats">
@@ -128,11 +131,11 @@ export function StudyView(p: StudyViewProps) {
       <div className="ak-bar">
         {failure}
         {side === 'front' ? (
-          <button className="ak-btn primary ak-show" type="button" onClick={p.onReveal} disabled={pending} title="Show Answer (Space)" aria-keyshortcuts="Space">
-            Show Answer
+          <button className="ak-btn primary ak-show" type="button" onClick={p.onReveal} disabled={pending} title="Mostrar respuesta (Espacio)" aria-keyshortcuts="Space">
+            Mostrar respuesta
           </button>
         ) : (
-          <div className="ak-grades" role="group" aria-label="Grade this card">
+          <div className="ak-grades" role="group" aria-label="Calificar esta tarjeta">
             {card.buttons.map((b) => (
               <button
                 key={b.rating}
@@ -141,11 +144,11 @@ export function StudyView(p: StudyViewProps) {
                 data-ease={b.rating}
                 disabled={pending}
                 onClick={() => p.onGrade(b.rating)}
-                title={`${b.label} (${b.rating})`}
+                title={`${GRADE_WORDS[b.rating - 1] ?? b.label} (${b.rating})`}
                 aria-keyshortcuts={String(b.rating)}
               >
                 <span className="ak-time">{b.time}</span>
-                <span className="ak-ease">{b.label}</span>
+                <span className="ak-ease">{GRADE_WORDS[b.rating - 1] ?? b.label}</span>
               </button>
             ))}
           </div>
@@ -154,17 +157,17 @@ export function StudyView(p: StudyViewProps) {
           <div className="ak-tray-side">
             {undo}
             {view.may_edit && (
-              <button className="ak-link" type="button" onClick={p.onEdit} disabled={pending} title="Edit (E)" aria-keyshortcuts="e">
-                Edit
+              <button className="ak-link" type="button" onClick={p.onEdit} disabled={pending} title="Editar (E)" aria-keyshortcuts="e">
+                Editar
               </button>
             )}
           </div>
           <div className="ak-more">
             <button className="ak-link" type="button" onClick={p.onMenu} disabled={pending} aria-haspopup="menu" aria-expanded={p.menu}>
-              More
+              Más
             </button>
             {p.menu && (
-              <ul className="ak-menu" role="menu" aria-label="Card actions">
+              <ul className="ak-menu" role="menu" aria-label="Acciones de la tarjeta">
                 {view.more.map((a) => (
                   <li key={a.id} role="none">
                     <button type="button" role="menuitem" disabled={pending} onClick={() => p.onAct(a.id)}>
@@ -337,14 +340,14 @@ export function Study({ slug, user = null, go }: { slug: string; user?: string |
 
   if (!view) {
     return (
-      <section className="ak-study" aria-label="Study">
+      <section className="ak-study" aria-label="Estudiar">
         {failed ? (
           <p className="ak-failed" role="alert">
             {FAILURE_WORDS.load}{' '}
-            <button className="ak-link" type="button" onClick={retry} disabled={pending}>Try again</button>
+            <button className="ak-link" type="button" onClick={retry} disabled={pending}>Probar de nuevo</button>
           </p>
         ) : (
-          <p className="ak-loading" role="status">Opening the deck</p>
+          <p className="ak-loading" role="status">Abriendo el mazo</p>
         )}
       </section>
     );

@@ -20,8 +20,8 @@ export function namesLine(people: readonly string[]): string {
   const unique = [...new Set(people.map((name) => name.trim()).filter(Boolean))];
   if (unique.length === 0) return '';
   if (unique.length === 1) return unique[0]!;
-  if (unique.length <= 3) return `${unique.slice(0, -1).join(', ')} and ${unique.at(-1)}`;
-  return `${unique.slice(0, 3).join(', ')} and ${unique.length - 3} more`;
+  if (unique.length <= 3) return `${unique.slice(0, -1).join(', ')} y ${unique.at(-1)}`;
+  return `${unique.slice(0, 3).join(', ')} y ${unique.length - 3} más`;
 }
 
 /** "Nora and Eli · Pine Ridge" — whichever halves exist. */
@@ -57,9 +57,9 @@ export function formatAsOf(iso: string | null | undefined, now: Date = new Date(
  * the "as of" beside them, from `staleLine`.
  */
 export function statusLine(status: PensieveStatus, hasPhotos: boolean): string | null {
-  if (status === 'not_connected') return 'The Pensieve is not connected to the house photo server yet.';
-  if (status === 'offline' && !hasPhotos) return 'The house photo server is not answering right now.';
-  if (!hasPhotos) return 'No photos from this day yet.';
+  if (status === 'not_connected') return 'El Pensadero todavía no está conectado al servidor de fotos de la casa.';
+  if (status === 'offline' && !hasPhotos) return 'El servidor de fotos de la casa no responde ahora.';
+  if (!hasPhotos) return 'Todavía no hay fotos de este día.';
   return null;
 }
 
@@ -67,7 +67,7 @@ export function statusLine(status: PensieveStatus, hasPhotos: boolean): string |
 export function staleLine(status: PensieveStatus, asOf: string | null, now: Date = new Date()): string | null {
   if (status !== 'stale' && status !== 'offline') return null;
   const at = formatAsOf(asOf, now);
-  return at ? `as of ${at}` : 'not current';
+  return at ? `hasta ${at}` : 'desactualizado';
 }
 
 /** The local date-time parts of `takenAt`, read as written: it is already the house's wall clock. */
@@ -107,14 +107,14 @@ export function videoWords(seconds: number | null): string {
 
 const DAY_NAMES: Record<string, [string, string]> = {
   '10-31': ['Halloween', 'Halloweens'],
-  '12-25': ['Christmas', 'Christmases'],
+  '12-25': ['Navidad', 'Navidades'],
 };
 
 /** "8 Halloweens", "3 years of this day", "one year of this day". */
 export function yearsOfThisDay(count: number, monthDay: string | null): string {
   const named = monthDay ? DAY_NAMES[monthDay] : undefined;
-  if (named) return count === 1 ? `one ${named[0]}` : `${count} ${named[1]}`;
-  return count === 1 ? 'one year of this day' : `${count} years of this day`;
+  if (named) return count === 1 ? `una ${named[0]}` : `${count} ${named[1]}`;
+  return count === 1 ? 'un año de este día' : `${count} años de este día`;
 }
 
 export function monthDayOf(takenAt: string | undefined): string | null {
@@ -126,7 +126,7 @@ export function monthDayOf(takenAt: string | undefined): string | null {
 /** "581 photos, 6 videos", "1 photo", "2 videos": photos and videos named apart (C44). */
 export function photoVideoWords(photos: number, videos: number): string {
   const parts: string[] = [];
-  if (photos > 0 || videos === 0) parts.push(`${photos} ${photos === 1 ? 'photo' : 'photos'}`);
+  if (photos > 0 || videos === 0) parts.push(`${photos} ${photos === 1 ? 'foto' : 'fotos'}`);
   if (videos > 0) parts.push(`${videos} ${videos === 1 ? 'video' : 'videos'}`);
   return parts.join(', ');
 }
@@ -144,7 +144,7 @@ export function itemWords(items: readonly PensieveItem[]): string {
 
 /** The page's subtitle: "The family’s photos · 1969 to today", once the library's first year is known. */
 export function librarySubtitle(library: PensieveLibrary | null): string {
-  return library?.first ? `The family’s photos · ${library.first} to today` : 'The family’s photos';
+  return library?.first ? `Las fotos de la familia · de ${library.first} a hoy` : 'Las fotos de la familia';
 }
 
 export type PensieveHomeRowModel =
@@ -174,12 +174,12 @@ export function pensieveHomeRow(widget: PensieveWidget, now: Date = new Date()):
   const lead = strip[0]!;
   const dayYears = [...new Set([...(Array.isArray(widget.dayYears) ? widget.dayYears : []), ...years.map((entry) => entry.year)])]
     .sort((a, b) => a - b);
-  const span = dayYears.length > 1 ? `, ${dayYears[0]} to ${dayYears.at(-1)}` : `, ${dayYears[0]}`;
+  const span = dayYears.length > 1 ? `, de ${dayYears[0]} a ${dayYears.at(-1)}` : `, ${dayYears[0]}`;
   const stale = staleLine(widget.status, widget.asOf, now);
   const who = namesLine(lead.item.people);
   return {
     kind: 'photos',
-    title: `On this day · ${lead.year}, ${lead.ago}${who ? ` · ${who}` : ''}`,
+    title: `Un día como hoy · ${lead.year}, ${lead.ago}${who ? ` · ${who}` : ''}`,
     strip: strip.map((entry) => ({ year: entry.year, ago: entry.ago, thumb: entry.item.thumb })),
     more: Math.max(0, widget.total - strip.length),
     meta: `${yearsOfThisDay(dayYears.length, monthDayOf(lead.item.takenAt))}${span}${stale ? ` · ${stale}` : ''}`,

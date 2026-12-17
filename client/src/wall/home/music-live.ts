@@ -68,7 +68,7 @@ export function wallNowPlaying(state: WallMusicState, shown: string | null = nul
   const lead = leaders.sort((a, b) => rank(a) - rank(b) || state.rooms.indexOf(a) - state.rooms.indexOf(b))[0];
   if (!lead) return null;
   const others = Math.max(0, lead.members.length - 1);
-  const rooms = others === 0 ? lead.name : `${lead.name} + ${others} ${others === 1 ? 'room' : 'rooms'}`;
+  const rooms = others === 0 ? lead.name : `${lead.name} + ${others} ${others === 1 ? 'ambiente' : 'ambientes'}`;
   const title = lead.title.trim();
   const status = lead.state === 'Playing' ? 'playing' : 'paused';
   return {

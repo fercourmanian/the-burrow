@@ -444,8 +444,8 @@ describe('the page and a running timer', () => {
       wall.wait(300_000);
       await wall.second();
       expect(wall.up()).toBe(true);
-      expect(wall.left()).toEqual(['14:59faltan']);
-      expect(wall.text()).toContain('STOP PRESSTemporizador de pasta14:59left+1 more');
+      expect(wall.left()).toEqual(['14:59restantes']);
+      expect(wall.text()).toContain('ÚLTIMO MOMENTOTemporizador de pasta14:59restantes+1 más');
       const risen = wall.counts();
       expect(risen.FrontPageView).toBe(1);
       expect(risen.StopOrHeadline).toBe(1);
@@ -460,7 +460,7 @@ describe('the page and a running timer', () => {
       for (const quiet of ['FrontPage', 'FrontPageLayer', 'FrontPageView', 'LeadPhoto', 'Masthead']) expect(ticked[quiet], quiet).toBe(risen[quiet]);
       expect(ticked.FrontTimerHoldsGate).toBe(risen.FrontTimerHoldsGate! + 10);
       expect(ticked.StopOrHeadline).toBe(risen.StopOrHeadline! + 10);
-      expect(shown).toEqual(['14:58left', '14:57left', '14:56left', '14:55left', '14:54left', '14:53left', '14:52left', '14:51left', '14:50left', '14:49left']);
+      expect(shown).toEqual(['14:58restantes', '14:57restantes', '14:56restantes', '14:55restantes', '14:54restantes', '14:53restantes', '14:52restantes', '14:51restantes', '14:50restantes', '14:49restantes']);
       expect(wall.up()).toBe(true);
 
       // A timer reaches zero: the hold changes, the layer draws for it, and the page comes down at once.
@@ -491,7 +491,7 @@ describe('the page and a running timer', () => {
       expect(wall.up()).toBe(false);
       await wall.second({}, [cookies]);
       expect(wall.up()).toBe(true);
-      expect(wall.text()).toContain('STOP PRESSTemporizador de cookies');
+      expect(wall.text()).toContain('ÚLTIMO MOMENTOTemporizador de cookies');
     });
     // The counter saw every second's commit: it counted something, not nothing.
     expect(commits).toBeGreaterThanOrEqual(320);
@@ -519,7 +519,7 @@ describe('the page and a running timer', () => {
       wall.wait(300_000);
       await wall.second();
       expect(wall.up()).toBe(true);
-      expect(wall.text()).not.toContain('+1 more');
+      expect(wall.text()).not.toContain('+1 más');
       const before = wall.counts().FrontPageLayer!;
       await wall.second({}, [pasta, cookies]);
       expect(wall.up()).toBe(false);
@@ -541,16 +541,16 @@ describe('what it says', () => {
     expect(words).not.toContain('Evening walk');
     expect(html.match(/data-front-event=/g)?.length).toBe(AHEAD_MOST);
     expect(html).toContain('data-front-event="next"');
-    expect(words).toContain('next');
+    expect(words).toContain('sigue');
     expect(html).toContain('data-event-faces="u-cora"');
     expect(html).toContain('data-event-faces="u-delia u-mama"');
     // The weather, the supper, the countdown, the note.
     expect(words).toContain('61°');
-    expect(words).toContain('Parcialmente nublado');
-    expect(words).toContain('High 64° · Low 45°');
+    expect(words).toContain('Algo nublado');
+    expect(words).toContain('Máx. 64° · Mín. 45°');
     expect(words).toContain('Potato soup');
     expect(html).toContain('data-front-countdown="c1"');
-    expect(words).toMatch(/4 days until Lake trip/);
+    expect(words).toMatch(/4 días para Lake trip/);
     expect(html).toContain('data-front-item="note"');
     // Six rings, each with a name and a count in words; a finished one says so and wears a tick.
     expect(html.match(/class="wall-front-girl"/g)?.length).toBe(6);
@@ -1105,18 +1105,18 @@ describe('what it says', () => {
     const two = SLIDES[1]!.src;
     const plate = (src: string) => `<span class="wall-front-drift" data-front-motion="still"><span class="wall-front-plate"><img src="${src}" alt="" draggable="false"/></span></span>`;
     const resting = renderToStaticMarkup(createElement(LeadPhoto, { shown: { slide: SLIDES[0]!, motion: null }, coming: null, onOpen: () => {} }));
-    expect(resting).toBe(`<link rel="preload" as="image" href="${one}"/><button type="button" class="wall-front-lead" data-front-lead="" data-photo-open="" aria-label="Mama, Cora, Wren, 2018. Open this photograph in the photo viewer"><span class="wall-front-page wall-front-page-top"><span class="wall-front-face wall-front-face-front">${plate(one)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i><i class="wall-front-curl"></i></span><span class="wall-front-face wall-front-face-back"></span></span></button>`);
+    expect(resting).toBe(`<link rel="preload" as="image" href="${one}"/><button type="button" class="wall-front-lead" data-front-lead="" data-photo-open="" aria-label="Mama, Cora, Wren, 2018. Abrir esta foto en el visor"><span class="wall-front-page wall-front-page-top"><span class="wall-front-face wall-front-face-front">${plate(one)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i><i class="wall-front-curl"></i></span><span class="wall-front-face wall-front-face-back"></span></span></button>`);
     const turning = renderToStaticMarkup(createElement(LeadPhoto, { shown: { slide: SLIDES[0]!, motion: null }, coming: { slide: SLIDES[1]!, motion: null }, held: true, onOpen: () => {} }));
-    expect(turning).toBe(`<link rel="preload" as="image" href="${two}"/><link rel="preload" as="image" href="${one}"/><button type="button" class="wall-front-lead" data-front-lead="" data-photo-open="" data-turning="true" aria-label="2020. Open this photograph in the photo viewer"><span class="wall-front-page wall-front-page-under"><span class="wall-front-face">${plate(two)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i></span></span><span class="wall-front-page wall-front-page-top"><span class="wall-front-face wall-front-face-front">${plate(one)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i><i class="wall-front-curl"></i></span><span class="wall-front-face wall-front-face-back"></span></span></button>`);
+    expect(turning).toBe(`<link rel="preload" as="image" href="${two}"/><link rel="preload" as="image" href="${one}"/><button type="button" class="wall-front-lead" data-front-lead="" data-photo-open="" data-turning="true" aria-label="2020. Abrir esta foto en el visor"><span class="wall-front-page wall-front-page-under"><span class="wall-front-face">${plate(two)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i></span></span><span class="wall-front-page wall-front-page-top"><span class="wall-front-face wall-front-face-front">${plate(one)}<i class="wall-front-screen"></i><i class="wall-front-vign"></i><i class="wall-front-shade"></i><i class="wall-front-curl"></i></span><span class="wall-front-face wall-front-face-back"></span></span></button>`);
   });
 
   test('timer shows: a running timer takes the headline\'s place with its name and time left', () => {
     const timer: TimerFront = { id: 't1', label: 'Cookies timer', short: 'Cookies', secondsLeft: 462, clock: '7:42', totalSeconds: 720, share: 36, soon: false };
     const words = text(draw({ timers: [timer, { ...timer, id: 't2', label: 'Pasta timer', short: 'Pasta', clock: '15:00' }] }));
-    expect(words).toContain('STOP PRESS');
+    expect(words).toContain('ÚLTIMO MOMENTO');
     expect(words).toContain('Cookies timer');
-    expect(words).toContain('7:42 left');
-    expect(words).toContain('+1 more');
+    expect(words).toContain('7:42 restantes');
+    expect(words).toContain('+1 más');
     expect(words).not.toContain('Hoy hace ocho años');
   });
 

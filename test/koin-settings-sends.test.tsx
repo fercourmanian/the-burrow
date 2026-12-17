@@ -140,7 +140,7 @@ describe('a hand entry keeps its key until something about it changes (digest #5
       const { act } = await import('react');
       await act(async () => { change.onChange({ currentTarget: { value: 'Helped a made-up neighbour' } }); });
       await page.tap('Give Alma 5');
-      expect(page.text()).toContain('no sabemos');
+      expect(page.text()).toContain('not sure');
       // The parent taps what is already picked, then sends again after the lost answer.
       await page.tap('u-alma');
       await page.tap('5');
@@ -223,7 +223,7 @@ describe('ShopSection reloads the live price list after ambiguous create failure
       const picBtn = dom.container.querySelectorAll('button').find((b) => (b.getAttribute('class') ?? '').includes('koin-picture') && !!b.querySelector('[data-picture="popcorn"]'))!;
       await act(async () => { (Object.entries(picBtn).find(([k]) => k.startsWith('__reactProps$'))![1] as { onClick: () => void }).onClick(); });
       await page.tap('Put it in the shop');
-      expect(page.text()).toContain('no sabemos');
+      expect(page.text()).toContain('not sure');
       const readsBeforeBack = sent.filter((s) => s.method === 'GET' && s.url === FAMILY_PATH).length;
       expect(readsBeforeBack).toBe(2);
       await page.tap('Back to the price list');

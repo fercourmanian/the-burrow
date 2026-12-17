@@ -150,12 +150,16 @@ export const HEADLINES: Readonly<Record<SaveState, string>> = {
   not_removed: 'No se sacó',
 };
 
-/** "6:30 PM" to minutes after midnight, or null. */
+/** "18:30" (the house's 24-hour clock) or "6:30 PM" to minutes after midnight, or null. */
 export function minutesOf(label: string | null): number | null {
-  const found = /^(\d{1,2}):(\d{2})\s?([AP])M$/i.exec(label?.trim() ?? '');
+  const found = /^(\d{1,2}):(\d{2})(?:\s?([AP])M)?$/i.exec(label?.trim() ?? '');
   if (!found) return null;
-  const hour = Number(found[1]) % 12 + (found[3]!.toUpperCase() === 'P' ? 12 : 0);
-  return hour * 60 + Number(found[2]);
+  const raw = Number(found[1]);
+  const minute = Number(found[2]);
+  if (minute > 59) return null;
+  if (!found[3]) return raw <= 23 ? raw * 60 + minute : null;
+  const hour = raw % 12 + (found[3].toUpperCase() === 'P' ? 12 : 0);
+  return hour * 60 + minute;
 }
 
 /** A change starts from the event as it is: its title, its first day, and its time. */

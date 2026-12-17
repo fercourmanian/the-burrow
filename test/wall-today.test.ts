@@ -37,7 +37,7 @@ function view(events: CalendarEvent[], feeds: CalendarFeed[] = [FRESH], stale = 
   return {
     date: '2026-11-21', events, stale, feeds,
     synced_at: feeds[0]?.last_synced_at ?? null,
-    pill: { kind: 'unknown', label: 'Dad', until: null, until_label: null, text: 'Not sure about Dad' },
+    pill: { kind: 'unknown', label: 'Dad', until: null, until_label: null, text: 'No sabemos de Dad' },
   };
 }
 
@@ -72,8 +72,8 @@ describe('wall Today · order', () => {
     expect(card.usedPx).toBeLessThanOrEqual(TODAY_BUDGET);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING, under, DINNER]), now: NOW }));
     expect(html).toContain('wall-ev-now');
-    expect(html).toContain('<time>Now</time>');
-    expect(html).toContain('<small>Next up</small>');
+    expect(html).toContain('<time>Ahora</time>');
+    expect(html).toContain('<small>Lo que sigue</small>');
   });
 });
 
@@ -115,7 +115,7 @@ describe('wall Today · overflow', () => {
     // 14:30: Thing 7 (15:00) is next, and it is always on the card.
     expect(card.rows.find((row) => row.kind === 'next')!.title).toBe('Thing 7');
     expect(card.hidden).toBe(12 - shown.length);
-    expect(card.more).toMatch(/^\+\d+ more/);
+    expect(card.more).toMatch(/^\+\d+ más/);
     expect(card.usedPx).toBeLessThanOrEqual(TODAY_BUDGET);
     // Earlier events go before later ones do.
     const firstLaterShown = card.rows.findIndex((row) => row.kind === 'later');
@@ -136,13 +136,13 @@ describe('wall Today · empty', () => {
     expect(card.rows).toEqual([]);
     expect(card.empty).toBe('Hoy no hay nada en el calendario');
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([]), now: NOW }));
-    expect(html).toContain('Nothing on the calendar today');
+    expect(html).toContain('Hoy no hay nada en el calendario');
   });
 
   test('a wall with no calendar block at all says so in words', () => {
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: null, now: NOW }));
     expect(html).toContain('data-wall-card="today"');
-    expect(html).toContain('The calendar is not on the wall');
+    expect(html).toContain('El calendario no está en la pared');
   });
 });
 
@@ -160,7 +160,7 @@ describe('wall Today · another house day', () => {
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING, LUNCH, DINNER]), now: sunday }));
     expect(html).not.toContain('Swim lessons');
     expect(html).not.toContain('Family movie night');
-    expect(html).toContain('Not sure what is on today');
+    expect(html).toContain('No sabemos qué hay hoy');
   });
 
   test('the house day is the header\'s: 23:30 in the house is still the calendar\'s day, wherever UTC has got to', () => {
@@ -202,14 +202,14 @@ describe('wall Today · stale', () => {
     expect(crowded.rows.length + crowded.hidden).toBe(3);
     const html = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING], [staleFamily, work], true), now: NOW }));
     expect(html).toContain('data-today-notice');
-    expect(html.replace(/<[^>]+>/g, '')).toContain('Family calendar last checked 09:40');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('El calendario Family se revisó a las 09:40');
     const longFeed: CalendarFeed = {
       ...FRESH, id: 'work', label: 'Very Long Family Calendar Name That Should Ellipsize Cleanly', state: 'disconnected',
       last_synced_at: null, stale: true,
     };
     const longHtml = renderToStaticMarkup(createElement(TodayCard, { calendar: view([MORNING], [FRESH, longFeed], true), now: NOW }));
-    expect(longHtml).toContain('<span class="wall-today-notice-name">Very Long Family Calendar Name That Should Ellipsize Cleanly</span>');
-    expect(longHtml).toContain('<span class="wall-today-notice-status"> calendar is not connected</span>');
+    expect(longHtml).toContain('<span class="wall-today-notice-name">El calendario Very Long Family Calendar Name That Should Ellipsize Cleanly</span>');
+    expect(longHtml).toContain('<span class="wall-today-notice-status"> no está conectado</span>');
     const css = readFileSync(new URL('../client/src/wall/wall.css', import.meta.url), 'utf8');
     expect(css).toMatch(/\.wall-today-notice-name \{[^}]*text-overflow:\s*ellipsis/);
     expect(css).toMatch(/\.wall-today-notice-status \{[^}]*flex:\s*none/);

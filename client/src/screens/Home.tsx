@@ -89,7 +89,7 @@ export function Home({ me, go }: Props) {
             <HomeKeepers items={plan.keepers} go={go} />
           </div>
           <div className="home-right">
-            {widgets.tasks ? <TasksTodayCard key={me.id} initial={widgets.tasks} phoneTitle="Tasks" hideZones={zoneCountdown} /> : null}
+            {widgets.tasks ? <TasksTodayCard key={me.id} initial={widgets.tasks} phoneTitle="Tareas" hideZones={zoneCountdown} /> : null}
             {widgets.music ? (
               <MusicHomeCard initial={widgets.music} go={go} measure={(el) => recordFootprint('today.music', el)} />
             ) : withheld.has('widgets.music') ? (
@@ -125,7 +125,7 @@ export function HomeUpNext({ plan, go }: { plan: DayPlan; go: (href: string) => 
   if (!item) {
     if (plan.done.length > 0) {
       return (
-        <section className="home-sheet home-next home-alldone" aria-label="Up next">
+        <section className="home-sheet home-next home-alldone" aria-label="Lo que sigue">
           <Seal className="seal home-bigseal" />
           <h2 className="home-next-title">¡Todo listo por hoy!</h2>
           <p className="home-next-sub">{doneLine(plan.done)}</p>
@@ -133,14 +133,14 @@ export function HomeUpNext({ plan, go }: { plan: DayPlan; go: (href: string) => 
       );
     }
     return (
-      <section className="home-sheet home-next home-alldone" aria-label="Up next">
+      <section className="home-sheet home-next home-alldone" aria-label="Lo que sigue">
         <h2 className="home-next-title">Todo en orden.</h2>
         <p className="home-next-sub">No tenés nada pendiente por ahora.</p>
       </section>
     );
   }
   return (
-    <section className="home-sheet home-next" aria-label="Up next" data-next={item.key}>
+    <section className="home-sheet home-next" aria-label="Lo que sigue" data-next={item.key}>
       <p className="home-kick"><Icon name={item.icon} />{item.slot === 'evening' ? 'Esta noche' : 'Lo que sigue'}</p>
       <h2 className="home-next-title">{item.title}</h2>
       <p className="home-next-sub">{item.meta}</p>
@@ -223,7 +223,7 @@ export function HomeDoneFold({ plan, go }: { plan: DayPlan; go: (href: string) =
     <details className="home-donefold" open={plan.next === null}>
       <summary>
         <Icon name="chev" className="i home-caret" />
-        Done today · {plan.done.length}
+        Hecho hoy · {plan.done.length}
       </summary>
       <ul className="home-sheet home-rows">
         {plan.done.map((item) => item.opens ? (

@@ -23,7 +23,7 @@ const act = (db: ReturnType<typeof studyDb>, cardId: string, action: 'bury' | 's
 
 describe('ISC-28 · the More menu offers Anki\'s four card actions under Anki\'s words', () => {
   test('More offers Bury Card, Suspend Card, Reset Card and Set Due Date', () => {
-    expect(CARD_ACTIONS.map((a) => a.label)).toEqual(['Bury Card', 'Suspend Card', 'Reset Card', 'Set Due Date']);
+    expect(CARD_ACTIONS.map((a) => a.label)).toEqual(['Dejar para mañana', 'Pausar tarjeta', 'Empezar de cero', 'Elegir fecha']);
     expect(CARD_ACTIONS.map((a) => a.id)).toEqual(['bury', 'suspend', 'forget', 'set_due']);
     // Every menu entry is an action the server carries out.
     const { db, deckId } = house();

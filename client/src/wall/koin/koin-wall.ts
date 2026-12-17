@@ -123,7 +123,7 @@ export function itemWords(item: WallShopItem, shop: Pick<WallShop, 'waiting' | '
   if (item.asked) {
     const holds = shop.waiting.filter((w) => w.item_id === item.id);
     const held = holds.length ? holds.reduce((sum, w) => sum + w.price, 0) : item.price;
-    return `${held} apartados`;
+    return `${held} ${held === 1 ? 'apartado' : 'apartados'}`;
   }
   if (item.more > 0) return `faltan ${item.more}`;
   if (shop.waiting.length >= shop.most_waiting) return `ya hay ${shop.most_waiting} esperando`;

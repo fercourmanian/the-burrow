@@ -52,10 +52,10 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
     expect(html).toContain('A made-up board game');
     expect([...html.matchAll(/class="koin-item-words">([^<]+)</g)].map((m) => m[1])).toEqual(['Lo podés conseguir', '25 apartados', 'faltan 7']);
     // Ask for it only where she can get it; the one asked for waits.
-    expect(html.match(/>Ask for it<\/button>/g)).toHaveLength(1);
-    expect(html).toContain('<span class="koin-item-state">Waiting for Mom or Dad</span>');
-    expect(html).toContain('25 set aside, waiting');
-    expect(html).toContain('<b>A made-up ice cream trip</b><span>Waiting for Mom or Dad · asked at');
+    expect(html.match(/>Pedirlo<\/button>/g)).toHaveLength(1);
+    expect(html).toContain('<span class="koin-item-state">Esperando a mamá o papá</span>');
+    expect(html).toContain('25 apartados, esperando');
+    expect(html).toContain('<b>A made-up ice cream trip</b><span>Esperando a mamá o papá · pedido a las');
     // Nothing at the wall says yes, sends back, prices or gives (ISC-89).
     expect(html).not.toMatch(/Approve|Send back|Give or take|type="number"|Save/);
     expect(EMOJI.test(html)).toBe(false);
@@ -175,16 +175,16 @@ describe('both answers show on the wall (ISC-83)', () => {
     expect(unseenAnswer(SHOP.answered, [27, 28])).toBeNull();
     const no = shopView({ sheet: SHOP.answered[0]! });
     expect(no).toContain('data-outcome="no"');
-    expect(no).toContain('Daddy said not this time');
-    expect(no).toContain('Your 20 Koin came back to you.');
-    expect(no).toContain('You have 23 to spend. You can ask again another day.');
+    expect(no).toContain('Daddy dijo que esta vez no');
+    expect(no).toContain('Tus 20 galeones volvieron a vos.');
+    expect(no).toContain('Tenés 23 para gastar. Podés volver a pedirlo otro día.');
     const yes = shopView({ sheet: SHOP.answered[1]! });
-    expect(yes).toContain('Mommy said yes!');
-    expect(yes).toContain('The A made-up board game is yours.');
-    expect(yes).toContain('>Hooray</button>');
+    expect(yes).toContain('¡Mommy dijo que sí!');
+    expect(yes).toContain('A made-up board game es tuyo.');
+    expect(yes).toContain('>¡Bien!</button>');
     const list = shopView();
-    expect(list).toContain('<b>A made-up late night</b><span>Daddy said not this time</span>');
-    expect(list).toContain('<b>A made-up board game</b><span>Mommy said yes!</span>');
+    expect(list).toContain('<b>A made-up late night</b><span>Daddy dijo que esta vez no</span>');
+    expect(list).toContain('<b>A made-up board game</b><span>¡Mommy dijo que sí!</span>');
   });
 });
 
@@ -243,7 +243,7 @@ describe('her PIN and her pages at the wall', () => {
   test('her PIN is the foundation\'s number pad: four dots and the count in words', () => {
     const html = render(createElement(TaskPin, { person: { id: 'u-cora', name: 'Cora', glyph: 'C' }, onOpened: noop, onBack: noop }));
     expect(html).toContain('class="wall-kit-pad"');
-    expect(html).toContain('Cora, your PIN');
+    expect(html).toContain('Cora, tu PIN');
     expect(html.match(/class="wall-kit-pad-key[ "]/g)).toHaveLength(12);
     expect(html).not.toContain('tasks-keys');
   });

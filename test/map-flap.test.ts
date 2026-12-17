@@ -290,7 +290,7 @@ describe("Marauder's Map room flap", () => {
       },
     }));
     expect(html).toContain('src="blob:kitchen-eye"');
-    expect(html).toContain('A live look through Kitchen eye');
+    expect(html).toContain('Una mirada en vivo por Kitchen eye');
     expect(html.indexOf('map-room-flap-card')).toBeGreaterThan(
       html.indexOf('map-room-flap-plan'),
     );
@@ -338,7 +338,7 @@ describe("Marauder's Map room flap", () => {
     }));
     expect(html).toContain('A History of Magic');
     expect(html).toContain('The family playlist');
-    expect(html).toContain('Pause the music');
+    expect(html).toContain('Pausar la música');
   });
 
   test('fold, Escape, and backdrop close paths are wired with the unfold escape hatch', () => {
@@ -354,7 +354,7 @@ describe("Marauder's Map room flap", () => {
 
     const map = source('client/src/screens/Map.tsx');
     expect(map).toContain('event.target === event.currentTarget');
-    expect(map).toContain('Fold the room');
+    expect(map).toContain('Plegar el ambiente');
     expect(map).not.toMatch(/function LiveCard|map-live-card/);
     const css = source('client/src/app.css');
     expect(css).not.toContain('map-live-card');

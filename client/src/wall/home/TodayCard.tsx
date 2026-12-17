@@ -40,7 +40,7 @@ function useTitleFit(card: React.RefObject<HTMLElement | null>, key: string) {
   }, [card, key]);
 }
 
-const NOTICE_SUFFIX = /^(.*?)( calendar (?:is not connected|is paused|has not synced yet|last checked .+))$/;
+const NOTICE_SUFFIX = /^(El calendario .*?)( (?:no está conectado|está en pausa|todavía no se sincronizó|se revisó a las .+))$/;
 
 function splitNotice(line: string): [string, string | null] {
   const match = NOTICE_SUFFIX.exec(line);
@@ -79,7 +79,7 @@ export function TodayCard({ calendar, now, places: named }: {
       {!card ? <p className="wall-today-empty">El calendario no está en la pared</p> : (
         <>
           {card.rows.map((row) => (
-            <div key={row.id} className={`wall-ev wall-ev-${row.kind}${row.kind === 'later' && row.time === 'Now' ? ' wall-ev-now' : ''}`} data-today-row={row.kind}>
+            <div key={row.id} className={`wall-ev wall-ev-${row.kind}${row.kind === 'later' && row.time === 'Ahora' ? ' wall-ev-now' : ''}`} data-today-row={row.kind}>
               <time>{row.time}</time>
               {people ? <span className="wall-place" data-place="people"><EventPeople title={row.title} past={row.kind === 'past'} work={workOf(calendar, row.id)} /></span> : null}
               <b>

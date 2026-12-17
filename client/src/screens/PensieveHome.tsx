@@ -23,7 +23,7 @@ export function PensieveHomeRow({
   const model = pensieveHomeRow(widget, now);
   return (
     <button className="home-hrow pv-hrow" type="button" data-href="/pensieve" onClick={() => go('/pensieve')}>
-      <span className="home-hk">Pensieve</span>
+      <span className="home-hk">Pensadero</span>
       {model.kind === 'line' ? (
         <span className="home-hv">
           <span className="pv-hline" data-pensieve-status={widget.status}>{model.line}</span>
@@ -39,7 +39,7 @@ export function PensieveHomeRow({
               </span>
             ))}
             {model.more > 0 ? (
-              <span className="pv-strip-more">+{model.more}<br />more</span>
+              <span className="pv-strip-more">+{model.more}<br />más</span>
             ) : null}
           </span>
           <span className="pv-hmeta">{model.meta}</span>

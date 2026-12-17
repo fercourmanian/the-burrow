@@ -51,7 +51,7 @@ export function musicCard(map: MapPanelBlock | null | undefined, shown: string |
   const player = players[0];
   if (!player) return { kind: 'idle' };
   const others = Math.max(0, (player.extra?.group_members?.length ?? 1) - 1);
-  const rooms = others === 0 ? player.display_name : `${player.display_name} + ${others} ${others === 1 ? 'room' : 'rooms'}`;
+  const rooms = others === 0 ? player.display_name : `${player.display_name} + ${others} ${others === 1 ? 'ambiente' : 'ambientes'}`;
   const title = player.extra?.title?.trim() ?? '';
   const state = player.state === 'playing' ? 'playing' : 'paused';
   return {

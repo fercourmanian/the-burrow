@@ -72,11 +72,11 @@ describe('another day', () => {
   test('another day: Saturday\'s panel shows none of Saturday as today\'s on the home board', () => {
     const html = home(todaysPanel(SATURDAY_PANEL, SUNDAY), SUNDAY);
     for (const words of YESTERDAY) expect(html, words).not.toContain(words);
-    expect(html).toContain('The calendar is not on the wall');
+    expect(html).toContain('El calendario no está en la pared');
     expect(html).toContain('Hoy no hay listas de tareas en la pared');
     expect(html).not.toContain('data-wall-ring');
     // The photo card says it does not hold the day's photos, and opens nothing.
-    expect(html).toContain('The family photos are not on the wall');
+    expect(html).toContain('Las fotos de la familia no están en la pared');
     expect(html).toContain('data-photo-fallback');
     expect(html).not.toContain('data-photo-open');
     // The week's verse is not a day's, and stays.
@@ -96,7 +96,7 @@ describe('another day', () => {
     expect(day).not.toContain('No photos');
     expect(day).not.toContain('<img');
     expect(day).not.toContain('data-photo-open');
-    expect(day).toContain('Groceries · 2 needed');
+    expect(day).toContain('Compras · faltan 2');
     const family = renderToStaticMarkup(createElement(WallViewHost, { view: 'family', panel: shown, reload: async () => {}, onHome: () => {}, focusPerson: null }));
     expect(family).toContain('Hoy no hay listas de tareas en la pared.');
   });
@@ -114,7 +114,7 @@ describe('another day', () => {
     expect(todaysPanel(null, SUNDAY)).toBeNull();
     // A panel for the wall's own day brings the photo back as the control that opens the viewer.
     const html = home(todaysPanel(SATURDAY_PANEL, lateSaturday), lateSaturday);
-    expect(html).toContain('On this day, 2018');
+    expect(html).toContain('Un día como hoy, 2018');
     expect(html).toContain('data-photo-open');
   });
 
@@ -159,7 +159,7 @@ describe('the house list', () => {
   test('the house list: before the first panel, the grocery read\'s milk and eggs show, with the add box off the kiosk', () => {
     for (const kiosk of [false, true]) {
       const html = pane(NOT_YET, read(MILK_AND_EGGS), kiosk);
-      expect(html, `kiosk ${kiosk}`).toContain('Groceries · 2 needed');
+      expect(html, `kiosk ${kiosk}`).toContain('Compras · faltan 2');
       expect(html, `kiosk ${kiosk}`).toContain('Milk');
       expect(html, `kiosk ${kiosk}`).toContain('1 dozen');
       expect(html, `kiosk ${kiosk}`).not.toContain('Nothing on the house list');
@@ -190,7 +190,7 @@ describe('the house list', () => {
 
   test('the house list: a read that found nothing needed says so in the list\'s own words', () => {
     const html = pane(NOT_YET, read({ needs: 0, items: [] } as unknown as GroceryPanelState), true);
-    expect(html).toContain('Groceries · 0 needed');
+    expect(html).toContain('Compras · faltan 0');
     expect(html).toContain('Por ahora no falta nada.');
   });
 });
@@ -204,7 +204,7 @@ describe('a voice letter to everyone', () => {
 
   test('a voice letter to everyone: the wall says it is a voice letter to hear in the Owlery, and plays nothing', () => {
     const html = post(null);
-    expect(html).toContain('from Nora');
+    expect(html).toContain('de Nora');
     expect(html).toContain('Una carta de voz: escuchala en La Lechucería.');
     expect(html).not.toContain('<audio');
     expect(html).not.toContain('/api/media/');
@@ -228,7 +228,7 @@ describe('paused', () => {
       ],
     };
     const html = renderToStaticMarkup(createElement(VerseCard, { verse: { reference: 'John 3:16', text: 'For God so loved the world.' }, bread }));
-    expect(html).toContain('Paused');
+    expect(html).toContain('En pausa');
     expect(html).not.toContain('has not read yet');
     expect(html).not.toContain('data-read="false"');
   });

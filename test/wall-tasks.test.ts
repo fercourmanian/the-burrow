@@ -48,7 +48,7 @@ describe('wall Tasks · rings', () => {
     const html = renderToStaticMarkup(createElement(TasksCard, { board: FAMILY, onRing: () => {} }));
     expect(html).toContain('data-wall-card="tasks"');
     expect(html.match(/data-wall-ring=/g)).toHaveLength(3);
-    expect(html).toContain('2 of 4');
+    expect(html).toContain('2 de 4');
     // The Pi has no emoji face: a ring shows her initial, never the glyph.
     expect(html).not.toContain('🦊');
     expect(html).toMatch(/<i[^>]*>M<\/i>/);
@@ -80,7 +80,7 @@ describe('wall Tasks · pin', () => {
   test('a ring is a button that opens her list behind her PIN: setView("family", her id)', () => {
     const html = renderToStaticMarkup(createElement(TasksCard, { board: FAMILY, onRing: () => {} }));
     expect(html).toMatch(/<button[^>]*data-wall-ring="u-maya"/);
-    expect(html).toContain('aria-label="Maya: 2 of 4 tasks done. Open her list with her PIN"');
+    expect(html).toContain('aria-label="Maya: 2 de 4 tareas hechas. Abrí su lista con su PIN"');
     const onRing = mock((_id: string) => {});
     const element = TasksCard({ board: FAMILY, onRing });
     // Walk the element tree to the first ring and press it.

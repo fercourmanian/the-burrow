@@ -399,7 +399,7 @@ function listView(
           <span className="wall-timer-list-title">Temporizadores</span>
           {pages > 1 ? (
             <>
-              <span className="wall-timer-list-page">{`${page + 1} of ${pages}`}</span>
+              <span className="wall-timer-list-page">{`${page + 1} de ${pages}`}</span>
               <button type="button" className="wall-timer-list-button" data-timers="back" disabled={page === 0} onClick={() => onPage(-1)}>Atrás</button>
               <button type="button" className="wall-timer-list-button" data-timers="next" disabled={page === pages - 1} onClick={() => onPage(1)}>Siguiente</button>
             </>
@@ -412,7 +412,7 @@ function listView(
               <span className="wall-timer-ring wall-timer-ring-big" style={{ '--p': timerShare(timer, state.now) } as CSSProperties} aria-hidden="true" />
               <ListName label={timerLabel(timer)} />
               <i>{timerClock(timerSecondsLeft(timer, state.now))}</i>
-              <em>{`of ${timerClock(timer.totalSeconds)}`}</em>
+              <em>{`de ${timerClock(timer.totalSeconds)}`}</em>
               <button
                 type="button"
                 className="wall-timer-row-cancel"

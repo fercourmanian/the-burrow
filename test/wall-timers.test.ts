@@ -443,7 +443,7 @@ describe('ISC-117, ISC-118: the list of every timer', () => {
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
     expect(html.match(/data-timers="row"/g)?.length).toBe(3);
-    for (const words of ['Temporizador de Pasta', '7:42', 'of 10:00', 'Temporizador de Cookies', '11:05', 'of 12:00', 'Temporizador de 45 minutos', '44:10', 'of 45:00']) expect(html).toContain(words);
+    for (const words of ['Temporizador de Pasta', '7:42', 'de 10:00', 'Temporizador de Cookies', '11:05', 'de 12:00', 'Temporizador de 45 minutos', '44:10', 'de 45:00']) expect(html).toContain(words);
     // Each running timer row carries a touch Cancel button (>= 64 px) while Add remains absent.
     expect(html).toContain('Decile a Pat “Hey Pat, cancel the pasta timer” o “add five minutes to the pasta timer”');
     expect(html.match(/data-timers="cancel"/g)?.length).toBe(3);
@@ -545,15 +545,15 @@ describe('ISC-117, ISC-118: the list of every timer', () => {
     expect(TIMER_LIST_PAGE).toBe(6);
     const first = layer(r.timers.state());
     expect(first.match(/data-timers="row"/g)?.length).toBe(6);
-    expect(first).toContain('1 of 2');
+    expect(first).toContain('1 de 2');
     const tree = layerTree(r.timers.state(), true, { page: (delta) => r.timers.page(delta as 1 | -1) });
     tap(tree, 'next');
     const second = layer(r.timers.state());
     expect(second.match(/data-timers="row"/g)?.length).toBe(3);
-    expect(second).toContain('2 of 2');
+    expect(second).toContain('2 de 2');
     expect(second).toContain('Temporizador de Batch 9');
     tap(layerTree(r.timers.state(), true, { page: (delta) => r.timers.page(delta as 1 | -1) }), 'back');
-    expect(layer(r.timers.state())).toContain('1 of 2');
+    expect(layer(r.timers.state())).toContain('1 de 2');
     // Six or fewer: no pager at all.
     const few = rig();
     for (let i = 1; i <= 6; i++) ticking(few, `t${i}`, `batch ${i}`, 600 * i);

@@ -399,7 +399,7 @@ export function MapDogPair({
       role={shown ? 'img' : undefined}
       aria-hidden={shown ? undefined : true}
       aria-label={shown
-        ? `Biscuit and Pip are ${shown.sleeping ? 'sleeping' : 'awake'} in ${shown.roomLabel}`
+        ? `Biscuit y Pip están ${shown.sleeping ? 'durmiendo' : 'despiertos'} en ${shown.roomLabel}`
         : undefined}
     >
       {shown ? (
@@ -441,7 +441,7 @@ export function groupMapSpells(
     (spell) => spell.zone === null || !known.has(spell.zone),
   );
   const groups: MapSpellGroup[] = house.length
-    ? [{ id: 'house', label: 'The whole house', house: true, spells: house }]
+    ? [{ id: 'house', label: 'Toda la casa', house: true, spells: house }]
     : [];
   for (const zone of zones) {
     const inZone = spells.filter((spell) => spell.zone === zone.id);
@@ -468,8 +468,8 @@ export function MapSpellsStrip({
   if (!spells.length) return null;
   const groups = groupMapSpells(spells, zones);
   return (
-    <section className="map-spells-strip" aria-label="House spells">
-      <p className="map-spells-title">Spells</p>
+    <section className="map-spells-strip" aria-label="Hechizos de la casa">
+      <p className="map-spells-title">Hechizos</p>
       {groups.map((group) => (
         <div
           key={group.id}
@@ -485,7 +485,7 @@ export function MapSpellsStrip({
                   key={spell.id}
                   type="button"
                   className="map-spell-button"
-                  aria-label={`Cast ${spell.display_name}`}
+                  aria-label={`Lanzar ${spell.display_name}`}
                   aria-busy={busyEntityId === spell.entity_id}
                   disabled={busyEntityId !== null}
                   onClick={() => onCast(spell, verb)}
@@ -633,10 +633,10 @@ const position = (x: number, y: number): MapPosition => ({
 
 function deviceState(device: MapDevice): string {
   if (device.kind === 'door') {
-    return device.extra?.open ? 'open' : 'closed';
+    return device.extra?.open ? 'abierta' : 'cerrada';
   }
-  if (device.state === 'unavailable') return 'quiet';
-  return device.state;
+  if (device.state === 'unavailable') return 'en silencio';
+  return ({ on: 'prendido', off: 'apagado', playing: 'sonando', paused: 'en pausa', idle: 'en silencio', standby: 'apagado' } as Record<string, string>)[device.state] ?? device.state;
 }
 
 export function isMapTopDevice(device: Pick<MapDevice, 'hero' | 'kind'>): boolean {
@@ -847,12 +847,12 @@ export function MapDeviceControl({
   }
 
   const actionLabel = hasRemote
-    ? `Open the remote for ${device.display_name}`
+    ? `Abrir el control remoto de ${device.display_name}`
     : isToggle
-      ? `${device.display_name}: ${deviceState(device)}. Turn ${active ? 'off' : 'on'}`
+      ? `${device.display_name}: ${deviceState(device)}. ${active ? 'Apagar' : 'Prender'}`
       : device.kind === 'camera'
         ? `Look through ${device.display_name}`
-        : `Open now playing for ${device.display_name}`;
+        : `Abrir lo que suena en ${device.display_name}`;
 
   return (
     <button
@@ -1009,7 +1009,7 @@ export function FloorPlan({
 
   return (
     <section className="map-floor">
-      <h2>{floor.floor === 1 ? 'The First Floor' : 'The Second Floor'}</h2>
+      <h2>{floor.floor === 1 ? 'Planta baja' : 'Planta alta'}</h2>
       <div className={`map-plan map-plan-f${floor.floor}`} style={{
         aspectRatio: `${MAP_HOUSE_BOX.w} / ${MAP_HOUSE_BOX.h}`,
         maxWidth: `${MAP_NATIVE_ART_WIDTH * MAP_HOUSE_BOX.w / canvas.width}px`,
@@ -1019,7 +1019,7 @@ export function FloorPlan({
         <img
           className="map-floor-art"
           src={assetSources?.[floor.floor] ?? MAP_PLAN.floors[floor.floor].image}
-          alt={`Illustrated ${floor.floor === 1 ? 'first' : 'second'} floor plan. Rooms: ${floor.rooms.map((room) => room.label).join(', ')}.`}
+          alt={`Plano ilustrado: ${floor.floor === 1 ? 'first' : 'second'}. Ambientes: ${floor.rooms.map((room) => room.label).join(', ')}.`}
           width={canvas.width}
           height={canvas.height}
         />
@@ -1322,32 +1322,32 @@ export function MapCameraModalView({
         <button
           className="map-camera-modal-close"
           type="button"
-          aria-label={`Close ${device.display_name}`}
+          aria-label={`Cerrar ${device.display_name}`}
           onClick={onClose}
         >
-          Close ×
+          Cerrar ×
         </button>
-        <p className="map-camera-modal-kicker">something watches</p>
+        <p className="map-camera-modal-kicker">algo vigila</p>
         <h2 id="map-camera-modal-title">{device.display_name}</h2>
         {unavailable ? (
           <p className="map-camera-modal-unavailable" role="status">
-            This camera is unavailable right now.
+            Esta cámara no está disponible ahora.
           </p>
         ) : source ? (
           <img
             className="map-camera-modal-feed"
             src={source}
-            alt={`${usingSnapshot ? 'Refreshing view' : 'Live stream'} from ${device.display_name}`}
+            alt={`${usingSnapshot ? 'Refreshing view' : 'Live stream'} de ${device.display_name}`}
             onError={usingSnapshot ? undefined : onStreamError}
           />
         ) : (
           <p className="map-camera-modal-unavailable" role="status">
-            Opening the live view…
+            Abriendo la vista en vivo…
           </p>
         )}
         {usingSnapshot && !unavailable ? (
           <p className="map-camera-modal-status" role="status">
-            The live view paused. Refreshing still images instead.
+            La vista en vivo se pausó. Se muestran fotos que se actualizan.
           </p>
         ) : null}
         {roomLabel && onRoomOpen ? (
@@ -1356,7 +1356,7 @@ export function MapCameraModalView({
             type="button"
             onClick={onRoomOpen}
           >
-            Open the {roomLabel} room
+            Abrir {roomLabel}
           </button>
         ) : null}
       </section>
@@ -1446,7 +1446,7 @@ export function MapRoomFlapShell({
   still = false,
   planClassName = '',
   planFineTuneId,
-  closeLabel = 'Fold the room',
+  closeLabel = 'Plegar el ambiente',
   planChildren,
   planRef,
   children,
@@ -1506,16 +1506,16 @@ export function MapRoomFlapShell({
           aria-label={closeLabel}
           onClick={onClose}
         >
-          Fold ×
+          Plegar ×
         </button>
-        <h2 id="map-room-flap-title">The {roomLabel}</h2>
+        <h2 id="map-room-flap-title">{roomLabel}</h2>
         <div
           ref={planRef}
           className={`map-room-flap-plan${planClassName ? ` ${planClassName}` : ''}`}
           data-map-room-art={art}
           data-map-room-fine-tune={planFineTuneId}
         >
-          <img src={art} alt={`Illustrated plan of ${roomLabel}`} />
+          <img src={art} alt={`Plano ilustrado de ${roomLabel}`} />
           {planChildren}
         </div>
         {children}
@@ -1571,18 +1571,18 @@ export function MapRemoteCard({
     ].filter(Boolean).join(' ')}>
       <div className="map-remote-playing" aria-live="polite">
         <p className="map-now-playing">
-          {nowPlaying?.title || 'Nothing named is playing'}
+          {nowPlaying?.title || 'No suena nada con nombre'}
         </p>
         <div className="map-remote-playing-meta">
           {nowPlaying?.artist ? (
-            <p className="map-now-playing-artist">by {nowPlaying.artist}</p>
+            <p className="map-now-playing-artist">de {nowPlaying.artist}</p>
           ) : null}
           {nowPlaying ? (
             <span className="map-remote-state">{nowPlaying.state}</span>
           ) : null}
         </div>
       </div>
-      <div className="map-remote-pad" role="group" aria-label="Directional remote controls">
+      <div className="map-remote-pad" role="group" aria-label="Flechas del control remoto">
         {MAP_REMOTE_PAD.map((command, index) => (
           command ? (
             <button
@@ -1590,7 +1590,7 @@ export function MapRemoteCard({
               className="map-media-action"
               type="button"
               data-map-remote-cell={index + 1}
-              aria-label={`Remote ${command}`}
+              aria-label={`Control ${command}`}
               aria-describedby={locked ? 'map-remote-permission-note' : undefined}
               disabled={disabled}
               onClick={() => onCommand(command)}
@@ -1629,7 +1629,7 @@ export function MapRemoteCard({
         <button
           className="map-media-action"
           type="button"
-          aria-label="Play or pause"
+          aria-label="Reproducir o pausa"
           aria-describedby={locked ? 'map-remote-permission-note' : undefined}
           disabled={disabled}
           onClick={() => onCommand('play_pause')}
@@ -1639,7 +1639,7 @@ export function MapRemoteCard({
       </div>
       {locked ? (
         <p className="map-remote-note" id="map-remote-permission-note">
-          Ask the Keeper to let you drive the TV
+          Pedile al Guardián que te deje manejar la tele
         </p>
       ) : null}
       {problem ? <p className="map-remote-problem" role="alert">{problem}</p> : null}
@@ -1685,12 +1685,12 @@ export function MapRemoteModalView({
         <button
           className="map-remote-modal-close"
           type="button"
-          aria-label={`Close the remote for ${device.display_name}`}
+          aria-label={`Cerrar el control remoto de ${device.display_name}`}
           onClick={onClose}
         >
-          Close ×
+          Cerrar ×
         </button>
-        <p className="map-remote-modal-kicker">the remote</p>
+        <p className="map-remote-modal-kicker">el control remoto</p>
         <h2 id="map-remote-modal-title">{device.display_name}</h2>
         <MapRemoteCard remote={remote} busy={busy} problem={problem} onCommand={onCommand} />
       </section>
@@ -1851,10 +1851,10 @@ export function MapRoomFlap({
       {visibleSnapshot ? (
           <section className="map-room-flap-card" aria-live="polite">
             <div className="map-room-flap-card-copy">
-              <p className="map-room-flap-card-kicker">something watches</p>
+              <p className="map-room-flap-card-kicker">algo vigila</p>
               <h3>{visibleSnapshot.name}</h3>
               {visibleSnapshot.loading ? (
-                <p className="map-room-flap-card-note" role="status">the eye is opening…</p>
+                <p className="map-room-flap-card-note" role="status">el ojo se está abriendo…</p>
               ) : visibleSnapshot.problem ? (
                 <p className="map-room-flap-card-note" role="alert">
                   {visibleSnapshot.problem}
@@ -1865,20 +1865,20 @@ export function MapRoomFlap({
               <img
                 className="map-room-flap-snapshot"
                 src={visibleSnapshot.src}
-                alt={`A live look through ${visibleSnapshot.name}`}
+                alt={`Una mirada en vivo por ${visibleSnapshot.name}`}
               />
             ) : null}
           </section>
         ) : mediaDevice ? (
           <section className="map-room-flap-card">
             <div className="map-room-flap-card-copy">
-              <p className="map-room-flap-card-kicker">music lives here</p>
+              <p className="map-room-flap-card-kicker">acá vive la música</p>
               <h3>{mediaDevice.display_name}</h3>
               <p className="map-now-playing">
-                {mediaDevice.extra?.title || 'Nothing named is playing'}
+                {mediaDevice.extra?.title || 'No suena nada con nombre'}
               </p>
               {mediaDevice.extra?.artist ? (
-                <p className="map-now-playing-artist">by {mediaDevice.extra.artist}</p>
+                <p className="map-now-playing-artist">de {mediaDevice.extra.artist}</p>
               ) : null}
             </div>
             {mediaRemote ? (
@@ -1887,7 +1887,7 @@ export function MapRoomFlap({
                 type="button"
                 onClick={() => onRemoteOpen?.(mediaRemote)}
               >
-                🎛 Remote
+                🎛 Control
               </button>
             ) : (
               <button
@@ -1899,7 +1899,7 @@ export function MapRoomFlap({
                   mediaDevice.state === 'playing' ? 'pause' : 'play',
                 )}
               >
-                {mediaDevice.state === 'playing' ? 'Pause the music' : 'Play the music'}
+                {mediaDevice.state === 'playing' ? 'Pausar la música' : 'Poner la música'}
               </button>
             )}
           </section>
@@ -1964,7 +1964,7 @@ export function MapPresentation({
   still = false,
   problem,
   titleId,
-  title = 'The Family Map',
+  title = 'El Mapa de la familia',
   renderLabelsAsHtml = false,
   assetSources,
   busyDevices = new Set<string>(),
@@ -2058,13 +2058,13 @@ export function MapPresentation({
     ].filter(Boolean).join(' ')}>
       <header className="map-masthead">
         <p className="map-presents">
-          Messrs. Moony · Wormtail · Padfoot · Prongs{' '}
+          Los señores Lunático · Colagusano · Canuto · Cornamenta{' '}
           <br />
           present
         </p>
         <h1 id={titleId}>{title}</h1>
         <p className="map-subtitle">
-          being a true &amp; faithful survey of the house, its candles &amp; its comforts
+          fiel y verdadero relevamiento de la casa, sus velas y sus comodidades
         </p>
         {stickerSpots?.masthead}
       </header>
@@ -2073,7 +2073,7 @@ export function MapPresentation({
         {stickerSpots?.parchment}
         {dinnerControl}
         <div ref={floorSwitchRef} className="map-floor-switch" role="group" aria-label="Map floor">
-          <button type="button" aria-pressed={selectedFloor === 1} onClick={() => chooseFloor(1)}>First floor</button>
+          <button type="button" aria-pressed={selectedFloor === 1} onClick={() => chooseFloor(1)}>Planta baja</button>
           <span aria-hidden="true">·</span>
           <button type="button" aria-pressed={selectedFloor === 2} onClick={() => chooseFloor(2)}>Second floor</button>
         </div>
@@ -2106,11 +2106,11 @@ export function MapPresentation({
         </div>
         {spellStrip}
         <div className="map-legend" aria-label="Map symbols">
-          <span><i className="map-legend-candle-lit" aria-hidden="true" />a candle burns</span>
-          <span><i className="map-legend-candle-sleeping" aria-hidden="true" />a candle sleeps</span>
-          <span><i className="map-legend-eye" aria-hidden="true" />something watches</span>
-          <span><i className="map-legend-gramophone" aria-hidden="true" />music lives here</span>
-          <span><i className="map-legend-footprint" aria-hidden="true" />someone is about</span>
+          <span><i className="map-legend-candle-lit" aria-hidden="true" />una vela arde</span>
+          <span><i className="map-legend-candle-sleeping" aria-hidden="true" />una vela duerme</span>
+          <span><i className="map-legend-eye" aria-hidden="true" />algo vigila</span>
+          <span><i className="map-legend-gramophone" aria-hidden="true" />acá vive la música</span>
+          <span><i className="map-legend-footprint" aria-hidden="true" />alguien anda por acá</span>
         </div>
         {stickerSpots?.legend}
       </div>
@@ -2176,7 +2176,7 @@ export function Map() {
     void refreshState()
       .catch((error: unknown) => {
         if (cancelled) return;
-        setProblem(error instanceof Error ? error.message : 'The map would not open.');
+        setProblem(error instanceof Error ? error.message : 'El mapa no se abrió.');
       });
     return () => {
       cancelled = true;
@@ -2189,7 +2189,7 @@ export function Map() {
     let timer: number | null = null;
     const reportRefreshFailure = (error: unknown) => {
       if (!stopped) {
-        setProblem(error instanceof Error ? error.message : 'The map lost the house.');
+        setProblem(error instanceof Error ? error.message : 'El mapa perdió la conexión con la casa.');
       }
     };
     const clearPoll = () => {
@@ -2235,7 +2235,7 @@ export function Map() {
     try {
       await refreshState();
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : 'The map lost the house.');
+      setProblem(error instanceof Error ? error.message : 'El mapa perdió la conexión con la casa.');
     }
   }
 
@@ -2256,7 +2256,7 @@ export function Map() {
               ? patchMapDeviceState(current, entityId, previousState)
               : current
           ));
-          setProblem(result.message || 'That candle would not answer.');
+          setProblem(result.message || 'Esa vela no respondió.');
         }
       } else {
         const confirmedEntity = result.entity;
@@ -2272,7 +2272,7 @@ export function Map() {
           ? patchMapDeviceState(current, entityId, previousState)
           : current
       ));
-      setProblem(error instanceof Error ? error.message : 'That candle would not answer.');
+      setProblem(error instanceof Error ? error.message : 'Esa vela no respondió.');
     } finally {
       await refreshAfterAction();
       if (mounted.current) markBusy(entityId, false);
@@ -2287,7 +2287,7 @@ export function Map() {
     try {
       const result = await api.controlMapMedia(entityId, action);
       if (!result.ok) {
-        if (mounted.current) setProblem(result.message || 'The music would not answer.');
+        if (mounted.current) setProblem(result.message || 'La música no respondió.');
       } else {
         const confirmedEntity = result.entity;
         if (confirmedEntity && mounted.current) {
@@ -2297,7 +2297,7 @@ export function Map() {
         }
       }
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : 'The music would not answer.');
+      setProblem(error instanceof Error ? error.message : 'La música no respondió.');
     } finally {
       await refreshAfterAction();
       if (mounted.current) markBusy(entityId, false);
@@ -2313,7 +2313,7 @@ export function Map() {
       const result = await api.controlMapRemote(entityId, command);
       if (!result.ok) {
         if (mounted.current) {
-          setRemoteProblem(result.message || 'The remote would not answer.');
+          setRemoteProblem(result.message || 'El control remoto no respondió.');
         }
       } else {
         const confirmedEntity = result.entity;
@@ -2324,7 +2324,7 @@ export function Map() {
         }
       }
     } catch (error) {
-      setRemoteProblem(error instanceof Error ? error.message : 'The remote would not answer.');
+      setRemoteProblem(error instanceof Error ? error.message : 'El control remoto no respondió.');
     } finally {
       await refreshAfterAction();
       if (mounted.current) markBusy(entityId, false);
@@ -2338,7 +2338,7 @@ export function Map() {
       await api.castMapSpell(spell.entity_id, verb);
     } catch (error) {
       setSpellProblem(
-        error instanceof Error ? error.message : 'That spell would not answer.',
+        error instanceof Error ? error.message : 'Ese hechizo no respondió.',
       );
     } finally {
       if (mounted.current) setBusySpell(null);
@@ -2371,7 +2371,7 @@ export function Map() {
   if (!state) {
     return (
       <div className="map-loading" role={problem ? 'alert' : 'status'}>
-        {problem || 'Loading the house…'}
+        {problem || 'Cargando la casa…'}
       </div>
     );
   }

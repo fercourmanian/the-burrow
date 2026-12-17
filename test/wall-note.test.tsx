@@ -24,7 +24,7 @@ describe('the wall never leaves the note board by itself while it is written on 
     // Joined: the hold is touched with each renewal of the note-in-use (test/wall-note-idle.test.ts drives the clock).
     expect(board).toContain("useWallHold(holding, 'alguien está escribiendo en la nota', renewal);");
     expect(board).toContain('useEffect(() => () => { pad.finishAny(); }, [pad]);');
-    expect(source('client/src/wall/note/NoteSlip.tsx')).toContain("useWallHold(state.owed > 0, 'the note has changes not yet saved');");
+    expect(source('client/src/wall/note/NoteSlip.tsx')).toContain("useWallHold(state.owed > 0, 'la nota tiene cambios sin guardar');");
   });
 });
 
@@ -41,15 +41,15 @@ describe('the board on the stage: its controls, its words, and nothing drawn ove
     const page = html([line('lineAAAA1')]);
     expect(page).toContain('data-wall-home=""');
     expect(page).toContain('<span>CERRAR</span>');
-    expect(page).toMatch(/data-note-undo=""><svg[^]*?<b>UNDO<\/b><small>the last line<\/small>/);
-    expect(page).toMatch(/data-note-clear=""><svg[^]*?<b>CLEAR<\/b><small>undo for 10 seconds<\/small>/);
+    expect(page).toMatch(/data-note-undo=""><svg[^]*?<b>DESHACER<\/b><small>la última línea<\/small>/);
+    expect(page).toMatch(/data-note-clear=""><svg[^]*?<b>BORRAR<\/b><small>se puede deshacer por 10 segundos<\/small>/);
     for (const ink of NOTE_INKS) expect(page).toContain(`<b>${ink.label}</b>`);
     expect([...page.matchAll(/data-note-pen="(\w+)"/g)].map((m) => m[1])).toEqual(['black', 'blue', 'red', 'green', 'gold', 'erase']);
-    expect([...page.matchAll(/data-note-width="(\d)"[^>]*>[^]*?<b>(\w+)<\/b>/g)].map((m) => m[2])).toEqual(['Fine', 'Medium', 'Bold']);
+    expect([...page.matchAll(/data-note-width="(\d)"[^>]*>[^]*?<b>(\w+)<\/b>/g)].map((m) => m[2])).toEqual(['Fino', 'Mediano', 'Grueso']);
     // Blue and medium in hand: pressed, a tick, and the words "in hand", never colour alone.
-    expect(page).toMatch(/data-note-pen="blue" aria-pressed="true"[^]*?<b>Blue<\/b><small>in hand<\/small>[^]*?wall-note-mark-tick/);
+    expect(page).toMatch(/data-note-pen="blue" aria-pressed="true"[^]*?<b>Azul<\/b><small>en la mano<\/small>[^]*?wall-note-mark-tick/);
     expect([...page.matchAll(/aria-pressed="true"/g)]).toHaveLength(2);
-    expect(page).toContain('<b>Eraser</b><small>rubs out ink</small>');
+    expect(page).toContain('<b>Goma</b><small>borra la tinta</small>');
     expect(page).not.toContain('Una hoja en blanco.');
   });
 
@@ -57,19 +57,19 @@ describe('the board on the stage: its controls, its words, and nothing drawn ove
     const page = html([]);
     expect(page).toContain('Una hoja en blanco.');
     expect(page).toContain('Escribí con el dedo. Queda hasta que alguien la borre.');
-    expect(page).toMatch(/data-note-undo="" disabled=""[^]*?nothing to undo/);
-    expect(page).toMatch(/data-note-clear="" disabled=""[^]*?nothing to clear/);
+    expect(page).toMatch(/data-note-undo="" disabled=""[^]*?nada para deshacer/);
+    expect(page).toMatch(/data-note-clear="" disabled=""[^]*?nada para borrar/);
   });
 
   test('after a clear: Undo with its seconds in words, and the way back from a phone', () => {
     const page = html([line('lineAAAA1')], true);
     expect(page).toContain('La nota se borró.');
-    expect(page).toMatch(/Undo for (10|9) more seconds\./);
+    expect(page).toMatch(/Podés deshacer (10|9) segundos más\./);
     expect(page).toContain('Después de eso, mamá o papá la pueden recuperar hoy desde el celular.');
     expect(page).toContain('data-note-unclear=""');
-    expect(page).toMatch(/data-note-undo=""[^]*?bring the note back/);
+    expect(page).toMatch(/data-note-undo=""[^]*?recuperar la nota/);
     expect(undoLeftWords(1_000, 0)).toBe('Podés deshacer 1 segundo más.');
-    expect(undoLeftWords(0, 5)).toBe('Undo for 0 more seconds.');
+    expect(undoLeftWords(0, 5)).toBe('Podés deshacer 0 segundos más.');
   });
 
   test('the writing surface is HTML; the canvas only shows; no handler hands an event or a ref to a state updater', () => {

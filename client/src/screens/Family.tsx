@@ -16,7 +16,7 @@ import { Masthead } from '../ui.tsx';
 import { owlCornerCopy } from './Owlery.tsx';
 import { LOCALE } from '../../../shared/locale.ts';
 
-const ORDINAL = ['the first', 'the second', 'the third', 'the fourth', 'the fifth', 'the littlest'];
+const ORDINAL = ['el primero', 'el segundo', 'el tercero', 'el cuarto', 'el quinto', 'el más chiquito'];
 
 export type FamilyMailboxState =
   | { kind: 'loading' }
@@ -35,18 +35,18 @@ export function familySendState(
 ): FamilySendState {
   if (personId === meId) return { kind: 'none' };
   if (state.kind === 'loading') {
-    return { kind: 'disabled', label: 'The Owlery is opening…' };
+    return { kind: 'disabled', label: 'La Lechucería se está abriendo…' };
   }
   if (state.kind === 'failed') {
-    return { kind: 'disabled', label: 'The Owlery could not open — try again soon' };
+    return { kind: 'disabled', label: 'La Lechucería no se pudo abrir, probá de nuevo en un rato' };
   }
   if (state.mailbox.owl && state.mailbox.owl_away) {
     return {
       kind: 'disabled',
-      label: `${state.mailbox.owl.name} is out carrying a letter — back soon`,
+      label: `${state.mailbox.owl.name} salió a llevar una carta, vuelve pronto`,
     };
   }
-  return { kind: 'send', label: '✉ Send a letter' };
+  return { kind: 'send', label: '✉ Mandar una carta' };
 }
 
 export function prayerCountWords(count: number): string {
@@ -60,9 +60,9 @@ export function prayersToday(week: PrayerWeek | null, personId: string): number 
 }
 
 export function familyLine(person: FamilyPerson, people: readonly FamilyPerson[]): string {
-  if (person.role === 'admin') return 'keeper of the burrow';
+  if (person.role === 'admin') return 'guardián de la madriguera';
   const rank = people.filter((candidate) => candidate.role === 'member').indexOf(person);
-  return ORDINAL[rank] ?? 'one of the kids';
+  return ORDINAL[rank] ?? 'uno de los chicos';
 }
 
 export function familyOwlLine(owl: Owl & { care: NonNullable<Owl['care']> }): {
@@ -72,7 +72,7 @@ export function familyOwlLine(owl: Owl & { care: NonNullable<Owl['care']> }): {
   const status = owlCornerCopy(owl.care, owl.name).status;
   return {
     dt: owl.name,
-    dd: `${status.slice(owl.name.length + 1)} · ${owl.care.flights} letters flown`,
+    dd: `${status.slice(owl.name.length + 1)} · ${owl.care.flights} cartas llevadas`,
   };
 }
 
@@ -123,19 +123,19 @@ function stressValue(stress: string | null): number | null {
 }
 
 function stressLabel(stress: string): string {
-  if (stress === 'restored') return 'Restored';
-  if (stress === 'normal') return 'Steady';
-  if (stress === 'stressful') return 'More stress';
+  if (stress === 'restored') return 'Repuesto';
+  if (stress === 'normal') return 'Estable';
+  if (stress === 'stressful') return 'Más estrés';
   return stress.replaceAll('_', ' ').replace(/^./, (letter) => letter.toUpperCase());
 }
 
 function baselineNote(metric: WellnessMetric, status: WellnessBaseline['status']): string {
-  if (status === 'learning') return 'learning what’s usual';
-  if (status === 'usual') return 'nothing special';
-  if (status === 'harder') return 'a harder day than usual';
-  if (metric === 'sleep') return 'sleeping better than usual';
-  if (metric === 'activity') return 'moving better than usual';
-  return 'a calmer day than usual';
+  if (status === 'learning') return 'aprendiendo lo normal';
+  if (status === 'usual') return 'nada especial';
+  if (status === 'harder') return 'un día más difícil que lo normal';
+  if (metric === 'sleep') return 'durmiendo mejor que lo normal';
+  if (metric === 'activity') return 'moviéndose más que lo normal';
+  return 'un día más tranquilo que lo normal';
 }
 
 export function wellnessChips(days: readonly WellnessDay[]): {
@@ -156,7 +156,7 @@ export function wellnessChips(days: readonly WellnessDay[]): {
     );
     chips.push({
       metric: 'sleep',
-      label: 'Sleep',
+      label: 'Sueño',
       value: String(current.sleep_score),
       note: baselineNote('sleep', baseline.status),
     });
@@ -169,7 +169,7 @@ export function wellnessChips(days: readonly WellnessDay[]): {
     );
     chips.push({
       metric: 'activity',
-      label: 'Activity',
+      label: 'Actividad',
       value: String(current.activity_score),
       note: baselineNote('activity', baseline.status),
     });
@@ -182,7 +182,7 @@ export function wellnessChips(days: readonly WellnessDay[]): {
     );
     chips.push({
       metric: 'stress',
-      label: 'Stress',
+      label: 'Estrés',
       value: stressLabel(current.stress),
       note: baselineNote('stress', baseline.status),
     });
@@ -200,8 +200,8 @@ export function FamilyWellness({ name, days }: { name: string; days: readonly We
   });
 
   return (
-    <section className="fc-wellness" aria-label={`${name}'s wellness for ${day}`}>
-      <p className="fc-wellness-heading">Wellness · {day}</p>
+    <section className="fc-wellness" aria-label={`Bienestar de ${name} del ${day}`}>
+      <p className="fc-wellness-heading">Bienestar · {day}</p>
       <ul className="fc-wellness-list">
         {snapshot.chips.map((chip) => (
           <li className="fc-wellness-chip" key={chip.metric}>
@@ -250,7 +250,7 @@ export function Family({
 
   return (
     <div className="touch wide">
-      <Masthead title="Family Cards" sub="one for everybody" />
+      <Masthead title="Fichas de la familia" sub="una para cada uno" />
       <div className="fcards">
         {people.map((p) => {
           const prog = byId.get(p.id);
@@ -263,7 +263,7 @@ export function Family({
               <a
                 className="fc-card-link"
                 href={profilePath}
-                aria-label={`Open ${p.name}'s family card`}
+                aria-label={`Abrir la ficha de ${p.name}`}
                 onClick={(event) => {
                   event.preventDefault();
                   go(profilePath);
@@ -275,11 +275,11 @@ export function Family({
               <h3>{p.name}</h3>
               <p className="yr">{familyLine(p, people)}</p>
               <dl>
-                <div><dt>Birthday</dt><dd>{formatBirthday(p.birthday)}</dd></div>
+                <div><dt>Cumpleaños</dt><dd>{formatBirthday(p.birthday)}</dd></div>
                 <div><dt>Verses known</dt><dd>{prog ? prog.mastered : '—'}</dd></div>
-                <div><dt>Due today</dt><dd>{prog ? prog.due : '—'}</dd></div>
+                <div><dt>Para hoy</dt><dd>{prog ? prog.due : '—'}</dd></div>
                 <div>
-                  <dt>Studied today</dt>
+                  <dt>Repasado hoy</dt>
                   <dd>{prog ? formatStudiedToday(prog.studied_today).replace(' · ', ' reviews · ') : '—'}</dd>
                 </div>
                 {owlLine ? (

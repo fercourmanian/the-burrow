@@ -54,7 +54,7 @@ describe('the purse number: the server\'s balance, counted up only for her own f
   test('the card draws the balance the board sent, and never a number of its own', () => {
     const html = list(today(HALF), 4, 43);
     expect(html).toContain('<b class="twl-balance">43</b>');
-    expect(html).toContain('aria-label="Cora has 43 Burrow Koin to spend"');
+    expect(html).toContain('aria-label="Cora tiene 43 galeones para gastar"');
     expect(list(today(HALF), 4, -4)).toContain('<span class="twl-owes"><small>owes</small><b>4</b></span>');
   });
 });
@@ -123,7 +123,7 @@ describe('the all-done day: a gold ring under a drawn crown, "All done!" in word
     expect(done).toContain('<section class="card twl-her" data-all-done="true"');
     expect(done).toContain('<svg class="twl-crown"');
     expect(done).toContain('<p class="twl-count" role="status">¡Todo listo!</p>');
-    expect(done).toContain('<div class="twl-hooray" role="status"><span class="twl-hooray-stars" aria-hidden="true"><i></i><i></i><i></i></span><b>All done!</b><span class="twl-hooray-words">Every task today, Cora. Your ring is gold.</span></div>');
+    expect(done).toContain('<div class="twl-hooray" role="status"><span class="twl-hooray-stars" aria-hidden="true"><i></i><i></i><i></i></span><b>¡Todo listo!</b><span class="twl-hooray-words">Todas las tareas de hoy, Cora. Tu anillo es de oro.</span></div>');
     // Her rows are all still there, each with its picture, under the banner.
     expect(done.match(/class="twl-row is-done"/g)).toHaveLength(3);
     expect(done.match(/data-task-picture="/g)?.length).toBe(3);
@@ -146,9 +146,9 @@ describe('the all-done day: a gold ring under a drawn crown, "All done!" in word
 
 describe('the shop door on her card gives the count her list\'s read carried', () => {
   test('"4 things you can get, in the shop"; the plain door when the read gave none', () => {
-    expect(list(today(HALF), 4)).toContain('<span class="twl-teaser-words"><b>4 things you can get</b><span>in the shop</span></span>');
-    expect(list(today(HALF), 1)).toContain('<b>1 thing you can get</b>');
-    expect(list(today(HALF), null)).toContain('<span class="twl-teaser-words"><b>The shop</b><span>see what you can get</span></span>');
+    expect(list(today(HALF), 4)).toContain('<span class="twl-teaser-words"><b>4 cosas que podés conseguir</b><span>en la tienda</span></span>');
+    expect(list(today(HALF), 1)).toContain('<b>1 cosa que podés conseguir</b>');
+    expect(list(today(HALF), null)).toContain('<span class="twl-teaser-words"><b>La tienda</b><span>mirá lo que podés conseguir</span></span>');
   });
 });
 
@@ -186,7 +186,7 @@ describe('the youngest\'s tiles carry a task\'s steps and a parent\'s send-back 
     expect(html).toContain('class="twl-tile"');
     expect(html).toContain('Mirala otra vez: the blocks too');
     const bare = list(today([item('y2', 'Tidy toys', 'toys', 'afternoon', false, { state: 'sent_back' })], true));
-    expect(bare).toContain('>Have another look<');
+    expect(bare).toContain('>Mirala otra vez<');
   });
 });
 
@@ -298,8 +298,8 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
         { ...third, done: true, state: 'done' as const },
       ]));
       const earnTexts = dom.container.querySelectorAll('.twl-earnword').map((e) => e.textContent);
-      expect(earnTexts).toContain('+3Koin');
-      expect(earnTexts).toContain('+4Koin');
+      expect(earnTexts).toContain('+3galeones');
+      expect(earnTexts).toContain('+4galeones');
     } finally {
       await act(async () => { root.unmount(); });
       restore();
@@ -344,7 +344,7 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
       await tapTab('La tienda');
       await tapTab('Mi lista');
       expect(reads.filter((r) => r === '/list').length).toBeGreaterThan(initialListCalls);
-      expect(dom.container.textContent).toContain('2 things you can get');
+      expect(dom.container.textContent).toContain('2 cosas que podés conseguir');
     } finally {
       await act(async () => { root.unmount(); });
       restore();

@@ -47,7 +47,7 @@ export function QuillPanelRows({
         <div className="quill-panel-row" key={assignment.id}>
           <span aria-hidden="true">{assignment.glyph}</span>
           <span>
-            {assignment.name} · The Quill · {assignment.reps_done} of{' '}
+            {assignment.name} · La Pluma · {assignment.reps_done} de{' '}
             {assignment.reps_assigned}
           </span>
         </div>
@@ -60,9 +60,9 @@ export function BreadPanelSection({ bread }: { bread: DevotionsPanelBlock | null
   if (!bread) return null;
   return (
     <section className="bread-panel" aria-label="El pan de hoy">
-      <p className="label">Today&apos;s bread · {bread.plan}</p>
+      <p className="label">El pan de hoy · {bread.plan}</p>
       <p className="bread-panel-line">{bread.display}</p>
-      <p className="bread-panel-day">day {bread.day} of {bread.of}</p>
+      <p className="bread-panel-day">día {bread.day} de {bread.of}</p>
     </section>
   );
 }
@@ -120,7 +120,7 @@ export function GroceryPanelSection({
   const needs = state?.needs ?? block?.needs ?? 0;
   return (
     <section className={className ? `panel-groceries ${className}` : 'panel-groceries'} aria-label="Compras">
-      <p className="label">Groceries · {needs} needed</p>
+      <p className="label">Compras · faltan {needs}</p>
       <div className="stack" style={{ marginTop: 20 }}>
         {state === null && !problem ? (
           <p className="meta">Mirando la lista de compras…</p>

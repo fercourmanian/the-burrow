@@ -182,23 +182,23 @@ describe('family profile privacy contracts', () => {
     expect(familySendState('me', 'me', { kind: 'loading' })).toEqual({ kind: 'none' });
     expect(familySendState('me', 'leo', { kind: 'loading' })).toEqual({
       kind: 'disabled',
-      label: 'The Owlery is opening…',
+      label: 'La Lechucería se está abriendo…',
     });
     expect(familySendState('me', 'leo', { kind: 'failed' })).toEqual({
       kind: 'disabled',
-      label: 'The Owlery could not open — try again soon',
+      label: 'La Lechucería no se pudo abrir, probá de nuevo en un rato',
     });
     expect(familySendState('me', 'leo', { kind: 'ready', mailbox: unclaimed })).toEqual({
       kind: 'send',
-      label: '✉ Send a letter',
+      label: '✉ Mandar una carta',
     });
     expect(familySendState('me', 'leo', { kind: 'ready', mailbox: home })).toEqual({
       kind: 'send',
-      label: '✉ Send a letter',
+      label: '✉ Mandar una carta',
     });
     expect(familySendState('me', 'leo', { kind: 'ready', mailbox: away })).toEqual({
       kind: 'disabled',
-      label: 'Juniper is out carrying a letter — back soon',
+      label: 'Juniper salió a llevar una carta, vuelve pronto',
     });
   });
 

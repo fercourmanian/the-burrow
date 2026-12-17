@@ -73,7 +73,7 @@ export const WALL_ROW_PICTURE = 112;
 
 /** The rows a page holds: whole rows only, a task's steps paged with it. */
 const ROWS_FIT: FitSelectors = { item: '.twl-row', label: '.twl-row-heading', group: '.twl-rows-group', part: '.twl-step' };
-const WHEN_WORD = { now: 'now', earlier: 'earlier', later: 'later' } as const;
+const WHEN_WORD = { now: 'ahora', earlier: 'antes', later: 'después' } as const;
 
 /** The part of the day as a small painting in the wall's line style: presentation only. */
 export function PartPicture({ part, size }: { part: TaskPart; size: number }) {
@@ -168,7 +168,7 @@ function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate 
         <TaskPersonMark id={person.id} name={person.name} size={236} />
         {celebrate ? <Crown /> : null}
       </div>
-      <p className="twl-count" role="status">{all ? '¡Todo listo!' : <>{done} of {total} <small>done</small></>}</p>
+      <p className="twl-count" role="status">{all ? '¡Todo listo!' : <>{done} de {total} <small>listas</small></>}</p>
       {koin ? <>
         <div className="twl-rule" />
         <p className="label twl-label">Mis galeones <em>solo míos</em></p>
@@ -494,7 +494,7 @@ export function TasksWallList({ person, today, koin, canGet, saving, onMark, onH
                 <button key={page.part} type="button" className="btn btn-quiet twl-other" data-part={page.part} onClick={() => choose(page.part)}>
                   <PartPicture part={page.part} size={56} />
                   <span className="twl-other-words"><b>{page.part === 'anytime' ? 'Cualquier momento' : TASK_PART_LABEL[page.part]}</b>
-                    <span>{page.when === 'now' ? 'now · ' : ''}{page.done === page.total ? <><i className="twl-done-mark" aria-hidden="true" />todo listo</> : `faltan ${page.total - page.done}`}</span></span>
+                    <span>{page.when === 'now' ? 'ahora ·' : ''}{page.done === page.total ? <><i className="twl-done-mark" aria-hidden="true" />todo listo</> : `faltan ${page.total - page.done}`}</span></span>
                 </button>
               ))}
             </nav>

@@ -46,7 +46,7 @@ export function KoinShopView({ shop, page, line, sheet, asking, canAsk, onAsk, o
           <span className="koin-purse-coin" data-picture="koin" aria-hidden="true"><KitPicture place="root" name="koin" on="card" size={PURSE_PX} kit={kit} /></span>
           <div>{owes ? <><span>Debés</span><b>{-shop.balance}</b><span>galeones</span></> : <><b>{shop.balance}</b><span>galeones para gastar</span></>}</div>
         </div>
-        {held ? <p className="koin-held">{held} apartados, esperando</p> : null}
+        {held ? <p className="koin-held">{held} {held === 1 ? 'apartado' : 'apartados'}, esperando</p> : null}
         <h3 className="label koin-waiting-label">Esperando <em>hasta {shop.most_waiting} a la vez</em></h3>
         {shop.waiting.length ? (
           <ul className="koin-rows">
@@ -84,7 +84,7 @@ export function KoinShopView({ shop, page, line, sheet, asking, canAsk, onAsk, o
         {pages > 1 ? (
           <nav className="koin-pages" aria-label="Páginas de la tienda">
             <button type="button" className="btn btn-quiet" disabled={shown === 0} onClick={() => onPage(shown - 1)}>Página anterior</button>
-            <span>Página {shown + 1} of {pages}</span>
+            <span>Página {shown + 1} de {pages}</span>
             <button type="button" className="btn btn-quiet" disabled={shown >= pages - 1} onClick={() => onPage(shown + 1)}>Más cosas</button>
           </nav>
         ) : null}

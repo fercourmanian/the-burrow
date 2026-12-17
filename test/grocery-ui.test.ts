@@ -84,7 +84,7 @@ describe('Phase 7 Grocery family surface', () => {
     const html = groceryHtml(STATE);
 
     expect(html.length).toBeGreaterThan(0);
-    expect(html).toContain('THE INTAKE');
+    expect(html).toContain('LO QUE ENTRA');
     expect(html).not.toContain('THE STORES');
     expect(html).toContain('Oat milk');
     expect(html).toContain('two cartons');
@@ -122,7 +122,7 @@ describe('Phase 7 Grocery family surface', () => {
     });
 
     expect(html.length).toBeGreaterThan(0);
-    expect(html).toContain('Nothing is waiting on the list.');
+    expect(html).toContain('No hay nada esperando en la lista.');
     expect(html).not.toContain('grocery-intake-list');
     expect(html).not.toContain('THE STORES');
   });
@@ -144,10 +144,10 @@ describe('Phase 7 Grocery family surface', () => {
     );
 
     expect(loading).toContain('role="status"');
-    expect(loading).toContain('Gathering the list…');
+    expect(loading).toContain('Juntando la lista…');
     expect(failed).toContain('role="alert"');
     expect(failed).toContain('The list is out of reach.');
-    expect(failed).toContain('>Try again</button>');
+    expect(failed).toContain('>Probar de nuevo</button>');
   });
 
   test('a successful family mutation hides stale controls and remains accepted when refresh fails', () => {
@@ -180,7 +180,7 @@ describe('Phase 7 Grocery family surface', () => {
       /const accepted = await onAdd[\s\S]*?if \(accepted === false\) return;[\s\S]*?setName\(''\)/,
     );
     expect(refreshFailed).toContain('role="alert"');
-    expect(refreshFailed).toContain('>Try again</button>');
+    expect(refreshFailed).toContain('>Probar de nuevo</button>');
   });
 
   test("groceries reach home only as a Keeper's line, and only while something is on the list", async () => {

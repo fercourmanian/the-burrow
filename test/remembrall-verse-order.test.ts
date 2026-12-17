@@ -158,7 +158,7 @@ describe('ISC-69 · verse order, the screen (P8b)', () => {
       await s.press('Undo');
       expect(rows(s.html()).slice(0, 3)).toEqual(['1 Psalm 1:1', '2 Psalm 23:1', '3 John 3:16']);
       expect(textOf(s.html())).toContain('Move undone.');
-      expect(controlsOf(s.html())).not.toContain('button:Undo');
+      expect(controlsOf(s.html())).not.toContain('button:Deshacer');
 
       await s.press('Move Micah 6:8 up');
       await s.press('Move Psalm 1:1 down');

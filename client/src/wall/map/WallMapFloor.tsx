@@ -137,29 +137,33 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // ------------------------------------------------------------------ words
 
 function lampWord(state: string): string {
-  if (state === 'on') return 'lit';
-  if (state === 'off') return 'asleep';
+  if (state === 'on') return 'prendida';
+  if (state === 'off') return 'apagada';
   if (state === 'unavailable') return 'fuera de alcance';
   return state;
 }
 function switchWord(state: string): string {
+  if (state === 'on') return 'prendido';
+  if (state === 'off') return 'apagado';
   return state === 'unavailable' ? 'fuera de alcance' : state;
 }
 /** The house's own word for a speaker; only standby and off read as off (review, 2026-11-23: idle is a powered speaker). */
 function mediaWord(state: string): string | null {
   if (state === 'playing') return null;
-  if (state === 'standby' || state === 'off') return 'off';
+  if (state === 'standby' || state === 'off') return 'apagado';
   if (state === 'unavailable') return 'fuera de alcance';
+  if (state === 'idle') return 'en silencio';
+  if (state === 'paused') return 'en pausa';
   return state;
 }
 
 function markLabel(mark: FloorMark): string {
   const [device] = mark.devices as [MapDevice];
   switch (mark.kind) {
-    case 'lamp': return `${device.display_name}: ${lampWord(device.state)}. Tocá para ${device.state === 'on' ? 'off' : 'on'}`;
-    case 'switch': return `${device.display_name}: ${switchWord(device.state)}. Tocá para ${device.state === 'on' ? 'off' : 'on'}`;
+    case 'lamp': return `${device.display_name}: ${lampWord(device.state)}. Tocá para ${device.state === 'on' ? 'apagar' : 'prender'}`;
+    case 'switch': return `${device.display_name}: ${switchWord(device.state)}. Tocá para ${device.state === 'on' ? 'apagar' : 'prender'}`;
     case 'camera': return `${device.display_name}${device.state === 'unavailable' ? ': fuera de alcance' : ''}. Tocá para mirar`;
-    case 'media': return `${device.display_name}: ${mediaWord(device.state) ?? 'playing'}. Tocá para abrir lo que suena`;
+    case 'media': return `${device.display_name}: ${mediaWord(device.state) ?? 'sonando'}. Tocá para abrir lo que suena`;
   }
 }
 

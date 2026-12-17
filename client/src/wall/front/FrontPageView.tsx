@@ -177,7 +177,7 @@ function Countdown({ countdown }: { countdown: CalendarCountdown }) {
     <div className="wall-front-count" data-front-countdown={countdown.id} aria-label={`${countdown.label}: ${countdown.words}`}>
       {days >= 1 ? <b aria-hidden="true">{days}</b> : <b className="wall-front-count-today" aria-hidden="true">{countdown.words}</b>}
       <span aria-hidden="true">
-        {days >= 1 ? <>{days === 1 ? 'day' : 'days'} until</> : null}
+        {days >= 1 ? <>{days === 1 ? 'día' : 'días'} para</> : null}
         <Fitted as="b" className="wall-front-count-name" sizes={COUNT_NAME_SIZES} text={countdown.label} />
       </span>
     </div>
@@ -197,7 +197,7 @@ function StopOrHeadline({ running, headline, kit }: { running: readonly TimerFro
       <KitPicture place="mark" name="timer" on="ground" size={44} kit={kit} />
       <Fitted className="wall-front-what" sizes={STOP_SIZES} text={timer.label} lines={1} />
       <span className="wall-front-bar" aria-hidden="true"><i style={{ '--p': timer.share } as CSSProperties} /></span>
-      <span className="wall-front-left">{timer.clock}<small>faltan</small></span>
+      <span className="wall-front-left">{timer.clock}<small>restantes</small></span>
       {running.length > 1 ? <span className="wall-front-more">{`+${running.length - 1} más`}</span> : null}
     </div>
   );

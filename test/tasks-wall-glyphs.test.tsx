@@ -175,8 +175,8 @@ describe('2. the shared screens, as the wall draws them', () => {
     const html = ITEMS.map((entry) => renderToStaticMarkup(createElement(TaskRow, { item: entry, readAloud: true, actions: { onMark: NOOP, onHear: NOOP }, links: false }))).join('');
     expectDrawable('TaskRow', html);
     expect(html.match(/<span class="tasks-box" data-tick="" aria-hidden="true"><\/span>/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(html).toContain('<span class="tasks-flame" aria-hidden="true">streak</span> <b>4</b>');
-    expect(html).toContain('Have another look: once more');
+    expect(html).toContain('<span class="tasks-flame" aria-hidden="true">racha</span> <b>4</b>');
+    expect(html).toContain('Mirala otra vez: once more');
   });
 
   test('her open list, her card and the youngest\'s tiles, on a day half done and a day all done', () => {
@@ -203,7 +203,7 @@ describe('2. the shared screens, as the wall draws them', () => {
     const parent = renderToStaticMarkup(createElement(TaskParent, { payload, selectedDay: DAY, busy: false, onPick: NOOP, onDay: NOOP, onEdit: NOOP, onAdd: NOOP, onRecord: NOOP, onSendBack: NOOP, onPin: async () => {}, onRead: NOOP, wall: true }));
     expectDrawable('TaskParent', parent);
     for (const g of GIRLS) expect(parent).toContain(`<span class="tasks-person-mark" data-person="${g.id}" data-size="48" role="img" aria-label="${g.name}"><i>${g.name[0]}</i></span><span aria-hidden="true">${g.name}</span>`);
-    expect(parent).toContain('Sent back: once more');
+    expect(parent).toContain('Devuelta: once more');
     const editor = renderToStaticMarkup(createElement(TaskEditor, { person: GIRLS[2]!, people, saved: saved as never, readAloud: false, busy: false, onSave: async () => {}, onBack: NOOP, todayItems: [ITEMS[0]!], onMark: NOOP, onSendBack: NOOP, wall: true }));
     expectDrawable('TaskEditor', editor);
     expect(editor).toContain('data-size="40" role="img" aria-label="Mama"><i>M</i></span><span aria-hidden="true">Mama</span>');
@@ -213,7 +213,7 @@ describe('2. the shared screens, as the wall draws them', () => {
     const history = renderToStaticMarkup(createElement(TaskRecord, { record, person: GIRLS[2]!, people, busy: false, onPardon: NOOP, onSendBack: NOOP, onBack: NOOP }));
     expectDrawable('TaskRecord', history);
     expect(history).toContain('<span class="tasks-tick-mark" aria-hidden="true"></span>');
-    expect(history).toContain('4-day streak');
+    expect(history).toContain('4 días seguidos');
   });
 
   // The scoreboard: a running session (every house state, a call banner, a finished girl), the lock, and both endings.
@@ -252,17 +252,17 @@ describe('2. the shared screens, as the wall draws them', () => {
     // Every girl is her mark (letter in a ring) and her name, on the pips and on her card.
     for (const g of GIRLS) expect(running.match(new RegExp(`data-person="${g.id}"`, 'g'))?.length).toBeGreaterThanOrEqual(2);
     // The parents' doors read "Mommy" and "Daddy" (drawn and spoken); their ids stay mum and dad.
-    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Mommy’s PIN"><span class="tasks-person-mark" data-person="mum" data-size="56" role="img" aria-label="Mommy"><i>M</i></span><span class="zw-face-name">Mommy</span></button>');
-    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Daddy’s PIN"><span class="tasks-person-mark" data-person="dad" data-size="56" role="img" aria-label="Daddy"><i>D</i></span><span class="zw-face-name">Daddy</span></button>');
+    expect(running).toContain('<button class="zw-face" type="button" aria-label="Abrir con el PIN de Mamá"><span class="tasks-person-mark" data-person="mum" data-size="56" role="img" aria-label="Mamá"><i>M</i></span><span class="zw-face-name">Mamá</span></button>');
+    expect(running).toContain('<button class="zw-face" type="button" aria-label="Abrir con el PIN de Papá"><span class="tasks-person-mark" data-person="dad" data-size="56" role="img" aria-label="Papá"><i>P</i></span><span class="zw-face-name">Papá</span></button>');
     expect(running).not.toMatch(/>(Mum|Dad)</);
-    expect(running).toContain('<span class="zw-star" aria-hidden="true"></span>Halftime · 15 minutes left<span class="zw-star" aria-hidden="true"></span>');
+    expect(running).toContain('<span class="zw-star" aria-hidden="true"></span>Mitad de tiempo · quedan 15 minutos<span class="zw-star" aria-hidden="true"></span>');
     // The house: a drawn tick and cross beside the words; the waiting and off states keep "…" and "–", which P052 draws.
     expect(running).toContain('<svg class="i zw-house-i"');
     const [, locked] = screens[5]!;
     expect(locked).toContain('<svg class="i zw-lock-i"');
-    expect(locked).toMatch(/<button class="zbtn ground" type="button"><svg class="i"[^>]*>.*?<\/svg>Unlock<\/button>/);
+    expect(locked).toMatch(/<button class="zbtn ground" type="button"><svg class="i"[^>]*>.*?<\/svg>Desbloquear<\/button>/);
     // A parent's Done on the wall is the word and a drawn tick; the phone keeps its own.
-    expect(renderToStaticMarkup(createElement(ZoneDoneButton, { name: 'Alma', onDone: NOOP, wall: true }))).toMatch(/^<button class="zbtn quiet zone-done" type="button" aria-label="[^"]+">Done<svg class="i"/);
+    expect(renderToStaticMarkup(createElement(ZoneDoneButton, { name: 'Alma', onDone: NOOP, wall: true }))).toMatch(/^<button class="zbtn quiet zone-done" type="button" aria-label="[^"]+">Listo<svg class="i"/);
   });
 });
 

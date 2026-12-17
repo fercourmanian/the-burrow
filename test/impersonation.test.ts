@@ -794,9 +794,9 @@ describe('impersonation client', () => {
 
     expect(html.length, 'banner render corpus is non-empty').toBeGreaterThan(0);
     expect(html).toContain('role="status"');
-    expect(html).toContain('You&#x27;re seeing the Burrow as');
+    expect(html).toContain('Estás viendo la Madriguera como');
     expect(html).toContain('<b>Nora</b>');
-    expect(html).toContain('Back to yourself');
+    expect(html).toContain('Volver a ser vos');
     expect(html).toMatch(/<button[^>]*type="button"/);
     expect(html).toContain('min-height:44px');
   });

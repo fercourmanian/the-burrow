@@ -44,7 +44,7 @@ export function PeopleRow({ people, chosen, onChoose }: PeopleRowProps) {
         className={`wall-ppl-btn${on ? ' is-on' : ''}`}
         data-wall-person={id ?? 'all'}
         aria-pressed={on}
-        aria-label={id === null ? `Everyone${on ? ', a la vista' : ''}` : `La semana de ${name}${on ? ', showing' : ''}`}
+        aria-label={id === null ? `Todos${on ? ', a la vista' : ''}` : `La semana de ${name}${on ? ', a la vista' : ''}`}
         onClick={() => onChoose(chooseFace(chosen, id))}
       >
         <span className="wall-ppl-face">{ring}{on ? <Tick /> : null}</span>

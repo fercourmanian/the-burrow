@@ -237,7 +237,7 @@ export function WallAddEvent({ onDone }: WallAddEventProps) {
       </header>
       {step ? (
         <ol className="wall-add-steps" aria-label="Pasos">
-          {STEPS.map((each) => <li key={each} data-state={stepState(each, step)}><b>{STEP_NAMES[each]}</b> {stepState(each, step)}</li>)}
+          {STEPS.map((each) => <li key={each} data-state={stepState(each, step)}><b>{STEP_NAMES[each]}</b> {({ done: 'listo', now: 'ahora', next: 'después' } as const)[stepState(each, step)]}</li>)}
           {stop ? <li className="wall-add-stop" role="status">{stop}</li> : null}
         </ol>
       ) : null}
@@ -300,7 +300,7 @@ function AddedList({ events, note, onPick, onBack }: { events: WallEvent[] | nul
       ))}
       <div className="wall-add-list-foot">
         <button type="button" className="wall-add-btn" onClick={onBack}>Volver a agregar</button>
-        {all.length > LIST_PAGE ? <p className="wall-add-note">{from + 1} to {from + shown.length} of {all.length}</p> : null}
+        {all.length > LIST_PAGE ? <p className="wall-add-note">{from + 1} a {from + shown.length} de {all.length}</p> : null}
         {from > 0 ? <button type="button" className="wall-add-btn" onClick={() => setFrom(from - LIST_PAGE)}>Anteriores</button> : null}
         {from + LIST_PAGE < all.length ? <button type="button" className="wall-add-btn" onClick={() => setFrom(from + LIST_PAGE)}>Siguientes</button> : null}
       </div>

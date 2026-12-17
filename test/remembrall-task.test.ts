@@ -52,7 +52,7 @@ describe('ISC-72 · every girl who studies a deck on her own account has a task 
       const mine = (body.items as TaskItem[]).filter((i) => i.id === REMEMBRALL_HABIT_ID);
       expect(mine.length, who).toBeLessThanOrEqual(1);
       if (mine.length) {
-        expect(mine[0]).toMatchObject({ name: 'Remembrall', habit: true, part: 'anytime', done: false, href: '/remembrall' });
+        expect(mine[0]).toMatchObject({ name: 'Recordadora', habit: true, part: 'anytime', done: false, href: '/remembrall' });
         holders.push(who);
       }
     }
@@ -106,7 +106,7 @@ describe('ISC-75 · the task is on her kitchen wall list with her other tasks', 
     const board = await h.json('Maya', '/api/panel/m/tasks/today');
     const items = board.body.lists.find((p: any) => p.id === MAYA).items as any[];
     // Beside her other tasks (the house's seeded ones and the one just written).
-    expect(items.filter((i) => ['Feed the cat', 'Remembrall'].includes(i.name)).map((i) => i.name).sort()).toEqual(['Feed the cat', 'Remembrall']);
+    expect(items.filter((i) => ['Feed the cat', 'Recordadora'].includes(i.name)).map((i) => i.name).sort()).toEqual(['Feed the cat', 'Recordadora']);
     expect(items.length).toBeGreaterThan(3);
     expect(items.find((i) => i.id === REMEMBRALL_HABIT_ID)).toMatchObject({ done: false, habit: true, flame: false });
     // Her PIN-opened list at the wall carries it too, and the parents' family lists show it among her habits.
@@ -116,7 +116,7 @@ describe('ISC-75 · the task is on her kitchen wall list with her other tasks', 
     expect(list.body.items.some((i: any) => i.id === REMEMBRALL_HABIT_ID)).toBe(true);
     const family = await h.json('Sam', '/api/m/tasks/family');
     const habits = family.body.lists.find((p: any) => p.id === MAYA).habits as any[];
-    expect(habits.find((x) => x.id === REMEMBRALL_HABIT_ID)).toMatchObject({ name: 'Remembrall', streak: 0, href: '/remembrall' });
+    expect(habits.find((x) => x.id === REMEMBRALL_HABIT_ID)).toMatchObject({ name: 'Recordadora', streak: 0, href: '/remembrall' });
   });
 });
 
@@ -142,7 +142,7 @@ describe('ISC-76 · the streak counts her consecutive days done, shown like her 
     const streakOf = (row: TaskItem) => /<span class="tasks-streak"[^>]*>.*?<\/span><\/span>/.exec(
       renderToStaticMarkup(createElement(TaskRow, { item: row, readAloud: false, actions: { onMark: noop, onHear: noop } })),
     )?.[0];
-    expect(streakOf(item)).toBe('<span class="tasks-streak" aria-label="4 day streak">🔥 <b>4</b><span>days</span></span>');
+    expect(streakOf(item)).toBe('<span class="tasks-streak" aria-label="4 días seguidos">🔥 <b>4</b><span>días</span></span>');
     expect(streakOf(item)).toBe(streakOf(written));
   });
 });
@@ -156,16 +156,16 @@ describe('ISC-77 · tapping the task opens the Remembrall', () => {
     const today: TasksToday = { day: item.day, current_part: 'morning', user_id: MAYA, read_aloud: false, items: [item] };
     const html = renderToStaticMarkup(createElement(TasksListView, { today, actions: { onMark: noop, onHear: noop } }));
     // Up next: one link to the Remembrall, never a Done button that would tick it.
-    expect(html).toContain('<a class="btn tasks-main" href="/remembrall">Open the Remembrall</a>');
+    expect(html).toContain('<a class="btn tasks-main" href="/remembrall">Abrir Recordadora</a>');
     expect(html).not.toContain('Done ✓');
     const row = renderToStaticMarkup(createElement(TaskRow, { item, readAloud: true, actions: { onMark: noop, onHear: noop } }));
     expect(row).toContain('href="/remembrall"');
-    expect(row).toContain('aria-label="Open Remembrall · not done yet · ticks itself"');
+    expect(row).toContain('aria-label="Abrir Recordadora · todavía no · se marca sola"');
     expect(row).not.toContain('<button');
     // At the kitchen wall the box shows the state in words and leads nowhere.
     const wall = renderToStaticMarkup(createElement(TaskRow, { item: { ...item, done: true }, readAloud: false, actions: { onMark: noop, onHear: noop }, links: false }));
     expect(wall).not.toContain('href=');
-    expect(wall).toContain('aria-label="Remembrall · done · ticks itself"');
+    expect(wall).toContain('aria-label="Recordadora · lista · se marca sola"');
   });
 });
 

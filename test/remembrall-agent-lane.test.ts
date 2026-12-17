@@ -106,7 +106,7 @@ describe('the agent acts as its person, and is recorded as itself', () => {
     const next = (await h.call(herAgent, 'GET', '/study/decks/catechism/next')).body;
     expect(next.card.buttons.map((b: any) => b.label)).toEqual(['Again', 'Hard', 'Good', 'Easy']);
     for (const b of next.card.buttons) expect(typeof b.time).toBe('string');
-    expect(next.more.map((m: any) => m.label)).toEqual(['Bury Card', 'Suspend Card', 'Reset Card', 'Set Due Date']);
+    expect(next.more.map((m: any) => m.label)).toEqual(['Dejar para mañana', 'Pausar tarjeta', 'Empezar de cero', 'Elegir fecha']);
     const cardId = next.card.id;
     const before = getCardState(h.db, cardId, MAYA);
 

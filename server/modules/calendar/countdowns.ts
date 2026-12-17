@@ -66,9 +66,9 @@ export const NAME_MAX = 40;
 
 /** The time left in words (ISC-37). */
 export function countdownWords(daysLeft: number): string {
-  if (daysLeft <= 0) return 'Today!';
-  if (daysLeft === 1) return 'Tomorrow';
-  return `${daysLeft} days`;
+  if (daysLeft <= 0) return '¡Hoy!';
+  if (daysLeft === 1) return 'Mañana';
+  return `${daysLeft} días`;
 }
 
 /** Whole house days from `today` to `date`, both YYYY-MM-DD: 0 is today (ISC-39). */
@@ -85,13 +85,13 @@ const fold = (text: string) => text.normalize('NFC').toLocaleLowerCase('en-US');
 const squash = (text: string) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 
 /** "birthday", "birthdays", "bday", "b-day" or "b day", as a whole word in any case (ISC-34). */
-const BIRTHDAY_WORD = /(?<![\p{L}\p{M}\p{N}])(?:birthdays?|b-?days?|b days?)(?![\p{L}\p{M}\p{N}])/iu;
+const BIRTHDAY_WORD = /(?<![\p{L}\p{M}\p{N}])(?:birthdays?|b-?days?|b days?|cumpleaños|cumple|cumples)(?![\p{L}\p{M}\p{N}])/iu;
 
 export function isBirthdayTitle(title: string): boolean {
   return BIRTHDAY_WORD.test(title);
 }
 
-const birthdayOf = (name: string) => `${name}'s birthday`;
+const birthdayOf = (name: string) => `Cumpleaños de ${name}`;
 
 const NUMBER_WORDS = [
   'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
@@ -116,7 +116,7 @@ const AGE_TOKEN = new RegExp(
  */
 export function withoutAge(title: string): string {
   const out = squash(title.replace(AGE_TOKEN, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+([,.!?:;'’])/g, '$1'));
-  return out.replace(/^[\s,.:;!?-]+|[\s,:;-]+$/g, '') || 'A birthday';
+  return out.replace(/^[\s,.:;!?-]+|[\s,:;-]+$/g, '') || 'Un cumpleaños';
 }
 
 /** No emoji on the wall: the Pi has no font to draw one. */
@@ -207,7 +207,7 @@ function autoItems(db: DB, today: string, people: readonly Member[]): Item[] {
     out.push({ id, label, date, source, person, added_by: null, via: null, event: null });
   };
   const christmas = nextYearly(today, '12-25');
-  auto('christmas', christmasId(christmas), 'Christmas', christmas, null);
+  auto('christmas', christmasId(christmas), 'Navidad', christmas, null);
   for (const member of people) {
     if (!member.birthday || !isDay(member.birthday)) continue;
     const date = nextYearly(today, member.birthday.slice(5));
@@ -498,7 +498,7 @@ function voicePlan(db: DB, name: string, day: unknown, at: number): { write: Wha
   const partialEvent = upcoming.find(({ event }) => means(name, event.title));
   if (partialEvent) return { write: { event: partialEvent.event.id, day: partialEvent.first } };
 
-  if (plain(name) === 'christmas' || plain(name) === 'christmas day') return { write: { name: 'Christmas', day: nextYearly(today, '12-25') } };
+  if (plain(name) === 'christmas' || plain(name) === 'christmas day') return { write: { name: 'Navidad', day: nextYearly(today, '12-25') } };
   throw new HttpError(404, `I couldn't find ${name} on the calendar. Say the day too, or add it on a phone.`, 'not_found');
 }
 

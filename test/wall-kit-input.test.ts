@@ -113,7 +113,7 @@ describe('the keyboard\'s keys, as drawn', () => {
 
   test('Shift on is the word ON, a pressed key and capitals; off is the word shift', () => {
     const on = keyboard('', { shift: true });
-    expect(on).toMatch(/class="wall-kit-key is-word is-wide is-on" data-key="shift" aria-pressed="true"[^>]*>.*?<span>ON<\/span>/);
+    expect(on).toMatch(/class="wall-kit-key is-word is-wide is-on" data-key="shift" aria-pressed="true"[^>]*>.*?<span>SÍ<\/span>/);
     expect(on).toContain('data-key="q">Q</button>');
     const off = keyboard('Piano', { shift: false });
     expect(off).toMatch(/data-key="shift" aria-pressed="false"[^>]*>.*?<span>shift<\/span>/);
@@ -130,7 +130,7 @@ describe('the keyboard\'s keys, as drawn', () => {
 
   test('a full title disables every key that adds and says "full" on the space bar', () => {
     const html = keyboard('x'.repeat(TYPE_MAX));
-    expect(html).toContain(`full · ${TYPE_MAX} letters`);
+    expect(html).toContain(`lleno · ${TYPE_MAX} letras`);
     expect(html).toMatch(/data-key="q"[^>]*disabled=""/);
     expect(html).not.toMatch(/data-key="delete"[^>]*disabled=""/);
   });
@@ -171,7 +171,7 @@ describe('the number pad, as drawn', () => {
   test('a PIN shows its dots filled and open, and the count in words; twelve keys in the mockup\'s order', () => {
     const html = pad('12', PIN);
     expect(html).toContain('<h2 class="wall-kit-pad-head">Cora, your PIN</h2>');
-    expect(html).toContain('aria-label="2 of 4 digits"');
+    expect(html).toContain('aria-label="2 de 4 números"');
     expect(count(html, /<i class="is-on"><\/i>/g)).toBe(2);
     expect(count(html, /<i><\/i>/g)).toBe(2);
     expect([...html.matchAll(/data-key="([^"]*)"/g)].map((m) => m[1])).toEqual([...'123456789', 'clear', '0', 'back']);
@@ -182,7 +182,7 @@ describe('the number pad, as drawn', () => {
   test('a number shows its digits and its unit; a refusal\'s words take the note\'s place', () => {
     const html = pad('19', MINUTES, { unit: 'minutes', refused: 'over' });
     expect(html).toContain('<b>19</b><span>minutes</span>');
-    expect(html).toContain('The most is 180.');
+    expect(html).toContain('El máximo es 180.');
     expect(html).not.toContain('After 5 wrong PINs');
     expect(pad('', MINUTES)).toContain('<b>0</b>');
   });
@@ -202,11 +202,11 @@ describe('the day picker shows two weeks from this one (ISC-61, ISC-119)', () =>
     expect(page.tiles.map((tile) => tile.day)[0]).toBe('2026-11-22');
     expect(page.tiles).toHaveLength(14);
     expect(page.tiles.slice(0, 3).map((tile) => tile.shut)).toEqual(['past', 'past', 'past']);
-    expect(page.tiles[3]).toMatchObject({ day: '2026-11-25', top: 'HOY', shut: null, words: 'Hoy, Miércoles 25 de noviembre' });
-    expect(page.tiles[4]).toMatchObject({ top: 'TOMORROW', words: 'Tomorrow, Thursday 26 November' });
+    expect(page.tiles[3]).toMatchObject({ day: '2026-11-25', top: 'HOY', shut: null, words: 'Hoy, miércoles 25 de noviembre' });
+    expect(page.tiles[4]).toMatchObject({ top: 'MAÑANA', words: 'Mañana, jueves 26 de noviembre' });
     expect(page.tiles[0]!.top).toBe('NOV');
-    expect(page.tiles[9]).toMatchObject({ day: '2026-12-01', top: 'DEC' });
-    expect(page.range).toBe('22 November to 5 December');
+    expect(page.tiles[9]).toMatchObject({ day: '2026-12-01', top: 'DIC' });
+    expect(page.range).toBe('22 de noviembre al 5 de diciembre');
     expect([page.earlier, page.later]).toEqual([false, true]);
   });
 
@@ -243,7 +243,7 @@ describe('the day picker, as drawn', () => {
   test('the picked day says PICKED with a tick and is pressed; no other tile is', () => {
     const html = days({ value: '2026-11-28' });
     expect(count(html, /aria-pressed="true"/g)).toBe(1);
-    expect(html).toMatch(/class="wall-kit-day is-picked" data-day="2026-11-28" aria-pressed="true" aria-label="Saturday 28 November, picked"><i class="wall-kit-picked"><svg[^>]*>.*?<\/svg>PICKED<\/i>/);
+    expect(html).toMatch(/class="wall-kit-day is-picked" data-day="2026-11-28" aria-pressed="true" aria-label="Sábado 28 de noviembre, elegido"><i class="wall-kit-picked"><svg[^>]*>.*?<\/svg>ELEGIDO<\/i>/);
   });
 
   test('a day gone by is shut and says "past"; what the holder says about a day shows on its tile', () => {
@@ -256,7 +256,7 @@ describe('the day picker, as drawn', () => {
 
   test('Today is pressed while today is chosen; Earlier shows only past the first page, Later only before the last', () => {
     const today = days({ value: '2026-11-25' });
-    expect(today).toMatch(/aria-pressed="true"><span>Today<\/span>/);
+    expect(today).toMatch(/aria-pressed="true"><span>Hoy<\/span>/);
     expect(today).not.toContain('Dos semanas antes');
     expect(today).toContain('Dos semanas después');
     const second = days({ page: 1, last: '2026-12-10' });
@@ -284,7 +284,7 @@ describe('the time picker holds a start, a length or all day (ISC-61, ISC-119)',
     expect(timeWords({ allDay: false, start: 10 * 60 + 30, length: 90 })).toBe('10:30 – 12:00');
     expect(timeWords({ allDay: false, start: 23 * 60 + 30, length: 60 })).toBe('23:30 – 00:30 del día siguiente');
     expect(timeWords({ ...DEFAULT_TIME, allDay: true })).toBe('todo el día');
-    expect([30, 60, 90, 120, 180, 135].map(lengthWords)).toEqual(['30 min', '1 hour', '1½ hours', '2 hours', '3 hours', '2 hours 15 min']);
+    expect([30, 60, 90, 120, 180, 135].map(lengthWords)).toEqual(['30 min', '1 hora', '1½ horas', '2 horas', '3 horas', '2 horas 15 min']);
   });
 
   test('the hands point at the time and the hours sit round the face, twelve at the top', () => {
@@ -305,15 +305,15 @@ describe('the time picker, as drawn', () => {
     expect(html).toMatch(/class="wall-kit-hour is-on"[^>]*data-hour="6" aria-pressed="true"/);
     expect(count(html, /data-hour="\d+" aria-pressed="true"/g)).toBe(1);
     expect(html).toMatch(/data-minute="30" aria-pressed="true"><svg[^>]*>.*?<\/svg><span>:30<\/span>/);
-    expect(html).toMatch(/data-half="PM" aria-pressed="true"><svg[^>]*>.*?<\/svg><span>PM<small>afternoon, evening<\/small>/);
-    expect(html).toMatch(/data-length="60" aria-pressed="true"><svg[^>]*>.*?<\/svg><span>1 hour<\/span>/);
-    expect(html).toContain('6:30 – 7:30 PM · 1 hour');
+    expect(html).toMatch(/data-half="PM" aria-pressed="true"><svg[^>]*>.*?<\/svg><span>Tarde<small>tarde y noche<\/small>/);
+    expect(html).toMatch(/data-length="60" aria-pressed="true"><svg[^>]*>.*?<\/svg><span>1 hora<\/span>/);
+    expect(html).toContain('18:30 – 19:30 · 1 hora');
     expect(html).toContain('style="rotate:195deg"');
   });
 
   test('all day sets the clock aside: its controls are off and it says so in words', () => {
     const html = time({ ...DEFAULT_TIME, allDay: true });
-    expect(html).toContain('All day: the clock is not needed.');
+    expect(html).toContain('Todo el día: no hace falta el reloj.');
     expect(count(html, /class="wall-kit-hour[^"]*"[^>]*disabled=""/g)).toBe(12);
     expect(html).toMatch(/class="wall-kit-all-day is-on" aria-pressed="true"/);
     expect(html).not.toMatch(/class="wall-kit-all-day[^"]*"[^>]*disabled/);
@@ -323,14 +323,14 @@ describe('the time picker, as drawn', () => {
     const html = time(DEFAULT_TIME, { lengths: [], allDay: false });
     expect(html).not.toContain('Cuánto tiempo');
     expect(html).not.toContain('wall-kit-all-day');
-    expect(html).toContain('Starts 6:30 PM');
+    expect(html).toContain('Empieza a las 18:30');
   });
 
   test('ISC-5: allDay={false} never disables clock controls even if value.allDay is true, and invalid start marks nothing pressed', () => {
     const enabled = time({ ...DEFAULT_TIME, allDay: true }, { allDay: false });
     expect(enabled).not.toContain('disabled=""');
     expect(enabled).not.toContain('is-all-day');
-    expect(enabled).toContain('6:30 – 7:30 PM · 1 hour');
+    expect(enabled).toContain('18:30 – 19:30 · 1 hora');
     const invalid = time({ allDay: false, start: Number.NaN, length: 60 });
     expect(count(invalid, /data-hour="\d+" aria-pressed="true"/g)).toBe(0);
     expect(count(invalid, /data-minute="\d+" aria-pressed="true"/g)).toBe(0);
@@ -364,7 +364,7 @@ describe('the kit keeps the wall\'s rules', () => {
       ['hour', px('.wall-kit-hour', 'width'), px('.wall-kit-hour', 'height')],
       ['length', px('.wall-kit-chip', 'min-width'), px('.wall-kit-chip', 'height')],
       ['quarter hour', 236, px('.wall-kit-chip.is-big', 'height')],
-      ['all day', 562, px('.wall-kit-all-day', 'height')],
+      ['todo el día', 562, px('.wall-kit-all-day', 'height')],
     ];
     for (const [name, width, height] of sizes) {
       expect(width, `${name} width`).toBeGreaterThanOrEqual(64);

@@ -300,8 +300,8 @@ describe('now: a line at the current time on today\'s column (ISC-22)', () => {
 describe('today: today\'s column says TODAY (ISC-23)', () => {
   test('today: the word TODAY, not its ring alone', () => {
     const html = withFaces(createElement(WallWeek, { panel: { today: '', blocks: {} } as unknown as WallPanel, now: NOW, visible: true }));
-    expect(html.match(/>TODAY</g)).toHaveLength(1);
-    expect(html).toMatch(/data-week-head="2026-11-24"[^>]*aria-label="TUE 24, today/);
+    expect(html.match(/>HOY</g)).toHaveLength(1);
+    expect(html).toMatch(/data-week-head="2026-11-24"[^>]*aria-label="MAR 24, hoy/);
     expect(model([]).days.filter((d) => d.today).map((d) => d.day)).toEqual(['2026-11-24']);
   });
 });
@@ -359,8 +359,8 @@ describe('moving: the week before, the week after, back to this week (ISC-26)', 
     setSystemTime(new Date(NOW));
     try {
       const nav = withFaces(createElement(WallWeekNav));
-      expect(nav).toMatch(/data-week-move="-1" aria-label="The week before: Nov 15"/);
-      expect(nav).toMatch(/data-week-move="1" aria-label="The week after: Nov 29"/);
+      expect(nav).toMatch(/data-week-move="-1" aria-label="La semana anterior: 15 nov"/);
+      expect(nav).toMatch(/data-week-move="1" aria-label="La semana siguiente: 29 nov"/);
       expect(nav).toContain('data-week-title=""');
     } finally {
       setSystemTime();
@@ -408,7 +408,7 @@ describe('cannot tell: a failed or stale read says so in words (ISC-28)', () => 
   test('cannot tell: no answer and a failed read is said over the week, never an empty week', () => {
     const m = model([], { data: null, failed: true });
     expect(m.cover?.title).toBe('No se pudo leer el calendario de la familia');
-    expect(m.cover?.body).toContain('An empty week here does not mean a free one');
+    expect(m.cover?.body).toContain('Una semana vacía acá no quiere decir que esté libre');
     expect(m.corner).toEqual({ warn: true, lines: ['sin leer', 'yet'] });
   });
 
@@ -417,7 +417,7 @@ describe('cannot tell: a failed or stale read says so in words (ISC-28)', () => 
     expect(held.cover).toBeNull();
     expect(held.corner.warn).toBe(true);
     expect(held.corner.lines[0]).toBe('sin leer');
-    expect(held.corner.lines[1]).toMatch(/^since 14:31$/);
+    expect(held.corner.lines[1]).toMatch(/^desde las 14:31$/);
     const empty = model([], { failed: true });
     expect(empty.cover?.title).toBe('No se pudo leer el calendario de la familia');
     expect(empty.cover?.since).toBe('14:31');
@@ -455,7 +455,7 @@ describe('sheet: an event opened large, closed in one tap (ISC-29)', () => {
     const m = model([event]);
     const html = withFaces(createElement(WeekEventSheet, { model: m, data: week([event]), id: event.id, day: '2026-11-25', now: NOW, people: PEOPLE, weather: undefined, dinner: [{ day: '2026-11-25', dish: 'Pancakes' }], onClose: () => {} }));
     expect(html).toContain(`<h2>Fern&#x27;s checkup with Papa</h2>`);
-    expect(html).toContain('Tomorrow, 15:30 to 16:30');
+    expect(html).toContain('Mañana, 15:30 a 16:30');
     expect(html).toContain('1 hora');
     expect(html).toContain('Dr. Lane&#x27;s office, Elm Street');
     expect(html).toContain('<span>Papa</span>');
@@ -471,8 +471,8 @@ describe('sheet: an event opened large, closed in one tap (ISC-29)', () => {
     expect(size('.wall-week-sfoot .wall-day-dinner')).toBeGreaterThanOrEqual(32);
     // Closing is one tap: the CLOSE button, or anywhere beside the card.
     const page = source('client/src/wall/views/week/WallWeek.tsx');
-    expect(page).toContain('data-week-scrim="" data-no-press="" aria-label="Close this event" tabIndex={-1} onClick={onClose}');
-    expect(page).toContain('data-week-close="" aria-label="Close this event" autoFocus onClick={onClose}');
+    expect(page).toContain('data-week-scrim="" data-no-press="" aria-label="Cerrar este evento" tabIndex={-1} onClick={onClose}');
+    expect(page).toContain('data-week-close="" aria-label="Cerrar este evento" autoFocus onClick={onClose}');
   });
 
   test('a long place stops at two lines, so the people and the foot under it stay on the card (#21)', () => {
@@ -601,7 +601,7 @@ describe('the lane is on, and its page is the wall\'s own', () => {
     expect(m.earlier[0]?.first.event.id).toBe('family:dst-1');
     expect(m.earlier[0]!.first.end).toBeGreaterThan(m.earlier[0]!.first.start);
     expect(eventFacts(dstEvent, '2026-11-01', '2026-11-01', ZONE, 'Papa')).toMatchObject({
-      when: 'Today, 01:45 to 01:15',
+      when: 'Hoy, 01:45 a 01:15',
       length: '30 minutos',
     });
   });
@@ -635,7 +635,7 @@ describe('the lane is on, and its page is the wall\'s own', () => {
     const m = buildWeek({ from: '2026-11-22', data: straddle, now: NOW, failed: false, person: null, people: PEOPLE });
     const unkeptCard = weekDayCard('2026-11-23', m, straddle, NOW, null, PEOPLE);
     expect(unkeptCard.sub).toBe('No se guarda en la pared');
-    expect(unkeptCard.none).toContain('25 November to 23 January');
+    expect(unkeptCard.none).toContain('del 25 de noviembre al 23 de enero');
 
     // Moved open event inside refreshed week updates header, weather and dinner to its new day.
     const beforeEv: CalendarEvent = { ...timed('2026-11-24', '14:00', '15:00', 'Piano moved'), id: 'family:move-1' };
@@ -650,10 +650,10 @@ describe('the lane is on, and its page is the wall\'s own', () => {
       dinner: [{ day: '2026-11-24', dish: 'Tuesday stew' }, { day: '2026-11-26', dish: 'Thursday roast' }],
       onClose: () => {},
     }));
-    expect(sheetHtml).toContain('Thursday 26 November');
+    expect(sheetHtml).toContain('Jueves 26 de noviembre');
     expect(sheetHtml).toContain('Thursday roast');
     expect(sheetHtml).not.toContain('Tuesday stew');
-    expect(sheetHtml).toContain('high 65°');
+    expect(sheetHtml).toContain('máxima 65°');
 
     // Mount WallWeek with straddle week data to verify continuation range badge and unkept aria-label + bandMore chip.
     const dom = installTinyDom();
@@ -670,10 +670,10 @@ describe('the lane is on, and its page is the wall\'s own', () => {
       });
       await act(async () => { await Promise.resolve(); await Promise.resolve(); });
       const longBar = dom.container.querySelector(`[data-week-bar-event="${longEvent.id}"]`)!;
-      expect(longBar.textContent).toContain('18–27 Nov');
+      expect(longBar.textContent).toContain('18–27 nov');
       const shortBar = dom.container.querySelector(`[data-week-bar-event="${shortMulti.id}"]`)!;
       expect(shortBar.textContent).not.toContain('Fri–Tue');
-      expect(dom.container.querySelector('[data-week-band-more="2026-11-25"]')?.textContent).toBe('+2 more');
+      expect(dom.container.querySelector('[data-week-band-more="2026-11-25"]')?.textContent).toBe('+2 más');
       expect(dom.container.querySelector('[data-week-head="2026-11-22"]')?.getAttribute('aria-label')).toContain('no se guarda en la pared');
       await act(async () => { root.unmount(); });
     } finally {

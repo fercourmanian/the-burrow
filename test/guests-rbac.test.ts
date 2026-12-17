@@ -36,7 +36,7 @@ const EVERYDAY_SEASON = { name: 'base', theme: 'base' };
 const BRANDING = {
   houseName: 'La Madriguera',
   dailyTitle: 'El Diario de la Madriguera',
-  coinName: 'Burrow Koin',
+  coinName: 'Galeones',
 };
 
 const MEMBER_WIDGETS = {
@@ -61,7 +61,7 @@ const MEMBER_WIDGETS = {
       label: 'Daddy',
       until: null,
       until_label: null,
-      text: 'Not sure about Daddy — not connected',
+      text: 'No sabemos de Daddy: no está conectado',
     },
     synced_at: null,
     stale: true,

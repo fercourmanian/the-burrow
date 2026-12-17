@@ -275,7 +275,7 @@ function Spells({ spells, busy, leaving, onCast }: { spells: readonly MapSpell[]
       })}
       {pages > 1 ? (
         <button type="button" className="wall-map-spell-page wall-map-late" style={at(1.75)} onClick={() => setPage((shown + 1) % pages)}>
-          Hechizos {shown + 1} of {pages} · pasá la página
+          Hechizos {shown + 1} de {pages} · pasá la página
         </button>
       ) : null}
     </section>
@@ -572,7 +572,7 @@ export function WallMap(props: WallMapProps) {
                 <h3 key={shownFloor} className="wall-map-side-head" data-wall-map-floor-head={shownFloor}
                   aria-label={`${floorName(shownFloor)} · ${lit} ${lit === 1 ? 'candle' : 'candles'} encendidas`}>
                   <span><Written text={floorName(shownFloor)} start={.05} step={.02} /></span>
-                  <em>{lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
+                  <em>{lit} {lit === 1 ? 'vela prendida' : 'velas prendidas'}</em>
                 </h3>
                 <FloorSwitch shown={shownFloor} onPick={pickFloor} />
                 <button type="button" className="wall-map-side-replay" data-wall-map-side-replay="" onClick={() => { fold.redraw(); onReplay(); }}>
@@ -605,7 +605,7 @@ export function WallMap(props: WallMapProps) {
               <div className="wall-map-crease" aria-hidden="true" />
               <h3 className="wall-map-fhead" data-wall-map-floor-head={floor}>
                 <span><Written text={floor === 1 ? WALL_MAP_WORDS.floor1 : WALL_MAP_WORDS.floor2} start={.9} step={.03} /></span>
-                <em className="wall-map-late" style={at(1.75)}> · {lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
+                <em className="wall-map-late" style={at(1.75)}> · {lit} {lit === 1 ? 'vela prendida' : 'velas prendidas'}</em>
               </h3>
               <div className="wall-map-floor-box" style={{ left: FLOOR_LEFT, top: FLOOR_TOP, width: WALL_MAP_FLOOR_BOX.width, height: WALL_MAP_FLOOR_BOX.height }}>
                 <WallMapFloor

@@ -50,7 +50,7 @@ export function MusicSheet({
   const join = nowPlaying ? reachable.filter((id) => !nowPlaying.members.includes(id)) : [];
   return (
     <div className="wall-music-sheet" data-music="sheet" role="dialog" aria-modal="true" aria-label="Ambientes con música">
-      <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Close music" onClick={onClose} />
+      <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Cerrar la música" onClick={onClose} />
       <div className="wall-music-sheet-card" onPointerDown={() => setTouched((n) => n + 1)}>
         <div className="wall-music-sheet-head">
           <span className="wall-music-sheet-title">Música</span>
@@ -58,7 +58,7 @@ export function MusicSheet({
         </div>
         <div className="wall-music-sheet-body">
           <div className="wall-music-col" aria-label="Ambientes">
-            <h3 className="wall-music-col-head">Rooms <em>{reachable.length ? `${reachable.length} elegidos` : 'ninguno elegido · las listas suenan en la cocina'}</em></h3>
+            <h3 className="wall-music-col-head">Ambientes <em>{reachable.length ? `${reachable.length} elegidos` : 'ninguno elegido · las listas suenan en la cocina'}</em></h3>
             <ul className="wall-music-rooms">
               {state.rooms.map((room) => {
                 const picked = chosen.includes(room.id) && room.playable;
@@ -104,7 +104,7 @@ export function MusicSheet({
             ) : null}
           </div>
           <div className="wall-music-col" aria-label="Música con corazón">
-            <h3 className="wall-music-col-head">Hearted music <em>{pages > 1 ? `${shownPage + 1} de ${pages}` : ''}</em></h3>
+            <h3 className="wall-music-col-head">Música favorita <em>{pages > 1 ? `${shownPage + 1} de ${pages}` : ''}</em></h3>
             {lists.length ? (
               <ul className="wall-music-lists">
                 {lists.map((list) => (
@@ -140,7 +140,7 @@ export function MusicAsk({ question }: { question: WallMusicQuestion }) {
   }, [question]);
   return (
     <div className="wall-music-sheet wall-music-ask" data-music="ask" role="alertdialog" aria-modal="true" aria-label="¿Cambiar la música?">
-      <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Keep the music" onClick={question.keep} />
+      <button type="button" className="wall-music-backdrop" data-no-press="" aria-label="Dejar la música" onClick={question.keep} />
       <div className="wall-music-ask-card">
         <p>{question.words}</p>
         <div className="wall-music-ask-buttons">

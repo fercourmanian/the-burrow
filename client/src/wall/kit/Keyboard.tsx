@@ -87,7 +87,7 @@ export function KeyboardView({ value, shift, layer, max, label, onPress }: Keybo
       {bottom!.map((mark) => char(mark))}
       <button type="button" className="wall-kit-key is-word is-wide" data-key="delete" aria-label="Borrar la última letra" onClick={() => onPress({ kind: 'delete' })}>
         <KitIcon name="delete" />
-        <span>delete</span>
+        <span>borrar</span>
       </button>
       <button type="button" className="wall-kit-key is-word is-wide" data-key="layer" aria-label={layer === 'letters' ? 'Números y signos' : 'Letras'} onClick={() => onPress({ kind: 'layer' })}>
         {layer === 'letters' ? '123' : 'ABC'}

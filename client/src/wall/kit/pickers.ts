@@ -88,7 +88,7 @@ export function dayPage(today: string, page: number, last?: string): DayPage {
     const ahead = daysBetween(today, day);
     const top = ahead === 0 ? 'HOY' : ahead === 1 ? 'MAÑANA' : date === 1 || index === 0 ? MONTHS[noon(day).getUTCMonth()]!.slice(0, 3).toUpperCase() : '';
     const shut: DayShut = ahead < 0 ? 'past' : last && day > last ? 'too far' : null;
-    return { day, date, top, shut, words: `${ahead === 0 ? 'Hoy, ' : ahead === 1 ? 'Mañana, ' : ''}${dayWords(day)}` };
+    return { day, date, top, shut, words: ahead <= 1 ? `${ahead === 0 ? 'Hoy' : 'Mañana'}, ${dayWords(day).toLowerCase()}` : dayWords(day) };
   });
   return { page: at, tiles, range: `${shortWords(from)} al ${shortWords(dayAfter(from, DAY_PAGE_DAYS - 1))}`, earlier: at > 0, later: at < final };
 }

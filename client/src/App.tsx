@@ -218,14 +218,14 @@ export function ImpersonationBanner({
 }) {
   return (
     <div className="impersonation-banner" role="status">
-      You're seeing the Burrow as <b>{as.name}</b> ·{' '}
+      Estás viendo la Madriguera como <b>{as.name}</b> ·{' '}
       <button
         className="cta quiet"
         type="button"
         style={{ minHeight: 44, width: 'auto' }}
         onClick={onExit}
       >
-        Back to yourself
+        Volver a ser vos
       </button>
     </div>
   );
@@ -489,7 +489,7 @@ export function App() {
           />
           <div className="side-foot">
             {keeperNav ? (
-              <nav aria-label="For the Keepers">
+              <nav aria-label="Para los Guardianes">
                 <SideLink item={keeperNav} active={active} go={go} />
               </nav>
             ) : null}
@@ -497,7 +497,7 @@ export function App() {
               <span className="side-me" aria-hidden="true">{me.name.slice(0, 1).toLocaleUpperCase()}</span>
               <div className="grow">
                 <div className="side-name">{me.name}</div>
-                <button className="signout" type="button" onClick={signOut}>Sign out</button>
+                <button className="signout" type="button" onClick={signOut}>Salir</button>
               </div>
             </div>
           </div>
@@ -526,7 +526,7 @@ export function App() {
         }}
       />
       <EarlierCopyLine />
-      {signOutFailed ? <p className="signout-failed" role="alert">The Burrow couldn't sign you out. You're still signed in.</p> : null}
+      {signOutFailed ? <p className="signout-failed" role="alert">La Madriguera no pudo cerrar tu sesión. Seguís adentro.</p> : null}
     </div>
   );
 }
@@ -563,7 +563,7 @@ export function SideGroup({
   go: (href: string) => void;
 }) {
   return (
-    <div className="navgroup" role="group" aria-label={group.title ?? 'Today'}>
+    <div className="navgroup" role="group" aria-label={group.title ?? 'Hoy'}>
       {group.title ? <p className="navgroup-title" aria-hidden="true">{group.title}</p> : null}
       {group.items.map((item) => (
         <SideLink key={item.href} item={item} active={active} go={go} />
@@ -634,7 +634,7 @@ export function MobileNavigation({
 
   return (
     <>
-      <nav className="navbar family-mobile-nav touch-only" aria-label="The Burrow on this device">
+      <nav className="navbar family-mobile-nav touch-only" aria-label="La Madriguera en este dispositivo">
         {model.pinned.map((item) => {
           const isActive = navHrefIsActive(item.href, path);
           return (
@@ -674,7 +674,7 @@ export function MobileNavigation({
             className="family-more-backdrop"
             type="button"
             tabIndex={-1}
-            aria-label="Close the More menu"
+            aria-label="Cerrar el menú Más"
             onClick={() => onOpenChange(false)}
           />
           <section
@@ -690,7 +690,7 @@ export function MobileNavigation({
             <button
               className="family-more-handle"
               type="button"
-              aria-label="Swipe down or tap to close the More menu"
+              aria-label="Deslizá para abajo o tocá para cerrar el menú Más"
               onClick={() => onOpenChange(false)}
               onPointerDown={startSwipe}
               onPointerUp={finishSwipe}
@@ -698,9 +698,9 @@ export function MobileNavigation({
             >
               <span aria-hidden="true" />
             </button>
-            <h2 id="family-more-title">All around The Burrow</h2>
-            <nav className="family-more-nav" aria-label="Every place in The Burrow">
-              {[...sheet.groups, ...(sheet.keeper ? [{ id: 'keeper', title: 'Keeper', items: [sheet.keeper] }] : [])].map((group) => (
+            <h2 id="family-more-title">Toda la Madriguera</h2>
+            <nav className="family-more-nav" aria-label="Todos los lugares de la Madriguera">
+              {[...sheet.groups, ...(sheet.keeper ? [{ id: 'keeper', title: 'Guardián', items: [sheet.keeper] }] : [])].map((group) => (
                 <div className="family-more-group" key={group.id}>
                   {group.title ? <p className="family-more-group-title">{group.title}</p> : null}
                   <div className="family-more-list">
@@ -753,7 +753,7 @@ function PerchBell({
       <button
         className="perch-trigger"
         type="button"
-        aria-label={waiting ? 'Open The Perch; something waits' : 'Open The Perch; all is well'}
+        aria-label={waiting ? 'Abrir La Percha; hay algo esperando' : 'Abrir La Percha; todo en orden'}
         aria-expanded={open}
         onClick={onToggle}
       >
@@ -766,11 +766,11 @@ function PerchBell({
           {letters > 0 ? (
             <button className="perch-line perch-letter-line" type="button" onClick={onLetters}>
               {letters === 1
-                ? '1 letter waits in the Owlery'
-                : `${letters} letters wait in the Owlery`}
+                ? 'Hay 1 carta esperando en la Lechucería'
+                : `Hay ${letters} cartas esperando en la Lechucería`}
             </button>
           ) : (
-            <p className="perch-line">Nothing waits. All is well.</p>
+            <p className="perch-line">No hay nada esperando. Todo en orden.</p>
           )}
         </div>
       ) : null}

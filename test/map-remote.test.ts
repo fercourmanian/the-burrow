@@ -821,7 +821,7 @@ describe("Marauder's Map remote client contract", () => {
     expect(html.match(/disabled=""/g)).toHaveLength(8);
     expect(html.match(/aria-describedby="map-remote-permission-note"/g)).toHaveLength(8);
     expect(html).toContain('id="map-remote-permission-note"');
-    expect(html).toContain('Ask the Keeper to let you drive the TV');
+    expect(html).toContain('Pedile al Guardián que te deje manejar la tele');
   });
 
   test('remote card surfaces command refusals inside the open flap', () => {
@@ -856,7 +856,7 @@ describe("Marauder's Map remote client contract", () => {
       onCommand: () => undefined,
     }));
 
-    expect(html).toContain('Nothing named is playing');
+    expect(html).toContain('No suena nada con nombre');
     expect(html).not.toContain('Howard Shore');
   });
 
@@ -919,7 +919,7 @@ describe("Marauder's Map remote client contract", () => {
 
     const panelStyleHtml = renderFlap(state);
     expect(panelStyleHtml).not.toContain('class="map-remote"');
-    expect(panelStyleHtml).toContain('Pause the music');
+    expect(panelStyleHtml).toContain('Pausar la música');
 
     const { remote: _remote, ...plainExtra } = mediaDevice.extra!;
     const legacyHtml = renderFlap({
@@ -927,7 +927,7 @@ describe("Marauder's Map remote client contract", () => {
       devices: [{ ...mediaDevice, extra: plainExtra }],
     });
     expect(legacyHtml).not.toContain('class="map-remote"');
-    expect(legacyHtml).toContain('Pause the music');
+    expect(legacyHtml).toContain('Pausar la música');
   });
 
   test('the room flap forwards every remote command with its media mark', () => {

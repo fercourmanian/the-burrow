@@ -304,7 +304,7 @@ describe('an unconfigured Calendar is honest, not broken', () => {
     expect(today.pill.kind).toBe('unknown');
     // No label set, so the pill falls back to the bound person's own NAME —
     // never to `alex`, which would put a login on a wall panel.
-    expect(today.pill.text).toBe('Not sure about Alex — not connected');
+    expect(today.pill.text).toBe('No sabemos de Alex: no está conectado');
     expect(today.pill.text).not.toContain('alex');
     expect(today.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -320,7 +320,7 @@ describe('an unconfigured Calendar is honest, not broken', () => {
       .fetch(new Request('http://burrow.local/api/m/calendar/today', { headers: { cookie } }))
       .then((res) => res.json());
     expect(today.pill.label).toBe('Dad');
-    expect(today.pill.text).toBe('Not sure about Dad — not connected');
+    expect(today.pill.text).toBe('No sabemos de Dad: no está conectado');
     expect(today.feeds.map((feed: { label: string }) => feed.label)).toEqual([
       'Family',
       'Dad · work',

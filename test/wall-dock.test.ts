@@ -238,7 +238,7 @@ const PANEL = {
   today: '2026-11-21T16:00:00.000Z',
   season: { name: 'christmas', look: 'fireside' },
   blocks: {
-    calendar: { date: '2026-11-21', events: [], pill: { kind: 'free', label: 'Dad', until: null, until_label: null, text: 'Dad is free' }, synced_at: '2026-11-21T15:58:00.000Z', stale: false, feeds: [{ id: 'work', label: 'Dad · work', person: null, state: 'connected', account_email: null, last_synced_at: '2026-11-21T15:58:00.000Z', last_error: null, stale: false }] },
+    calendar: { date: '2026-11-21', events: [], pill: { kind: 'free', label: 'Dad', until: null, until_label: null, text: 'Dad está libre' }, synced_at: '2026-11-21T15:58:00.000Z', stale: false, feeds: [{ id: 'work', label: 'Dad · work', person: null, state: 'connected', account_email: null, last_synced_at: '2026-11-21T15:58:00.000Z', last_error: null, stale: false }] },
     pensieve: { status: 'ok', asOf: '2026-11-21T06:00:00.000Z', slides: [{ year: 2018, ago: 'hace 8 años', people: ['Reeds'], place: null, src: '/api/panel/m/pensieve/asset/sample-1/preview' }] },
     devotions: { plan: 'Gospel of John', day: 3, of: 21, display: 'John 3', question: 'Who came by night?', faces: [{ id: 'u-nora', name: 'Nora', glyph: '🦊', read: true }], paused: false },
     grocery: { needs: 2 },
@@ -291,10 +291,10 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
   test('day: calendar with its who-is-home line, photos, bread, groceries, post, copywork, stickers', () => {
     const html = render('day');
     expect(html).toContain('class="cal-panel"');
-    expect(html).toContain('Dad is free');
+    expect(html).toContain('Dad está libre');
     expect(html).toContain('class="pv-panel"');
     expect(html).toContain('class="bread-panel"');
-    expect(html).toContain('Groceries · 2 needed');
+    expect(html).toContain('Compras · faltan 2');
     expect(html).toContain('Una lechuza va volando hacia Leo');
     expect(html).toContain('La Pluma');
   });
@@ -302,7 +302,7 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
   test('day: on the kitchen kiosk (?voice=1), which has no keyboard, the grocery list has no text box', () => {
     const html = atAddress('?voice=1', () => render('day'));
     expect(html).toContain('panel-groceries');
-    expect(html).toContain('Groceries · 2 needed');
+    expect(html).toContain('Compras · faltan 2');
     expect(html).not.toMatch(/<input|<textarea|<form/);
   });
 
@@ -312,7 +312,7 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
       expect(html, search).toContain('panel-groceries');
       expect(html, search).toMatch(/<form class="row"[^>]*>\s*<input[^>]*name="grocery-item"/);
       expect(html, search).toContain('aria-label="Agregar algo a las compras"');
-      expect(html, search).toContain('placeholder="Add an item and press Enter"');
+      expect(html, search).toContain('placeholder="Escribí algo y apretá Enter"');
     }
     // With no window at all (this markup render) the screen is not the kiosk either.
     expect(render('day')).toContain('name="grocery-item"');
@@ -327,10 +327,10 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
 describe('ISC-32 FAMILY opens the tasks board for every child, ticking behind her PIN', () => {
   test('family: the full board, every child, a PIN on each face, and the second page', () => {
     const html = render('family');
-    expect(html).toContain('aria-label="Tasks board"');
-    expect(html).toContain('Open Nora’s list with a PIN');
-    expect(html).toContain('Open Eli’s list with a PIN');
-    expect(html).toContain('Tap your face, then your PIN, to tick your list.');
+    expect(html).toContain('aria-label="Tablero de tareas"');
+    expect(html).toContain('Abrir la lista de Nora con un PIN');
+    expect(html).toContain('Abrir la lista de Eli con un PIN');
+    expect(html).toContain('Tocá tu cara y después tu PIN para marcar tu lista.');
     expect(html).toContain('aria-label="La Recordadora"');
     expect(html).toContain('3 <small>due</small>');
     expect(html).toContain('5 · 4 min');
@@ -340,8 +340,8 @@ describe('ISC-32 FAMILY opens the tasks board for every child, ticking behind he
 
   test('family: the page buttons tell the page shown by a word, not colour alone', () => {
     const html = render('family');
-    expect(html).toMatch(/aria-pressed="true"[^>]*data-wall-page="tasks"[^>]*><span>Tasks<\/span><small>showing<\/small>/);
-    expect(html).toMatch(/aria-pressed="false"[^>]*data-wall-page="more"[^>]*><span>[^<]+<\/span><small>tap to show<\/small>/);
+    expect(html).toMatch(/aria-pressed="true"[^>]*data-wall-page="tasks"[^>]*><span>Tareas<\/span><small>a la vista<\/small>/);
+    expect(html).toMatch(/aria-pressed="false"[^>]*data-wall-page="more"[^>]*><span>[^<]+<\/span><small>tocá para ver<\/small>/);
   });
 });
 
@@ -375,7 +375,7 @@ describe('ISC-21 a ring tapped on the home board opens her list behind her PIN',
 describe('ISC-13 each block behind a door is on that door', () => {
   const marks: Record<string, string> = {
     calendar: 'class="cal-panel"', pensieve: 'class="pv-panel"', devotions: 'class="bread-panel"', grocery: 'panel-groceries',
-    owlery: 'ow-panel-post', copywork: 'quill-panel', christmas: 'data-christmas-wall', tasks: 'aria-label="Tasks board"',
+    owlery: 'ow-panel-post', copywork: 'quill-panel', christmas: 'data-christmas-wall', tasks: 'aria-label="Tablero de tareas"',
     scriptorium: 'wall-remembrall', typing: 'typing', telly: 'telly-panel', map: 'map-panel-full',
   };
   test('reachable: every door names its blocks from the contract, and draws each one', () => {
@@ -512,7 +512,7 @@ describe('ISC-2 behind FAMILY: whole rows, the rest counted in words or paged', 
     expect(moreWords(0, 15)).toBe('+15 listas');
     expect(moreWords(0, 0)).toBe('');
     expect(fitPageWords(0, 3)).toBe('Más · página 1 de 3');
-    expect(fitPageWords(2, 3)).toBe('Back to the start · page 3 of 3');
+    expect(fitPageWords(2, 3)).toBe('Volver al principio · página 3 de 3');
   });
 
   /** A stand-in list box: rows stacked top to bottom, the hidden ones taking no room. */
@@ -560,13 +560,13 @@ describe('ISC-2 behind FAMILY: whole rows, the rest counted in words or paged', 
 
   test('on the wall the board counts what it hides; on phones and desks the board is as it was', () => {
     const wall = renderToStaticMarkup(createElement(TasksWall, { initial: BOARD, hosted: true }));
-    expect(wall).toMatch(/aria-label="Tasks board" data-wall-fit=""/);
+    expect(wall).toMatch(/aria-label="Tablero de tareas" data-wall-fit=""/);
     // Before a measure has run, nothing is hidden yet: the button reads as it always has.
-    expect(wall).toContain('Tap my face to open ›');
+    expect(wall).toContain('Tocá mi cara para abrir ›');
     const desk = renderToStaticMarkup(createElement(TasksWall, { initial: BOARD }));
     expect(desk).not.toContain('data-wall-fit');
     expect(desk).toMatch(/class="tasks-board-items" tabindex="0"/);
-    expect(desk).toContain('Tap my face to open ›');
+    expect(desk).toContain('Tocá mi cara para abrir ›');
   });
 
   test('on the wall no card and no open list scrolls, and the hidden rows really go', () => {
