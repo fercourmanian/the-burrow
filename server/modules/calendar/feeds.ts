@@ -43,6 +43,11 @@ export type FeedConfig = {
   username: string | null;
   /** Work only: the label the family uses for that person, e.g. 'Dad'. */
   labelOverride: string | null;
+  /**
+   * Family only: an Apple (iCloud) public calendar link (`ics.ts`), read when
+   * Google is not set up for this feed. Read-only, needs no OAuth client.
+   */
+  icsUrl: string | null;
 };
 
 const DEFAULT_WORK_USERNAME = 'alex';
@@ -108,14 +113,18 @@ export function feedConfig(id: CalendarFeedId): FeedConfig {
   if (id === 'family') {
     const refreshToken = envValue('BURROW_CAL_FAMILY_REFRESH_TOKEN');
     const calendarId = envValue('BURROW_CAL_FAMILY_CALENDAR_ID');
+    const google = !!refreshToken && !!calendarId;
+    // Google wins when both are set: it is the one the wall can write to.
+    const icsUrl = google ? null : envValue('BURROW_CAL_FAMILY_ICS_URL');
     return {
       id,
       refreshToken,
       calendarId,
-      configured: !!refreshToken && !!calendarId,
+      configured: google || !!icsUrl,
       client: oauthClientFor(id),
       username: null,
       labelOverride: null,
+      icsUrl,
     };
   }
   const refreshToken = envValue('BURROW_CAL_WORK_REFRESH_TOKEN');
@@ -131,6 +140,7 @@ export function feedConfig(id: CalendarFeedId): FeedConfig {
     client: oauthClientFor(id),
     username: envValue('BURROW_CAL_WORK_PERSON') ?? DEFAULT_WORK_USERNAME,
     labelOverride: envValue('BURROW_CAL_WORK_LABEL'),
+    icsUrl: null,
   };
 }
 
@@ -208,7 +218,7 @@ export function anyConfigured(): boolean {
  * perfectly good refresh token and have nowhere to take it.
  */
 export function liveFeeds(): FeedConfig[] {
-  return feedConfigs().filter(({ configured, client }) => configured && !!client);
+  return feedConfigs().filter(({ configured, client, icsUrl }) => configured && (!!client || !!icsUrl));
 }
 
 type FeedRow = {

@@ -69,6 +69,15 @@ export function resetCalendarFetch(): void {
   calendarFetch = defaultCalendarFetch;
 }
 
+/**
+ * The one read that is not Google's (2026-12-17): the file behind an Apple
+ * public calendar link (`ics.ts`). It lives here so this file stays the only
+ * place in the module that reads over the network, and it is a GET, always.
+ */
+export function getPublishedCalendar(url: string, signal: AbortSignal): Promise<Response> {
+  return calendarFetch(url, { method: 'GET', headers: { accept: 'text/calendar' }, signal, redirect: 'follow' });
+}
+
 /** The one transport, for `write/writer.ts`: whatever a test handed in, else the real fetch. */
 export function googleFetch(): CalendarFetch {
   return calendarFetch;

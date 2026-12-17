@@ -38,6 +38,7 @@ const GOOGLE_CAL_ENV = [
   'BURROW_CAL_FAMILY_CALENDAR_ID',
   'BURROW_CAL_WORK_REFRESH_TOKEN',
   'BURROW_CAL_WALL_REFRESH_TOKEN',
+  'BURROW_CAL_FAMILY_ICS_URL',
 ] as const;
 
 export function hasGoogleCalendarCredentials(db?: DB): boolean {

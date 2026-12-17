@@ -31,6 +31,7 @@ import {
   type GoogleEvent,
 } from './google.ts';
 import { dayOf, shiftDay, startOfDay, tz } from './time.ts';
+import { fetchIcs, ICS_POLL_MS, icsRows, IcsError } from './ics.ts';
 import { FEED_IDS, type CalendarFeedId } from './types.ts';
 import { keepWindow, missingTracked, type Fetched, type KeepInput } from './write/keep.ts';
 import { settleDue } from './write/settle.ts';
@@ -280,6 +281,7 @@ export function syncFeed(db: DB, feed: CalendarFeedId, at: number): Promise<Sync
 
 async function runSync(db: DB, feed: CalendarFeedId, at: number): Promise<SyncOutcome> {
   const config = feedConfig(feed);
+  if (config.configured && config.icsUrl) return runIcsSync(db, feed, config.icsUrl, at);
   if (!config.configured || !config.refreshToken || !config.calendarId) {
     return { feed, result: 'dormant' };
   }
@@ -325,6 +327,30 @@ async function runSync(db: DB, feed: CalendarFeedId, at: number): Promise<SyncOu
       error instanceof GoogleError ? error.message : 'the sync failed unexpectedly';
     const kind = error instanceof GoogleError ? error.kind : 'other';
     if (kind === 'auth' || kind === 'scope') {
+      markDisconnected(db, feed, message, at);
+      return { feed, result: 'disconnected', error: message };
+    }
+    markRetry(db, feed, message, at);
+    return { feed, result: 'retrying', error: message };
+  }
+}
+
+/**
+ * The family calendar from an Apple public link (`ics.ts`): the same window,
+ * replaced the same way, then left alone for ICS_POLL_MS because Apple
+ * republishes slowly. A link that answers 404 is no longer public: that stops
+ * the feed like a revoked Google grant.
+ */
+async function runIcsSync(db: DB, feed: CalendarFeedId, url: string, at: number): Promise<SyncOutcome> {
+  if (feedRow(db, feed)?.state === 'paused') return { feed, result: 'paused' };
+  try {
+    const rows = icsRows(feed, await fetchIcs(url), syncWindow(at));
+    if (!replaceWindow(db, feed, rows, at)) return { feed, result: 'paused' };
+    db.query("UPDATE calendar_feeds SET next_attempt_at = ? WHERE id = ? AND state <> 'paused'").run(at + ICS_POLL_MS, feed);
+    return { feed, result: 'synced', events: rows.length };
+  } catch (error) {
+    const message = error instanceof IcsError ? error.message : 'the Apple calendar sync failed unexpectedly';
+    if (error instanceof IcsError && error.kind === 'auth') {
       markDisconnected(db, feed, message, at);
       return { feed, result: 'disconnected', error: message };
     }
@@ -428,7 +454,7 @@ export function dormantReason(): string | null {
     ? 'no configured feed has an OAuth client — set BURROW_CAL_CLIENT_ID and ' +
       'BURROW_CAL_CLIENT_SECRET, or a per-feed pair like BURROW_CAL_WORK_CLIENT_ID ' +
       'and BURROW_CAL_WORK_CLIENT_SECRET'
-    : 'neither feed has both a refresh token and a calendar id';
+    : 'neither feed has both a refresh token and a calendar id (or BURROW_CAL_FAMILY_ICS_URL)';
 }
 
 export function startCalendar(db: DB): void {
