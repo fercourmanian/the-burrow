@@ -39,16 +39,16 @@ export function letterOf(name: string): string {
  * `picture` is the face the person mark drew for this person (PersonMark.tsx),
  * or null, and then the ring holds the letter.
  */
-export function FaceRing({ person, size, picture = null }: { person: Pick<WallPerson, 'name'>; size: FaceRingSize; picture?: ReactNode }) {
+export function FaceRing({ person, size, picture = null }: { person: Pick<WallPerson, 'name'> & { color?: WallPerson['color'] }; size: FaceRingSize; picture?: ReactNode }) {
   if (picture) {
     return (
-      <span className="wall-kring" data-size={size} data-face="photo">
+      <span className="wall-kring" data-size={size} data-face="photo" data-person-color={person.color}>
         <span className="wall-kring-pic" role="img" aria-label={person.name}>{picture}</span>
       </span>
     );
   }
   return (
-    <span className="wall-kring" data-size={size} data-face="letter" role="img" aria-label={person.name}>
+    <span className="wall-kring" data-size={size} data-face="letter" data-person-color={person.color} role="img" aria-label={person.name}>
       <b aria-hidden="true">{letterOf(person.name)}</b>
     </span>
   );

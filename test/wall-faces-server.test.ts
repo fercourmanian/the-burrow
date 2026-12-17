@@ -288,7 +288,9 @@ describe('the wall\'s panel carries the family (ISC-10, ISC-12)', () => {
     const h = await house();
     const before = await h.panel();
     expect(before.people.map((p: { id: string }) => p.id)).toEqual(['Alex', 'Sam', 'Maya', 'Leo', 'Nora', 'Eli'].map(userId));
-    expect(before.people[0]).toEqual({ id: h.ids.Alex, name: 'Alex', names: ['Alex'], face: null });
+    expect(before.people[0]).toEqual({ id: h.ids.Alex, name: 'Alex', names: ['Alex'], face: null, color: 'charcoal' });
+    // Everyone has a colour: the next in family order until a parent picks one (shared/person-colors.ts).
+    expect(before.people.map((p: { color: string }) => p.color)).toEqual(['charcoal', 'oak', 'sage', 'lemon', 'charcoal', 'oak']);
     await choose(h, 'Nora', PEOPLE.nora.id);
     const after = (await h.panel()).people.find((p: { id: string }) => p.id === h.ids.Nora);
     expect(after.face).toBe(`${WALL}/face/${h.ids.Nora}?v=${PEOPLE.nora.id.slice(0, 8)}`);

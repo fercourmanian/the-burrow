@@ -28,6 +28,7 @@
  *   --no-tsc                Skip `bunx tsc --noEmit` (for fast unit test probes).
  */
 
+import { normalizePersonColor, PERSON_COLORS } from '../shared/person-colors.ts';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
 import { ROOMS } from '../server/modules/map/rooms.ts';
@@ -121,6 +122,9 @@ function validateSingleFamilyFile(familyPath: string, labelName: string): Verify
       if (typeof member.pin !== 'string' || !/^\d{4}$/.test(member.pin)) {
         issues.push({ check: 'family', message: `${label}: "pin" must be a 4-digit string when provided` });
       }
+    }
+    if (member?.color !== undefined && member?.color !== null && !normalizePersonColor(member.color)) {
+      issues.push({ check: 'family', message: `${label}: "color" must be one of ${PERSON_COLORS.join(', ')}` });
     }
   });
 

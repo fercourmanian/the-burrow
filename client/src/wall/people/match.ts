@@ -81,6 +81,11 @@ export function eventFaces(title: string, people: readonly NamedPerson[], work: 
   return ids.length ? { kind: 'people', ids } : { kind: 'family' };
 }
 
+/** The colour an event wears: its first person's (shared/person-colors.ts); an event for the whole family wears none. */
+export function colorOf<C>(faces: EventFaces, people: readonly { id: string; color?: C }[]): C | undefined {
+  return faces.kind === 'people' ? people.find((person) => person.id === faces.ids[0])?.color : undefined;
+}
+
 /** The calendar's shapes this reader needs, so the reader never imports the calendar's own files. */
 type FeedLike = { id: string; person: { id: string } | null };
 type DayLike = { feeds?: readonly FeedLike[] | null };

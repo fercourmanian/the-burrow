@@ -48,6 +48,8 @@ export function collectExport(db: DB, mods = MODULES, priorDir?: string): Export
         // above is always the real name; the called word never replaces it.
         (u.pronoun === 'him' ? `<!-- pronoun: him -->\n` : '') +
         (u.called !== null ? `<!-- called: ${commentJson(u.called)} -->\n` : '') +
+        // Each person's colour, written only when chosen (core 013).
+        (u.color ? `<!-- color: ${u.color} -->\n` : '') +
         (u.role === 'guest'
           ? `- standing: guest\n- access: ${familyGrants(listGrants(db, u.id)).join(', ') || '—'}\n`
           : '') +

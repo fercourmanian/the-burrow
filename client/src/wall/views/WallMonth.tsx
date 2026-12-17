@@ -16,7 +16,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import type { MapWeather } from '../../api.ts';
 import { EventPeople } from '../people/EventPeople.tsx';
 import { EventRings } from '../people/EventRings.tsx';
-import { facesChosen, useWallPeople } from '../people/faces.tsx';
+import { facesPicked, useWallPeople } from '../people/faces.tsx';
 import { eventFaces } from '../people/match.ts';
 import { DayForecast } from '../weather/DayForecast.tsx';
 import {
@@ -140,7 +140,7 @@ function cellLabel(cell: MonthCell, longName: string, unsure: boolean): string {
  */
 function MonthFaces({ title, work, model, size }: { title: string; work: boolean; model: MonthModel; size: 'chip' | 'tiny' }) {
   const people = useWallPeople();
-  if (!facesChosen(people)) return null;
+  if (!facesPicked(people)) return null;
   return <EventRings faces={eventFaces(title, people, work ? model.workPerson : null)} size={size} />;
 }
 
@@ -417,7 +417,7 @@ export function WallDaySheet({ card, mark, onClose, start = SHEET_START, extra =
   extra?: ReactNode;
 }) {
   // Each row wears its event's faces once a parent has chosen someone's face (ISC-12; facesChosen, as Today's rows).
-  const faces = facesChosen(useWallPeople());
+  const faces = facesPicked(useWallPeople());
   const sheet = useRef<HTMLElement>(null);
   const rowsSig = JSON.stringify(card.rows);
   const [held, setHeld] = useState({ rows: rowsSig, layout: start });

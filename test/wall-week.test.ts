@@ -78,7 +78,7 @@ const ZONE = 'America/Chicago';
 
 // ── client fixtures ──
 
-const person = (id: string, name: string, face: string | null = null): WallPerson => ({ id, name, names: [name], face });
+const person = (id: string, name: string, face: string | null = null): WallPerson => ({ id, name, names: [name], face, color: 'sage' as const });
 const PAPA = person('u-papa', 'Papa', '/api/panel/m/pensieve/face/u-papa?v=1');
 const ALMA = person('u-alma', 'Alma');
 const BEA = person('u-bea', 'Beatrix');

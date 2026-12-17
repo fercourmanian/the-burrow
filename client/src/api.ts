@@ -6,6 +6,7 @@
 
 import { musicFailure, MusicRequestError } from './music-errors.ts';
 import { ANSWERED_AS_HEADER } from '../../shared/answered-as.ts';
+import type { PersonColor } from '../../shared/person-colors.ts';
 import {
   admit, arrived, captured, capturing, carriesOwnCredential, documentRetired, identityEpoch, refused, sending, sessionWriteEnded,
   settled, setRefresher, ticket, unreachable, wrote, type Sending,
@@ -2140,7 +2141,7 @@ export type PensieveSlide = { year: number; ago: string; people: string[]; place
  * One family member wherever the wall shows a person (run ISA wall-kit F1, ISC-10, ISC-12):
  * `names` are the first name and the nicknames a parent listed, `face` a wall route to their photo or null for the letter.
  */
-export type WallPerson = { id: string; name: string; names: string[]; face: string | null };
+export type WallPerson = { id: string; name: string; names: string[]; face: string | null; /** One of the four door colours (shared/person-colors.ts). */ color: PersonColor };
 /**
  * The Daily Burrow's settings (F5, ISC-49, ISC-113, ISC-154): the night hours as HH:MM in the house's zone,
  * and which of today's slides move, each with its wall-only motion route.

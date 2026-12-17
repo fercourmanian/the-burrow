@@ -155,8 +155,8 @@ describe('the screens', () => {
   test('each person on Who wears the face a parent chose, through the person mark, and her letter when none is chosen', () => {
     const face = '/api/panel/m/pensieve/face/u-cora';
     const people = [
-      { id: 'u-cora', name: 'Cora', names: ['Cora'], face },
-      { id: 'u-dot', name: 'Dot', names: ['Dot'], face: null },
+      { id: 'u-cora', name: 'Cora', names: ['Cora'], face, color: 'sage' as const },
+      { id: 'u-dot', name: 'Dot', names: ['Dot'], face: null, color: 'sage' as const },
     ];
     const who = (id: string, initial: string, list: typeof people | undefined) =>
       renderToStaticMarkup(createElement(WallFacesProvider, { people: list, children: createElement(WhoMark, { person: { id, initial } }) }));
@@ -169,7 +169,7 @@ describe('the screens', () => {
     expect(chosen).toMatch(/<b class="wall-add-mark" aria-hidden="true"><span class="wall-ring-pic"[^>]*><img\b[^>]*><\/span><\/b>$/);
     expect(chosen).not.toContain('<i>');
     // No face chosen, or a panel that names no one (an older server): the letter, exactly as the ring drew it.
-    expect(who('u-dot', 'D', people)).toBe('<b class="wall-add-mark" aria-hidden="true"><i>D</i></b>');
+    expect(who('u-dot', 'D', people)).toBe('<b class="wall-add-mark" aria-hidden="true"><i class="wall-person-letter" data-person-color="sage">D</i></b>');
     expect(who('u-cora', 'C', undefined)).toBe('<b class="wall-add-mark" aria-hidden="true"><i>C</i></b>');
     // The Who button draws its person through WhoMark, never a ring letter of its own.
     const page = readFileSync(join(ROOT, 'client/src/wall/views/add-event/WallAddEvent.tsx'), 'utf8');

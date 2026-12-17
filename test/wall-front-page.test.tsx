@@ -50,10 +50,10 @@ const at = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
 const clock = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).format(d);
 
 const PEOPLE: WallPerson[] = [
-  { id: 'u-papa', name: 'Papa', names: ['Papa'], face: '/api/panel/m/pensieve/face/u-papa?v=1' },
-  { id: 'u-mama', name: 'Mama', names: ['Mama'], face: null },
-  { id: 'u-cora', name: 'Cora', names: ['Cora'], face: null },
-  { id: 'u-delia', name: 'Delia', names: ['Delia', 'Dee'], face: null },
+  { id: 'u-papa', name: 'Papa', names: ['Papa'], face: '/api/panel/m/pensieve/face/u-papa?v=1', color: 'sage' as const },
+  { id: 'u-mama', name: 'Mama', names: ['Mama'], face: null, color: 'sage' as const },
+  { id: 'u-cora', name: 'Cora', names: ['Cora'], face: null, color: 'sage' as const },
+  { id: 'u-delia', name: 'Delia', names: ['Delia', 'Dee'], face: null, color: 'sage' as const },
 ];
 const SLIDES: PensieveSlide[] = [
   { year: 2018, ago: 'hace 8 años', people: ['Mama', 'Cora', 'Wren'], place: 'Fernhill', src: '/api/panel/m/pensieve/asset/00000000-0000-4000-8000-000000000001/preview' },

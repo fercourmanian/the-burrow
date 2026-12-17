@@ -19,7 +19,7 @@ import { DayDinner } from '../../dinner/DayDinner.tsx';
 import { EventRings } from '../../people/EventRings.tsx';
 import { FamilyRing } from '../../people/FaceRing.tsx';
 import { useWallPeople } from '../../people/faces.tsx';
-import { eventFaces, type EventFaces } from '../../people/match.ts';
+import { colorOf, eventFaces, type EventFaces } from '../../people/match.ts';
 import { PeopleRow } from '../../people/PeopleRow.tsx';
 import { PersonMark } from '../../people/PersonMark.tsx';
 import { DayForecast } from '../../weather/DayForecast.tsx';
@@ -203,6 +203,7 @@ function MoreWords({ start, count, faces }: { start: number; count: number; face
 }
 
 function Bar({ bar, geo, onOpen }: { bar: WeekBar; geo: WeekGeometry; onOpen: (id: string, day: number) => void }) {
+  const people = useWallPeople();
   const left = geo.colX(bar.from) + (bar.startsHere ? 6 : 0);
   const right = geo.colX(bar.to) + geo.colW - (bar.endsHere ? 6 : 0);
   const cls = ['wall-week-abar', bar.work ? 'is-work' : '', bar.past ? 'is-past' : '', bar.startsHere ? '' : 'runs-in', bar.endsHere ? '' : 'runs-on', bar.from === bar.to ? 'is-narrow' : ''].filter(Boolean).join(' ');
@@ -211,6 +212,8 @@ function Bar({ bar, geo, onOpen }: { bar: WeekBar; geo: WeekGeometry; onOpen: (i
       type="button"
       className={cls}
       data-week-bar-event={bar.id}
+      data-person-color={colorOf(bar.faces, people)}
+      data-family={bar.faces.kind === 'family' ? '' : undefined}
       style={{ left, top: geo.bandTop + bar.lane * LANE_H, width: right - left }}
       aria-label={`${bar.title}${bar.range ? `, ${bar.range}` : ', todo el día'}`}
       onClick={() => onOpen(bar.id, bar.from)}
@@ -339,7 +342,7 @@ export function WallWeek({ panel, now, visible }: WallWeekProps) {
           index === 0 ? <b key={line}>{model.corner.warn ? <Warn /> : <Check />}{line}</b> : <span key={line}>{line}</span>
         ))}
       </div>
-      {model.lanes && !covered ? <div className="wall-week-glabel" style={{ top: geo.bandTop + 8 }}>todo el día,<br />o más</div> : null}
+      {model.lanes && !covered ? <div className="wall-week-glabel" style={{ top: geo.bandTop + 8 }}>todo<br />el día</div> : null}
       {model.earlier.some(Boolean) && !covered ? <div className="wall-week-glabel" style={{ top: geo.earlierTop + 4 }}>earlier</div> : null}
       {model.later.some(Boolean) && !covered ? <div className="wall-week-glabel" style={{ top: geo.laterTop + 6 }}>later</div> : null}
       {hours.map((h) => (nowY !== null && geo.y(h) > nowY - 30 && geo.y(h) < nowY + 62 ? null : (
@@ -437,6 +440,8 @@ export function WallWeek({ panel, now, visible }: WallWeekProps) {
             type="button"
             className={cls}
             data-week-event={part.id}
+            data-person-color={colorOf(part.faces, people)}
+            data-family={part.faces.kind === 'family' ? '' : undefined}
             style={{ left, top: block.top, width, height: block.height }}
             aria-label={`${rangeClock(part.start, part.end)}: ${part.event.title}`}
             onClick={() => setOpen({ kind: 'event', id: part.id, day })}

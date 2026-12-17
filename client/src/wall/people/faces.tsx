@@ -41,10 +41,21 @@ export function usePersonFace(userId: string): string | null {
 }
 
 /**
- * True once a parent has chosen a face for anyone on the panel. Until then the
- * home board draws no faces on Today's rows (home/places.ts, wallPlacesToday),
- * so an ordinary day keeps exactly the live card's rows.
+ * True once anyone on the panel can be drawn as themselves: a face a parent
+ * chose, or their own colour (Salvia y roble, 2026-12-17; every person the
+ * server names has one). Until then the home board draws no faces on Today's
+ * rows (home/places.ts, wallPlacesToday), so an older panel keeps exactly the
+ * live card's rows.
  */
 export function facesChosen(people: readonly WallPerson[] | null | undefined): boolean {
+  return Array.isArray(people) && people.some((person) => !!person.face || !!person.color);
+}
+
+/**
+ * True once a parent has chosen a face for anyone: the Month page waits for
+ * this, not for a colour, because a ring on every month line narrows its title
+ * 27 px and pushes events behind "+1 more" (WallMonth.tsx).
+ */
+export function facesPicked(people: readonly WallPerson[] | null | undefined): boolean {
   return Array.isArray(people) && people.some((person) => !!person.face);
 }

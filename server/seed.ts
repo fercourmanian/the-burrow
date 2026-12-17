@@ -10,6 +10,7 @@ import {
   upsertNote,
 } from './modules/scriptorium/index.ts';
 import { did, now, slugify } from './lib/ids.ts';
+import { normalizePersonColor, type PersonColor } from '../shared/person-colors.ts';
 import { setSecret } from './auth.ts';
 import { seedTasks } from './modules/tasks/seed.ts';
 
@@ -71,6 +72,8 @@ export type SeedUser = {
   deck: boolean;
   pronoun?: 'him' | 'her' | null;
   called?: string;
+  /** One of the four door colours (shared/person-colors.ts); left out, the next in family order. */
+  color?: PersonColor;
   pin?: string;
   earnsKoin?: boolean;
 };
@@ -96,7 +99,7 @@ export type HouseBranding = {
 
 export function readFamilyConfig(configPath = resolveFamilyConfigPath()): FamilyConfig {
   const raw = JSON.parse(readFileSync(configPath, 'utf8')) as Partial<FamilyConfig> & {
-    members?: (Partial<SeedUser> & { role?: RawFamilyRole; pronoun?: string | null })[];
+    members?: (Partial<SeedUser> & { role?: RawFamilyRole; pronoun?: string | null; color?: string | null })[];
   };
   return {
     houseName: typeof raw.houseName === 'string' && raw.houseName.trim() ? raw.houseName.trim() : 'The Burrow',
@@ -105,6 +108,7 @@ export function readFamilyConfig(configPath = resolveFamilyConfigPath()): Family
     coinName: typeof raw.coinName === 'string' && raw.coinName.trim() ? raw.coinName.trim() : 'Galeones',
     members: (raw.members ?? []).map((m, idx) => {
       const pronoun = normalizePronoun(m.pronoun);
+      const color = normalizePersonColor(m.color);
       return {
         name: String(m.name ?? ''),
         username: String(m.username ?? ''),
@@ -117,6 +121,7 @@ export function readFamilyConfig(configPath = resolveFamilyConfigPath()): Family
         deck: m.deck ?? true,
         ...(pronoun ? { pronoun } : {}),
         ...(m.called ? { called: m.called } : {}),
+        ...(color ? { color } : {}),
         ...(m.pin ? { pin: m.pin } : {}),
         ...(m.earnsKoin !== undefined ? { earnsKoin: m.earnsKoin } : {}),
       };
@@ -158,6 +163,10 @@ export function seedUsers(db: DB): void {
     .query<{ name: string }, []>('PRAGMA table_info(users)')
     .all()
     .some((column) => column.name === 'called');
+  const colors = db
+    .query<{ name: string }, []>('PRAGMA table_info(users)')
+    .all()
+    .some((column) => column.name === 'color');
   for (const u of members) {
     const created = db.query(
       `INSERT INTO users (id, slug, username, name, role, auth_kind, secret_hash, glyph, birthday, blurb, sort, created_at)
@@ -182,6 +191,7 @@ export function seedUsers(db: DB): void {
       db.query('UPDATE users SET pronoun = ?, called = ? WHERE id = ?')
         .run(pronoun ?? 'her', u.called ?? null, userId(u.name));
     }
+    if (created && colors && u.color) db.query('UPDATE users SET color = ? WHERE id = ?').run(u.color, userId(u.name));
   }
   seedTasks(db);
 }

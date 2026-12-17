@@ -3,6 +3,7 @@ import type { CalendarCountdown, TasksBoard } from '../../api.ts';
 import { taskRings, tasksPartLine } from './tasks.ts';
 import { TASKS_WITH_KOIN, type WallPlaceId } from './places.ts';
 import { PersonMark } from '../people/PersonMark.tsx';
+import { useWallPerson } from '../people/faces.tsx';
 import { KoinBadge } from '../koin/KoinBadge.tsx';
 import { CountdownLine } from '../countdowns/CountdownLine.tsx';
 
@@ -48,7 +49,7 @@ export function TasksCard({ board, onRing, countdowns, now, places = [] }: {
               aria-label={`${ring.name}: ${ring.total === 0 ? 'nada hoy' : ring.finished ? 'todo listo' : `${ring.words} tareas hechas`}. Abrí su lista con su PIN`}
               onClick={() => onRing(ring.id)}
             >
-              <span className="wall-ring" style={{ '--p': ring.finished ? 100 : ring.pct } as CSSProperties}><PersonMark shape="ring" id={ring.id} initial={ring.initial} /></span>
+              <PersonRing id={ring.id} initial={ring.initial} pct={ring.finished ? 100 : ring.pct} />
               <b>{ring.name}</b>
               <span className="wall-girl-count">{ring.words}</span>
               {koin ? <span className="wall-place" data-place="koin"><KoinBadge koin={board.lists.find((list) => list.id === ring.id)?.koin} name={ring.name} /></span> : null}
@@ -60,5 +61,15 @@ export function TasksCard({ board, onRing, countdowns, now, places = [] }: {
         ? <div className="wall-place" data-place="countdown"><CountdownLine countdowns={countdowns} now={now ?? new Date()} /></div>
         : <p className="wall-tasks-foot">Tocá tu nombre para marcar tus tareas</p>}
     </section>
+  );
+}
+
+/** A child's progress ring, filled in their own colour (shared/person-colors.ts). */
+function PersonRing({ id, initial, pct }: { id: string; initial: string; pct: number }) {
+  const color = useWallPerson(id)?.color;
+  return (
+    <span className="wall-ring" data-person-color={color} style={{ '--p': pct } as CSSProperties}>
+      <PersonMark shape="ring" id={id} initial={initial} />
+    </span>
   );
 }

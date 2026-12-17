@@ -59,7 +59,7 @@ export function PersonMark(props: PersonMarkProps) {
     if (person) return <FaceRing person={person} size="avatar" picture={picture} />;
     return picture ?? <Avatar glyph={props.glyph} />;
   }
-  if (!picture) return <i>{props.initial}</i>;
+  if (!picture) return person?.color ? <i className="wall-person-letter" data-person-color={person.color}>{props.initial}</i> : <i>{props.initial}</i>;
   return person
     ? <span className="wall-ring-pic" role="img" aria-label={person.name}>{picture}</span>
     : <span className="wall-ring-pic">{picture}</span>;

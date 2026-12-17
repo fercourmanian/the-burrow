@@ -3,7 +3,8 @@ import type { CalendarDayView } from '../../api.ts';
 import { todayCard, TODAY_BUDGET, TODAY_ROW_PX } from './today.ts';
 import { TODAY_BUDGET_WITH_DINNER, TODAY_ROW_PX_WITH_PEOPLE, WallPlacesShown, type WallPlaceId } from './places.ts';
 import { EventPeople } from '../people/EventPeople.tsx';
-import { workOf } from '../people/match.ts';
+import { colorOf, eventFaces, workOf } from '../people/match.ts';
+import { useWallPeople } from '../people/faces.tsx';
 
 const NEXT_SIZES = [46, 42, 38, 34] as const;
 const LATER_SIZES = [46, 42, 38, 34, 30, 28] as const;
@@ -68,6 +69,7 @@ export function TodayCard({ calendar, now, places: named }: {
   const shown = useContext(WallPlacesShown);
   const places = named ?? shown;
   const people = places.includes('people');
+  const family = useWallPeople();
   const dinnerOn = places.includes('dinner');
   const card = calendar
     ? todayCard(calendar, now, dinnerOn ? TODAY_BUDGET_WITH_DINNER : TODAY_BUDGET, people ? TODAY_ROW_PX_WITH_PEOPLE : TODAY_ROW_PX)
@@ -79,7 +81,7 @@ export function TodayCard({ calendar, now, places: named }: {
       {!card ? <p className="wall-today-empty">El calendario no está en la pared</p> : (
         <>
           {card.rows.map((row) => (
-            <div key={row.id} className={`wall-ev wall-ev-${row.kind}${row.kind === 'later' && row.time === 'Ahora' ? ' wall-ev-now' : ''}`} data-today-row={row.kind}>
+            <div key={row.id} className={`wall-ev wall-ev-${row.kind}${row.kind === 'later' && row.time === 'Ahora' ? ' wall-ev-now' : ''}`} data-today-row={row.kind} data-person-color={people ? colorOf(eventFaces(row.title, family, workOf(calendar, row.id)), family) : undefined}>
               <time>{row.time}</time>
               {people ? <span className="wall-place" data-place="people"><EventPeople title={row.title} past={row.kind === 'past'} work={workOf(calendar, row.id)} /></span> : null}
               <b>

@@ -20,7 +20,7 @@ const source = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 /** Tuesday 24 November 2026, 2:34 PM in the house's zone. */
 const NOW = Date.parse('2026-11-24T20:34:00Z');
 
-const person = (id: string, name: string, face: string | null = null): WallPerson => ({ id, name, names: [name], face });
+const person = (id: string, name: string, face: string | null = null): WallPerson => ({ id, name, names: [name], face, color: 'sage' as const });
 const PEOPLE = [person('u-papa', 'Papa', '/api/panel/m/pensieve/face/u-papa?v=1'), person('u-alma', 'Alma'), person('u-bea', 'Beatrix')];
 const FEEDS: CalendarFeed[] = [
   { id: 'family', label: 'Family', person: null, state: 'connected', account_email: null, last_synced_at: new Date(NOW - 60_000).toISOString(), last_error: null, stale: false },
@@ -66,7 +66,7 @@ describe('faces on the Month page (ISC-12 to ISC-16)', () => {
   test('faces: with the family on the panel but no face chosen yet, the month and its day draw no mark, as before faces', () => {
     // The look before release: a "whole family" mark on every line narrowed each title 27 px, so lines wrapped
     // further and events went behind "+1 more" (Today already waits for a chosen face: facesChosen).
-    const noFaces = PEOPLE.map((each) => ({ ...each, face: null }));
+    const noFaces = PEOPLE.map((each) => ({ ...each, face: null, color: 'sage' as const }));
     expect(month(noFaces)).not.toContain('wall-erings');
     const card = dayCard('2026-11-25', DATA, DATA.kept, NOW, false);
     expect(withFaces(createElement(WallDaySheet, { card, mark: 'PAPA', onClose: () => {} }), noFaces)).not.toContain('has-faces');

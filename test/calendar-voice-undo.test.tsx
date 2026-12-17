@@ -37,10 +37,10 @@ const offer = (id = 'family:b0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', title = 'Pancak
   },
 });
 const PEOPLE: WallPerson[] = [
-  { id: 'p-1', name: 'Papa', names: ['Papa'], face: null },
-  { id: 'g-1', name: 'Alma', names: ['Alma', 'Ally'], face: '/api/panel/m/pensieve/face/g-1?v=1' },
-  { id: 'g-2', name: 'Beatrix', names: ['Beatrix'], face: null },
-  { id: 'g-3', name: 'Cora', names: ['Cora'], face: null },
+  { id: 'p-1', name: 'Papa', names: ['Papa'], face: null, color: 'sage' as const },
+  { id: 'g-1', name: 'Alma', names: ['Alma', 'Ally'], face: '/api/panel/m/pensieve/face/g-1?v=1', color: 'sage' as const },
+  { id: 'g-2', name: 'Beatrix', names: ['Beatrix'], face: null, color: 'sage' as const },
+  { id: 'g-3', name: 'Cora', names: ['Cora'], face: null, color: 'sage' as const },
 ];
 const FAMILY = PEOPLE.map(({ id, name }) => ({ id, name }));
 

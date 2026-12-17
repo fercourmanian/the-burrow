@@ -466,6 +466,11 @@ export function demoMotionPath(rawId: string): string | null {
   return existsSync(full) ? full : null;
 }
 
+/** True when the demo ships a sample face for this name (the demo family's four children). */
+export function demoHasFace(name: string): boolean {
+  return /\b(maya|leo|nora|eli)\b/i.test(name);
+}
+
 export function demoFacePath(rawUser: string): string | null {
   const lower = rawUser.toLowerCase();
   let slug = 'maya';

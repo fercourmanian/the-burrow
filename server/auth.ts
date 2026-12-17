@@ -111,6 +111,8 @@ export type User = {
   pronoun: Pronoun;
   /** The word the children call this person by (Dad, Mom); render-only, through the name seam. */
   called: string | null;
+  /** One of the four door colours, or null for the next in family order (core 013). */
+  color: string | null;
 };
 
 export type Actor =

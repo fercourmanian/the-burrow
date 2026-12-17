@@ -50,3 +50,20 @@
   box-shadow: inset 0 0 0 2px var(--line-soft), 0 0 0 2px var(--gold);
 }
 .wall-tasks[data-koin="true"] .wall-ring > .wall-ring-pic { inset: 9px; }
+
+/* Each person's colour (Salvia y roble, 2026-12-17; shared/person-colors.ts):
+   the four kitchen door colours, one per person. --pc fills, --pc-soft tints
+   an event, --pc-on is the letter on the fill. */
+[data-person-color="charcoal"] { --pc: var(--house-green); --pc-soft: var(--house-green-soft); --pc-on: var(--on-charcoal, var(--on-house)); }
+[data-person-color="oak"] { --pc: var(--house-red); --pc-soft: var(--house-red-soft); --pc-on: var(--on-house); }
+[data-person-color="sage"] { --pc: var(--house-blue); --pc-soft: var(--house-blue-soft); --pc-on: var(--on-house); }
+[data-person-color="lemon"] { --pc: var(--house-yellow); --pc-soft: var(--house-yellow-soft); --pc-on: var(--on-house); }
+
+/* A letter in a person's colour: in an event's ring, and in a progress ring. */
+.wall-kring[data-person-color][data-face="letter"] { background: var(--frame, var(--ink)); padding: 2px; box-shadow: var(--shadow-sm); }
+.wall-kring[data-person-color] > b { background: var(--pc); color: var(--pc-on); font-weight: 700; box-shadow: none; }
+.wall-kring[data-person-color][data-face="photo"] { background: var(--pc); box-shadow: 0 0 0 2px var(--frame, var(--ink)); }
+.wall-person-letter[data-person-color] {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--pc); color: var(--pc-on); font-weight: 700; box-shadow: inset 0 0 0 2px var(--frame, var(--ink));
+}

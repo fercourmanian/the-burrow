@@ -24,7 +24,7 @@ import { installTinyDom } from './fixtures/tiny-dom.ts';
 const ROOT = join(import.meta.dir, '..');
 const source = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 
-const person = (id: string, name: string, names: string[] = [name], face: string | null = null): WallPerson => ({ id, name, names, face });
+const person = (id: string, name: string, names: string[] = [name], face: string | null = null): WallPerson => ({ id, name, names, face, color: 'sage' as const });
 const CORA = person('u-cora', 'Cora', ['Cora', 'Corky']);
 const DELL = person('u-dell', 'Dell');
 const ETTA = person('u-etta', 'Etta');
@@ -45,7 +45,7 @@ describe('the lane is on', () => {
 describe('an event wears the faces its title names (ISC-12 to ISC-16)', () => {
   test('one person: their letter in a gold ring, at the row\'s size', () => {
     const html = faces("Corky's piano");
-    expect(html).toBe('<span class="wall-faces" data-event-faces="u-cora" aria-label="Cora"><span class="wall-kring" data-size="event" data-face="letter" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span></span>');
+    expect(html).toBe('<span class="wall-faces" data-event-faces="u-cora" aria-label="Cora"><span class="wall-kring" data-size="event" data-face="letter" data-person-color="sage" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span></span>');
   });
 
   test('several, in the title\'s order; three at the smaller ring', () => {
@@ -86,7 +86,7 @@ describe('an event wears the faces its title names (ISC-12 to ISC-16)', () => {
   test('a chosen face is its ring with the face drawn in it by the person mark, never the letter', () => {
     const chosen = [person('u-cora', 'Cora', ['Cora'], '/api/panel/m/pensieve/face/u-cora?v=0a0b0c0d')];
     const html = faces('Cora swim', { people: chosen }).replace(/^<link rel="preload"[^>]*\/>/, '');
-    expect(html).toContain('<span class="wall-kring" data-size="event" data-face="photo"><span class="wall-kring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="/api/panel/m/pensieve/face/u-cora?v=0a0b0c0d" alt="" draggable="false"');
+    expect(html).toContain('<span class="wall-kring" data-size="event" data-face="photo" data-person-color="sage"><span class="wall-kring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="/api/panel/m/pensieve/face/u-cora?v=0a0b0c0d" alt="" draggable="false"');
     expect(html.match(/<img\b/g)).toHaveLength(1);
     expect(html).not.toContain('<b');
     // Beside someone with no face chosen, each ring keeps its own: the face, then the letter.
@@ -130,8 +130,8 @@ describe('the rings fit the Today row\'s place the foundation cut (ISC-102)', ()
 describe('the person mark everywhere else the wall shows a person (ISC-10)', () => {
   test('in a girl\'s progress ring: her letter until a face is chosen, then her face in its box', () => {
     const ring = createElement(PersonMark, { shape: 'ring', id: 'u-cora', initial: 'C' });
-    expect(withFaces([CORA], ring)).toBe('<i>C</i>');
-    expect(withFaces([{ ...CORA, face: '/x?v=1' }], ring).replace(/^<link rel="preload"[^>]*\/>/, '')).toMatch(/^<span class="wall-ring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="\/x\?v=1" alt="" draggable="false"[^>]*\/><\/span>$/);
+    expect(withFaces([CORA], ring)).toBe('<i class="wall-person-letter" data-person-color="sage">C</i>');
+    expect(withFaces([{ ...CORA, face: '/x?v=1', color: 'sage' as const }], ring).replace(/^<link rel="preload"[^>]*\/>/, '')).toMatch(/^<span class="wall-ring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="\/x\?v=1" alt="" draggable="false"[^>]*\/><\/span>$/);
     // Not in the panel's people (an older server): exactly as before.
     expect(renderToStaticMarkup(ring)).toBe('<i>C</i>');
   });
@@ -139,12 +139,12 @@ describe('the person mark everywhere else the wall shows a person (ISC-10)', () 
   test('in FAMILY\'s rows: a gold ring with their letter in place of the avatar\'s glyph', () => {
     const row = { id: 'u-cora', name: 'Cora', glyph: 'x', due: 2, studied_today: 0, mastered: 1 } as never;
     const html = withFaces([CORA], createElement(WallRemembrall, { people: [row] }));
-    expect(html).toContain('<div class="wall-remembrall-who"><span class="wall-kring" data-size="avatar" data-face="letter" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span><span class="name">Cora</span></div>');
+    expect(html).toContain('<div class="wall-remembrall-who"><span class="wall-kring" data-size="avatar" data-face="letter" data-person-color="sage" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span><span class="name">Cora</span></div>');
     expect(html).not.toContain('class="avatar"');
     expect(renderToStaticMarkup(createElement(WallRemembrall, { people: [row] }))).toContain('<div class="avatar" aria-hidden="true">x</div>');
     // With a face chosen: the same gold ring, her face drawn in it.
-    const face = withFaces([{ ...CORA, face: '/x?v=2' }], createElement(WallRemembrall, { people: [row] }));
-    expect(face).toContain('<span class="wall-kring" data-size="avatar" data-face="photo"><span class="wall-kring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="/x?v=2"');
+    const face = withFaces([{ ...CORA, face: '/x?v=2', color: 'sage' as const }], createElement(WallRemembrall, { people: [row] }));
+    expect(face).toContain('<span class="wall-kring" data-size="avatar" data-face="photo" data-person-color="sage"><span class="wall-kring-pic" role="img" aria-label="Cora"><img class="wall-person-face" data-person-face="" src="/x?v=2"');
     expect(face).not.toContain('class="avatar"');
   });
 
@@ -153,8 +153,8 @@ describe('the person mark everywhere else the wall shows a person (ISC-10)', () 
     expect(mark).toContain('onError={() => setFailed(face)}');
     expect(mark).toContain('const face = chosen && chosen !== failed ? chosen : null;');
     // With no picture the event ring, the FAMILY ring and the progress ring are the letter's.
-    expect(withFaces([CORA], createElement(PersonMark, { shape: 'event', id: 'u-cora', size: 'event' }))).toBe('<span class="wall-kring" data-size="event" data-face="letter" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span>');
-    expect(withFaces([{ ...CORA, face: '/x' }], createElement(PersonMark, { shape: 'event', id: 'u-cora', size: 'event', face: null }))).toContain('data-face="letter"');
+    expect(withFaces([CORA], createElement(PersonMark, { shape: 'event', id: 'u-cora', size: 'event' }))).toBe('<span class="wall-kring" data-size="event" data-face="letter" data-person-color="sage" role="img" aria-label="Cora"><b aria-hidden="true">C</b></span>');
+    expect(withFaces([{ ...CORA, face: '/x', color: 'sage' as const }], createElement(PersonMark, { shape: 'event', id: 'u-cora', size: 'event', face: null }))).toContain('data-face="letter"');
     // Nobody the panel names: an event ring draws nothing, never a stray letter.
     expect(withFaces([CORA], createElement(PersonMark, { shape: 'event', id: 'u-nobody', size: 'event' }))).toBe('');
   });
@@ -196,7 +196,7 @@ describe('the person mark everywhere else the wall shows a person (ISC-10)', () 
 
   test('usePersonFace answers the chosen face or null', () => {
     const Probe = ({ id }: { id: string }) => createElement('i', null, String(usePersonFace(id)));
-    expect(withFaces([{ ...CORA, face: '/f' }], createElement(Probe, { id: 'u-cora' }))).toBe('<i>/f</i>');
+    expect(withFaces([{ ...CORA, face: '/f', color: 'sage' as const }], createElement(Probe, { id: 'u-cora' }))).toBe('<i>/f</i>');
     expect(withFaces([CORA], createElement(Probe, { id: 'u-cora' }))).toBe('<i>null</i>');
     expect(withFaces([CORA], createElement(Probe, { id: 'u-nobody' }))).toBe('<i>null</i>');
   });
@@ -265,7 +265,9 @@ describe('the Today card on the home board: the faces take room only once a face
     let compared = 0;
     for (const calendar of days()) {
       const live = renderToStaticMarkup(createElement(TodayCard, { calendar, now: AT, places: [] }));
-      for (const people of [undefined, [], PEOPLE]) {
+      // An older panel: the family with no colour and no face (Salvia y roble gives everyone a colour).
+      const older = PEOPLE.map((each) => ({ ...each, color: undefined })) as unknown as WallPerson[];
+      for (const people of [undefined, [], older]) {
         const built = board(calendar, people);
         expect(today(built), `${calendar.events.length} events, ${people ? people.length : 'no'} people`).toBe(live);
         expect(built).not.toContain('data-place="people"');
@@ -273,12 +275,14 @@ describe('the Today card on the home board: the faces take room only once a face
       }
     }
     expect(compared).toBe(30 * 3);
-    expect(wallPlacesToday(['people'], undefined, DAY, undefined, AT, PEOPLE)).toEqual([]);
+    expect(wallPlacesToday(['people'], undefined, DAY, undefined, AT, PEOPLE.map((each) => ({ ...each, color: undefined })) as unknown as WallPerson[])).toEqual([]);
+    // With their colours, the family wears its marks on Today's rows.
+    expect(wallPlacesToday(['people'], undefined, DAY, undefined, AT, PEOPLE)).toEqual(['people']);
     expect(wallPlacesToday(['people'], undefined, DAY, undefined, AT, undefined)).toEqual([]);
   });
 
   test('once a face is chosen every row wears its faces, and the card keeps at most one row fewer than the live card, counted on its more line', () => {
-    const chosen = PEOPLE.map((p, i) => (i === 1 ? { ...p, face: '/api/panel/m/pensieve/face/u-cora?v=0a0b0c0d' } : p));
+    const chosen = PEOPLE.map((p, i) => (i === 1 ? { ...p, face: '/api/panel/m/pensieve/face/u-cora?v=0a0b0c0d', color: 'sage' as const } : p));
     expect(wallPlacesToday(['people'], undefined, DAY, undefined, AT, chosen)).toEqual(['people']);
     let fewer = 0;
     for (const calendar of days()) {

@@ -18,7 +18,8 @@
  */
 
 import { audit } from '../../audit.ts';
-import { demoFacePath, demoImageResponse, isPensieveDemo } from '../../demo/index.ts';
+import { demoFacePath, demoHasFace, demoImageResponse, isPensieveDemo } from '../../demo/index.ts';
+import { personColorAt, type PersonColor } from '../../../shared/person-colors.ts';
 import type { DB, Migration } from '../../db.ts';
 import { badRequest, HttpError, notFound } from '../../lib/http.ts';
 import type { PanelAnswer } from '../../lib/lane-seams.ts';
@@ -48,7 +49,7 @@ const FILE = 'pensieve/faces.json';
 export const FILES: readonly string[] = [FILE];
 
 /** One family member as the wall draws them: shaped like `WallPerson` in `client/src/api.ts`. */
-export type WallPersonView = { id: string; name: string; names: string[]; face: string | null };
+export type WallPersonView = { id: string; name: string; names: string[]; face: string | null; color: PersonColor };
 
 // ── the names a title may call someone ──────────────────────────────────────
 
@@ -106,7 +107,7 @@ export function cleanNames(raw: unknown): string[] {
 // ── the stored rows ──────────────────────────────────────────────────────────
 
 type FaceRow = { user_id: string; person_id: string | null; names: string };
-type Member = { id: string; name: string; username: string | null };
+type Member = { id: string; name: string; username: string | null; color?: string | null };
 
 function faceRows(db: DB): Map<string, { personId: string | null; names: string[] }> {
   const rows = db.query<FaceRow, []>('SELECT user_id, person_id, names FROM pensieve_faces ORDER BY user_id').all();
@@ -117,7 +118,7 @@ function faceRows(db: DB): Map<string, { personId: string | null; names: string[
 function members(db: DB): Member[] {
   return db.query<Member, []>(
     // guests: filtered by helper: SQL role clause; every name handed out goes through nameFor for its viewer
-    "SELECT id, name, username FROM users WHERE role <> 'guest' AND disabled_at IS NULL ORDER BY sort, name",
+    "SELECT id, name, username, color FROM users WHERE role <> 'guest' AND disabled_at IS NULL ORDER BY sort, name",
   ).all();
 }
 
@@ -175,14 +176,16 @@ export function wallFaceSrc(userId: string, personId: string): string {
 export function panelPeople(ctx: ViewCtx): WallPersonView[] | undefined {
   const rows = faceRows(ctx.db);
   const demo = isPensieveDemo(ctx.db);
-  return members(ctx.db).map((member) => {
+  return members(ctx.db).map((member, index) => {
     const row = rows.get(member.id);
     const face = knownFace(ctx.db, row?.personId ?? null);
     return {
       id: member.id,
       name: nameFor(ctx.db, member.id, member.name, null),
       names: namesOf(member, row?.names),
-      face: face ? wallFaceSrc(member.id, face) : demo ? wallFaceSrc(member.id, '00000000') : null,
+      // The demo's sample faces belong to the demo family; anyone else is drawn by their letter in their colour.
+      face: face ? wallFaceSrc(member.id, face) : demo && demoHasFace(member.name) ? wallFaceSrc(member.id, '00000000') : null,
+      color: personColorAt(member.color, index),
     };
   });
 }
