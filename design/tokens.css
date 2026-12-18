@@ -125,17 +125,22 @@
   --kit-koin-edge:  rgba(115,86,20,.18);   /* the pill's pressed lip */
   --kit-ring-dark:  #5a4310;               /* a face ring's outer keyline */
   /* The Daily Burrow's newsprint (approved mockup beats-3): its own paper and ink, the same in every look. */
-  --news-paper:   #f6ecd4;
-  --news-paper-2: #efe2c3;                 /* the back of a turning page */
-  --news-ink:     #231a12;
-  --news-ink-2:   #5a4a35;
-  --news-rule:    #3a2c1c;
-  --news-fold:    rgba(90,62,20,.07);      /* the sheet's centre fold, and its light edge */
-  --news-fold-lit: rgba(255,255,255,.22);
-  --news-age:     rgba(120,84,30,.16);     /* the sheet's yellowed edge */
-  --news-dot:     rgba(58,44,28,.22);      /* the dot screen printed over the photograph */
-  --news-vign:    rgba(35,26,18,.45);      /* the photograph's darkened edge */
-  --news-lift:    rgba(255,248,225,.55);   /* a turning page's lifting edge */
+  /* The Diario is a broadsheet front page (2026-12-18): white sheet, near-black ink, grey hairlines. */
+  --news-paper:   #ffffff;
+  --news-paper-2: #f4f4f4;                 /* the back of a turning page, and the empty photo */
+  --news-ink:     #121212;
+  --news-ink-2:   #4a4a4a;
+  --news-rule:    #121212;                 /* the heavy rules: under the head, over the foot */
+  --news-hair:    #dfdfdf;                 /* the hairlines between columns and rows */
+  --news-fold:    rgba(0,0,0,0);           /* no fold, no age: a clean sheet */
+  --news-fold-lit: rgba(0,0,0,0);
+  --news-age:     rgba(0,0,0,0);
+  --news-dot:     rgba(0,0,0,0);           /* no dot screen over the photograph */
+  --news-vign:    rgba(0,0,0,0);
+  --news-lift:    rgba(255,255,255,.55);   /* a turning page's lifting edge */
+  --news-mast:    'UnifrakturMaguntia', 'Source Serif 4 Variable', Georgia, serif;
+  --news-serif:   'Source Serif 4 Variable', Georgia, serif;
+  --news-sans:    'Libre Franklin', 'Figtree Variable', system-ui, sans-serif;
   /* The wall Map's iron-gall ink (run ISA burrow-wall-map ISC-15): a hand-inked plan on the
      parchment, the same in every look as the newsprint's ink is. Both are card inks (the
      parchment paints its own background); --map-ink also letters the room names. */

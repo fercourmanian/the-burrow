@@ -557,9 +557,13 @@ describe('what it says', () => {
     expect(words).toContain('¡Todo listo!');
     expect(html).toContain('data-done="true"');
     expect(html).toContain('wall-front-tick');
-    // Nothing missing is drawn as an empty item: no dinner, no countdown, no note says so once, in words.
-    const bare = text(draw({ panel: panel({ blocks: { grocery: { items: [] }, owlery: { flights: [], broadcasts: [], note: null }, calendar: calendar([]) } }) }));
-    expect(bare).toContain('Todavía no hay cena, cuenta regresiva ni nota en la pared');
+    // Nothing missing is drawn as an empty item: no countdown and no note draw nothing, and a day with no dinner
+    // says so in words (the approved broadsheet mockup, 2026-12-18).
+    const bareHtml = draw({ panel: panel({ blocks: { grocery: { items: [] }, owlery: { flights: [], broadcasts: [], note: null }, calendar: calendar([]) } }) });
+    const bare = text(bareHtml);
+    expect(bare).toContain('La cena está por decidirse');
+    expect(bareHtml).not.toContain('data-front-item="countdown"');
+    expect(bareHtml).not.toContain('data-front-item="note"');
     expect(bare).toContain('Hoy no hay nada más en el calendario');
   });
 

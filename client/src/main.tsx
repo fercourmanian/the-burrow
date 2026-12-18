@@ -6,6 +6,14 @@ import { personActed } from './kept.ts';
 import '@fontsource-variable/figtree/wght.css';
 import '@fontsource-variable/figtree/wght-italic.css';
 import '@fontsource/permanent-marker/latin-400.css';
+// The newspaper's three faces (the Diario front page): a blackletter masthead, a serif for headlines, a sans for labels.
+import '@fontsource/unifrakturmaguntia/400.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/libre-franklin/latin-400.css';
+import '@fontsource/libre-franklin/latin-500.css';
+import '@fontsource/libre-franklin/latin-600.css';
+import '@fontsource/libre-franklin/latin-700.css';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';

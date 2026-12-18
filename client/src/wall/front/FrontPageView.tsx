@@ -115,6 +115,7 @@ function Fitted({ as: Tag = 'span', className, sizes, text, lines = 2 }: { as?: 
 
 const TITLE_SIZES = [32, 30, 28, 26, 24] as const;
 const H2_SIZES = [37, 35, 33, 31, 29, 27] as const;
+const H3_SIZES = [28, 26, 24, 22] as const;
 const WHO_SIZES = [30, 28, 26, 24] as const;
 const STOP_SIZES = [34, 32, 30, 28, 26] as const;
 const COUNT_NAME_SIZES = [28, 26, 24, 22] as const;
@@ -241,8 +242,9 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const house = panel?.branding?.houseName?.trim() || 'la casa';
   const headline = (
     <div className="wall-front-hl">
-      <span className="wall-front-headline">{lead ? (album ? 'FOTÓN' : leadHeadline(lead.shown.slide.year, now)) : 'Hoy no hay fotos'}</span>
-      {lead ? <span className="wall-front-byline">del álbum familiar</span> : null}
+      <span className="wall-front-byline">{album ? 'FOTÓN · del álbum de la familia' : 'Un día como hoy'}</span>
+      <span className="wall-front-headline">{lead ? leadHeadline(lead.shown.slide.year, now) : 'Hoy el álbum no tiene foto para este día'}</span>
+      <span className="wall-front-deck">{lead ? (album ? 'Del álbum compartido de la familia. Tocala para verla entera.' : 'Fotos de este mismo día, en otros años.') : 'Mañana vuelve a buscar una. Las fotos nuevas del álbum aparecen solas.'}</span>
     </div>
   );
   const aheadRef = useRef<HTMLDivElement>(null);
@@ -253,41 +255,27 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const caption = lead ? (album ? albumCaption(lead.shown.slide) : leadCaption(lead.shown.slide, now)) : null;
   const faces = lead ? captionPeople(lead.shown.slide, people) : [];
 
+  const soon = comingCountdowns(blocks?.calendar?.countdowns, day).slice(1, 3);
+  const heldWords = held ? `${held === 1 ? 'Una historia guardada' : `${countWords(held)[0]!.toUpperCase()}${countWords(held).slice(1)} historias guardadas`} · ver adentro` : null;
+
   return (
     <div className="wall-front" data-front="layer" data-front-leaving={leaving ? 'true' : undefined} role="region" aria-label={title}>
       <div className="wall-front-paper">
         <div className="wall-front-head">
-          {weatherHeld ? (
-            <div className="wall-front-ear wall-front-ear-held" data-front-ear="weather" data-front-held="">
-              <div className="wall-front-k">Clima</div>
-              <div className="wall-front-big">Sin datos</div>
-              <div className="wall-front-s">{lost ? 'La casa no respondió' : 'La casa no mandó datos'}</div>
-            </div>
-          ) : (
-            <div className="wall-front-ear" data-front-ear="weather">
-              <div className="wall-front-k">Clima</div>
-              <div className="wall-front-wxrow">
-                <KitPicture place="wx" name={sky.mark} on="card" size={54} kit={kit} />
-                {sky.temperature ? <b>{sky.temperature}</b> : null}
-              </div>
-              <div className="wall-front-s">{sky.kind === 'old' ? `${sky.word}, ${sky.age}` : sky.word}</div>
-              {today?.high || today?.low ? <div className="wall-front-s">{[today.high ? `Máx. ${today.high}` : null, today.low ? `Mín. ${today.low}` : null].filter(Boolean).join(' · ')}</div> : null}
-            </div>
-          )}
+          <div className="wall-front-ear wall-front-ear-date" data-front-ear="date">
+            <b className="wall-front-dc">{frontDate(now)}</b>
+            <span className="wall-front-dl">{`${frontIssue(now)} · Edición de la ${edition.toLowerCase()}`}</span>
+            {heldWords ? <span className="wall-front-dr" data-front-held="">{heldWords}</span> : null}
+          </div>
           <Masthead kit={kit} title={title} />
-          <div className="wall-front-ear" data-front-ear="clock">
-            <div className="wall-front-k">{edition}</div>
+          <div className="wall-front-ear wall-front-ear-clock" data-front-ear="clock">
             <div className="wall-front-tm">{clock.time}</div>
-            <div className="wall-front-s wall-front-half">{clock.half}</div>
+            <div className="wall-front-s wall-front-half">{clock.half || 'en casa'}</div>
           </div>
         </div>
 
-        <div className="wall-front-dline">
-          <span className="wall-front-dl">{frontIssue(now)}</span>
-          <b className="wall-front-dc">{frontDate(now)}</b>
-          <span className="wall-front-dr" data-front-held={held ? '' : undefined}>
-            {held ? `${held === 1 ? 'Una historia guardada' : `${countWords(held)[0]!.toUpperCase()}${countWords(held).slice(1)} historias guardadas`} · ver adentro` : `Edición de la ${edition.toLowerCase()}`}
-          </span>
+        <div className="wall-front-dline" aria-hidden="true">
+          <span>La foto</span><span>Esta noche</span><span>Falta poco</span><span>La agenda</span><span>Tareas</span><span>El tiempo</span>
         </div>
 
         <div className="wall-front-body">
@@ -298,7 +286,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
               <LeadPhoto shown={lead.shown} coming={lead.coming} held={motionHeld} onOpen={onOpen} onClipFailed={onClipFailed} />
             ) : (
               <div className="wall-front-nophoto" data-front-nophoto="">
-                <p>No hay fotos de este día en otros años</p>
+                <p>Sin foto hoy</p>
               </div>
             )}
 
@@ -311,73 +299,75 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
                   {caption.who ? <Fitted className="wall-front-who" sizes={WHO_SIZES} text={caption.who} /> : null}
                   <span className="wall-front-capwhen">{caption.when}</span>
                 </span>
+                <span className="wall-front-credit">{album ? 'Foto: álbum de la familia' : 'Foto: El Pensadero'}</span>
               </div>
             ) : null}
           </div>
 
-          <div className="wall-front-news">
-            <div className="wall-front-col" data-front-col="ahead" ref={aheadRef}>
-              <div className="wall-front-item" data-front-item="ahead">
-                <div className="wall-front-kick">Lo que queda del día</div>
-                {calendarHeld ? (
-                  <Held
-                    head="El calendario no respondió"
-                    lines={[
-                      lost ? 'La pared perdió la conexión con la casa, así que no se imprimen los eventos del día.' : `El calendario familiar no llegó a ${house}${lastHeard ? ` desde las ${lastHeard}` : ' hoy'}.`,
-                      'No se imprime nada viejo en su lugar.',
-                    ]}
-                    when={lost ?? (lastHeard ? `Última vez a las ${lastHeard}` : null)}
-                  />
-                ) : (
-                  <>
-                    <Fitted as="div" className="wall-front-h2" sizes={H2_SIZES} text={aheadHeadline(ahead.rows.length + ahead.more)} />
-                    {ahead.rows.length ? (
-                      <div className="wall-front-evs">
-                        {ahead.rows.map((row) => (
-                          <div key={row.id} className="wall-front-e" data-front-event={row.kind}>
-                            <div className="wall-front-etop">
-                              <time>{row.time}{row.kind === 'next' ? <span className="wall-front-soon">{row.flag === 'Pasando ahora' ? 'ahora' : 'sigue'}</span> : null}</time>
-                              <EventPeople title={row.title} past={false} work={workOf(calendar, row.id)} />
-                            </div>
-                            <Fitted className="wall-front-et" sizes={TITLE_SIZES} text={row.title} />
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
-                  </>
-                )}
+          <div className="wall-front-col" data-front-col="side" ref={aheadRef}>
+            <div className="wall-front-item" data-front-item="dinner">
+              <div className="wall-front-kick">Esta noche</div>
+              <div className="wall-front-h2 wall-front-dish" data-front-quiet={dish ? undefined : ''}>{dish ?? 'La cena está por decidirse'}</div>
+              <div className="wall-front-sub">{dish ? 'La cena de hoy, anotada en el teléfono o dicha a Pat.' : 'Se anota en el teléfono o se le dice a Pat.'}</div>
+            </div>
+            {countdown ? (
+              <div className="wall-front-item" data-front-item="countdown">
+                <div className="wall-front-kick">Falta poco</div>
+                <Countdown countdown={countdown} />
+                {soon.length ? (
+                  <ul className="wall-front-soonlist">
+                    {soon.map((entry) => <li key={entry.id} data-front-countdown={entry.id}><span>{entry.label}</span><b>{entry.words}</b></li>)}
+                  </ul>
+                ) : null}
               </div>
+            ) : null}
+            <div className="wall-front-item" data-front-item="ahead">
+              <div className="wall-front-kick">La agenda</div>
+              {calendarHeld ? (
+                <Held
+                  head="El calendario no respondió"
+                  lines={[
+                    lost ? 'La pared perdió la conexión con la casa, así que no se imprimen los eventos del día.' : `El calendario familiar no llegó a ${house}${lastHeard ? ` desde las ${lastHeard}` : ' hoy'}.`,
+                  ]}
+                  when={lost ?? (lastHeard ? `Última vez a las ${lastHeard}` : null)}
+                />
+              ) : (
+                <>
+                  <Fitted as="div" className="wall-front-h3" sizes={H3_SIZES} text={aheadHeadline(ahead.rows.length + ahead.more)} />
+                  {ahead.rows.length ? (
+                    <div className="wall-front-evs">
+                      {ahead.rows.map((row) => (
+                        <div key={row.id} className="wall-front-e" data-front-event={row.kind}>
+                          <time>{row.time}{row.kind === 'next' ? <span className="wall-front-soon">{row.flag === 'Pasando ahora' ? 'ahora' : 'sigue'}</span> : null}</time>
+                          <Fitted className="wall-front-et" sizes={TITLE_SIZES} text={row.title} />
+                          <EventPeople title={row.title} past={false} work={workOf(calendar, row.id)} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </>
+              )}
             </div>
+          </div>
 
-            <div className="wall-front-col" data-front-col="side">
-              {dish ? (
-                <div className="wall-front-item" data-front-item="dinner">
-                  <div className="wall-front-kick"><KitPicture place="mark" name="dinner" on="card" size={34} kit={kit} />La cena de esta noche</div>
-                  <Fitted as="div" className="wall-front-h2" sizes={H2_SIZES} text={dish} />
+          <div className="wall-front-col wall-front-rail" data-front-col="rail">
+            {weatherHeld ? (
+              <div className="wall-front-wx wall-front-ear-held" data-front-ear="weather" data-front-held="">
+                <div className="wall-front-big">Sin datos</div>
+                <div className="wall-front-s">{lost ? 'La casa no respondió' : 'La casa no mandó datos'}</div>
+              </div>
+            ) : (
+              <div className="wall-front-wx" data-front-ear="weather">
+                <KitPicture place="wx" name={sky.mark} on="card" size={58} kit={kit} />
+                <div>
+                  {sky.temperature ? <b>{sky.temperature}</b> : null}
+                  <div className="wall-front-s">{sky.kind === 'old' ? `${sky.word}, ${sky.age}` : sky.word}</div>
+                  {today?.high || today?.low ? <div className="wall-front-s">{[today.high ? `Máx. ${today.high}` : null, today.low ? `Mín. ${today.low}` : null].filter(Boolean).join(' · ')}</div> : null}
                 </div>
-              ) : null}
-              {countdown ? (
-                <div className="wall-front-item" data-front-item="countdown">
-                  <div className="wall-front-kick"><KitPicture place="mark" name="countdown" on="card" size={34} kit={kit} />Cuenta regresiva</div>
-                  <Countdown countdown={countdown} />
-                </div>
-              ) : null}
-              {strokes.length ? (
-                <div className="wall-front-item" data-front-item="note">
-                  <div className="wall-front-kick"><KitPicture place="mark" name="note" on="card" size={34} kit={kit} />Aviso</div>
-                  <div className="wall-front-notice" role="img" aria-label="La nota de la familia"><i className="wall-front-pin" /><NoteSheet strokes={strokes} className="wall-front-ink" /></div>
-                </div>
-              ) : null}
-              {!dish && !countdown && !strokes.length ? (
-                <div className="wall-front-item" data-front-item="quiet">
-                  <div className="wall-front-kick">En casa</div>
-                  <div className="wall-front-sub">Todavía no hay cena, cuenta regresiva ni nota en la pared</div>
-                </div>
-              ) : null}
-            </div>
-
+              </div>
+            )}
             <div className="wall-front-chores" data-front-item="chores">
-              <div className="wall-front-kick">El parte de tareas {board ? <em>{`${tasksPartLine(board)}, a las ${clock.time}`}</em> : null}</div>
+              <div className="wall-front-kick">El parte de tareas</div>
               {rings.length ? (
                 <div className="wall-front-girls" data-count={rings.length} ref={girlsRef}>
                   {rings.map((ring) => (
@@ -392,14 +382,21 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
                   ))}
                 </div>
               ) : <div className="wall-front-sub">{board ? 'Hoy no hay listas de tareas' : 'Hoy no hay listas de tareas en la pared'}</div>}
+              {board ? <div className="wall-front-when">{`${tasksPartLine(board)}, a las ${clock.time}`}</div> : null}
             </div>
+            {strokes.length ? (
+              <div className="wall-front-item" data-front-item="note">
+                <div className="wall-front-kick">Aviso</div>
+                <div className="wall-front-notice" role="img" aria-label="La nota de la familia"><NoteSheet strokes={strokes} className="wall-front-ink" /></div>
+              </div>
+            ) : null}
           </div>
         </div>
 
         <div className="wall-front-foot">
-          <span>{lead ? 'Tocá la foto para abrir el álbum en esta imagen' : 'El álbum familiar no tiene fotos para hoy'}</span>
+          <span>{lead ? 'Tocá la foto para abrir el álbum' : 'El álbum no tiene foto para hoy'}</span>
           <span className="wall-front-mid">{title} · Página uno</span>
-          <span>Tocá en cualquier otro lado para volver a la pared</span>
+          <span>Tocá en otro lado para volver a la pared</span>
         </div>
       </div>
     </div>
