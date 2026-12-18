@@ -79,3 +79,39 @@
 .pk-amount { min-height: 56px; border: 0; border-radius: 20px; background-color: var(--surface); color: var(--ink); font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; }
 .pk-amount[aria-pressed="true"] { background-color: var(--house-yellow); color: var(--on-house); }
 .pk-why { width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background-color: var(--surface); color: var(--ink); font: inherit; font-size: 17px; }
+
+/* The parents' Compras page (paso 4). */
+.ps-add { margin-bottom: 12px; background-color: var(--surface); }
+.ps-item span { display: flex; flex-direction: column; }
+.ps-item b { font-size: 17px; font-weight: 600; }
+.ps-item small { font-size: 14px; color: var(--ink-2); }
+.ps-din { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.ps-din b { flex: none; width: 64px; }
+.ps-empty { color: var(--ink-2); opacity: .75; }
+.ps-din-edit { align-items: center; cursor: default; }
+.ps-din-edit .ph-add { flex: 1; min-width: 0; }
+
+/* The parents' La casa page (paso 4). */
+.pc-scenes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.pc-scene { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 20px; border: 0; border-radius: var(--radius-pill); background-color: var(--surface); color: var(--ink); font: inherit; font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; }
+.pc-scene svg { width: 20px; height: 20px; fill: var(--house-yellow); }
+.pc-scene:disabled { opacity: .6; }
+.pc-scene.ph-dark { background-color: var(--house-green); color: var(--on-charcoal); }
+.pc-floor { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.pc-floor b { display: block; font-size: 17px; }
+.pc-floor span { font-size: 14px; color: var(--ink-2); }
+.pc-now { display: flex; align-items: center; gap: 12px; }
+.pc-now b { display: block; font-size: 18px; }
+.pc-now span { font-size: 14px; color: var(--ink-2); }
+.pc-art { flex: none; border-radius: 12px; object-fit: cover; }
+.pc-disc { flex: none; width: 56px; height: 56px; border-radius: 50%; background-color: var(--house-green); box-shadow: inset 0 0 0 22px var(--house-green), inset 0 0 0 28px var(--bg); }
+.pc-ctl { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 12px 0; }
+.pc-ctl button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background-color: var(--bg); color: var(--ink); cursor: pointer; }
+.pc-ctl .pc-play { width: 64px; height: 64px; background-color: var(--house-green); color: var(--on-charcoal); }
+.pc-ctl svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pc-ctl button:disabled { opacity: .6; }
+.pc-vol { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.pc-vol input { flex: 1; accent-color: var(--house-green); }
+.pc-spk { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.pc-spk select { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background-color: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; }
+.pk .ph-said { margin: 0 0 12px; }

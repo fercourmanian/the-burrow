@@ -28,6 +28,8 @@ import {
 import { LAST_HOUSE_NAME, SignIn } from './screens/SignIn.tsx';
 import { ParentHome } from './screens/ParentHome.tsx';
 import { ParentKids } from './screens/ParentKids.tsx';
+import { ParentShopping } from './screens/ParentShopping.tsx';
+import { ParentHouse } from './screens/ParentHouse.tsx';
 import { Home } from './screens/Home.tsx';
 import { Owlery } from './screens/Owlery.tsx';
 import { Review } from './screens/Review.tsx';
@@ -457,7 +459,7 @@ export function App() {
     ) : path === '/chicos' && me.role === 'admin' ? (
       <ParentKids key={me.id} me={me} go={go} />
     ) : path === '/casa' && me.role === 'admin' ? (
-      <Map />
+      <ParentHouse key={me.id} go={go} />
     ) : path === '/tasks/family' && me.role === 'admin' ? (
       <TasksFamily key={me.id} go={go} />
     ) : path === '/tasks/keeper' && me.role === 'admin' ? (
@@ -467,7 +469,7 @@ export function App() {
     ) : path === '/tasks' && me.role !== 'guest' ? (
       <Tasks me={me} go={go} />
     ) : path === '/grocery' ? (
-      <Grocery me={me} />
+      me.role === 'admin' ? <ParentShopping key={me.id} /> : <Grocery me={me} />
     ) : path === '/calendar/keeper' && canOpenCalendarKeeper(me.role) ? (
       <CalendarKeeper />
     ) : path === '/calendar' ? (
