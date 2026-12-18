@@ -34,7 +34,7 @@ export const WALL_MAP_WIPE_MS = 700;
 /** The house's own words; the film's are never drawn (parent ISC-108). */
 export const WALL_MAP_WORDS = {
   cartoucheTop: 'DE LA FAMILIA',
-  cartoucheTitle: 'Mapa de La Madriguera',
+  cartoucheTitle: 'Mapa de la casa',
   cartoucheSub: 'dibujado por la casa misma',
   floor1: 'PLANTA BAJA',
   floor2: 'PLANTA ALTA',

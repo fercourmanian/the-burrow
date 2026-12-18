@@ -236,3 +236,8 @@
 :root[data-theme="base"] .wall-month-key-bar { width: 56px; height: 26px; border-radius: 999px; background-color: var(--surface-2); }
 :root[data-theme="base"] .wall-month-sync { color: var(--ink-2); }
 :root[data-theme="base"] .wall-month-num.is-today { align-self: stretch; padding-right: 14px; }
+/* A day's events never grow taller than the day: one event keeps two lines, several keep one each, and the rest of a
+   title waits in the day's card. Without this one long title filled the day and the fit (WallMonth.tsx) fell back to
+   "2 cosas". */
+:root[data-theme="base"] .wall-month-chip > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: normal; }
+:root[data-theme="base"] .wall-month-list:has(> [data-month-chip] ~ [data-month-chip]) .wall-month-chip > span { -webkit-line-clamp: 1; }
