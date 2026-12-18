@@ -10,6 +10,7 @@
 import { notFound } from '../../lib/http.ts';
 import type { DB } from '../../db.ts';
 import { dayOf, tz } from '../calendar/time.ts';
+import { icloudConfig } from './icloud.ts';
 import { immichConfig, searchMetadata, searchMetadataPage, searchSmart, type ImmichConfig } from './immich.ts';
 import { agoWords, rankImages, renderItem, storedItems, uuid, type PensieveItem, type PensieveStatus, type StoredItem } from './items.ts';
 import { familyPerson, mappedNames, mappedUsers, mappingRows } from './mapping.ts';
@@ -42,11 +43,13 @@ type StoredView = {
   years: { year: number; ago: string; count: number; videos: number; items: StoredItem[]; live?: StoredItem[] }[];
   total: number;
   library: LibraryYear[];
+  /** No photo of the album was taken on this date: these are a few of its photos instead ("Del álbum"). */
+  album?: true;
 };
 
 /** The stored set, or null when there is none to show (unconfigured counts as none unless demo mode is active). */
 function storedView(db: DB): StoredView | null {
-  if (!immichConfig()) {
+  if (!immichConfig() && !icloudConfig()) {
     return isPensieveDemo(db) ? demoPensieveStoredView() : null;
   }
   const stored = storedToday(db);
@@ -64,6 +67,7 @@ function storedView(db: DB): StoredView | null {
       ago: agoWords(thisYear - year.year),
     })),
     library: Array.isArray(stored.payload.library) ? stored.payload.library : [],
+    ...(stored.payload.album === true ? { album: true as const } : {}),
   };
 }
 
@@ -448,7 +452,8 @@ export async function wallDayView(db: DB, rawYear: unknown, at: number): Promise
   const cfg = immichConfig();
   const year = yearParam(rawYear);
   const held = year === null ? undefined : stored?.years.find((one) => one.year === year && one.items.some((item) => item.kind === 'image'));
-  if (stored && !cfg && isPensieveDemo(db) && year !== null && held) {
+  // In demo mode, and with the shared album (which keeps every photo of the day it has), the stored year is the whole day.
+  if (stored && !cfg && (isPensieveDemo(db) || icloudConfig()) && year !== null && held) {
     const names = mappedNames(db, null);
     return {
       status: 'ok',
@@ -537,7 +542,8 @@ export function wallImageIds(db: DB): Set<string> {
 
 export function panelView(db: DB, at: number) {
   const { asOf, slides } = slidesView(db);
-  return { status: statusOf(asOf, at), asOf, slides };
+  const album = storedView(db)?.album === true;
+  return { status: statusOf(asOf, at), asOf, slides, ...(album ? { album: true as const } : {}) };
 }
 
 /** Named, unhidden people as the family sees them, mapping applied. */

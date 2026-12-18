@@ -8,6 +8,11 @@
  * sync replaces the stored set; a failed one leaves the last good set serving
  * with its `asOf` (C14), and it reads as `stale` once that is 45 minutes old.
  *
+ * Without Immich, a shared Apple Photos album (`icloud.ts`) stands in: the
+ * same poll reads the album and keeps every earlier year's photos on today's
+ * date; a day the album has none of keeps a handful of its photos instead,
+ * marked `album`, so the wall shows "Del álbum" rather than nothing.
+ *
  * Reads never reach Immich from here. The home row, the wall and `/today`
  * render the stored set, so a slow or absent Immich cannot slow them down.
  */
@@ -15,6 +20,7 @@
 import type { DB } from '../../db.ts';
 import { dayOf, shiftDay, startOfDay, tz } from '../calendar/time.ts';
 import { ImmichError, immichConfig, listPeople, searchMetadataAll, timelineBuckets, type ImmichConfig, type TimelineBucket } from './immich.ts';
+import { albumAssets, IcloudError, icloudConfig, type AlbumAsset, type IcloudConfig } from './icloud.ts';
 import { assetPeople, rankImages, rankYear, storedItems, type PensieveStatus, type StoredItem, type StoredPerson } from './items.ts';
 import { sweepOrphans } from './cache.ts';
 import { isPensieveDemo } from '../../demo/index.ts';
@@ -45,7 +51,7 @@ export type LibraryYear = { year: number; count: number };
  * first. `library` rides with the day because the same bucket read finds
  * both; a set stored before it existed reads as an empty library.
  */
-export type TodayPayload = { total: number; years: StoredYear[]; library?: LibraryYear[] };
+export type TodayPayload = { total: number; years: StoredYear[]; library?: LibraryYear[]; album?: true };
 
 type SyncRow = {
   kind: 'today' | 'people';
@@ -84,7 +90,7 @@ export function storedPeople(db: DB): { asOf: string; people: StoredPerson[] } |
 
 /** The contract's status in one place, so every surface answers the same. */
 export function statusOf(asOf: string | null, at: number): PensieveStatus {
-  if (!immichConfig() && !isPensieveDemo()) return 'not_connected';
+  if (!immichConfig() && !icloudConfig() && !isPensieveDemo()) return 'not_connected';
   if (!asOf) return 'offline';
   const stamp = Date.parse(asOf);
   return Number.isNaN(stamp) || at - stamp > STALE_AFTER_MS ? 'stale' : 'ok';
@@ -109,7 +115,8 @@ function recordFailure(db: DB, kind: SyncRow['kind'], message: string, at: numbe
 }
 
 function failureText(error: unknown): string {
-  return error instanceof ImmichError ? error.message : 'Pensieve could not read Immich';
+  if (error instanceof ImmichError || error instanceof IcloudError) return error.message;
+  return 'Pensieve could not read its photos';
 }
 
 /** `2016-02-29` exists; `2017-02-29` does not, and that year simply has no such day. */
@@ -213,6 +220,58 @@ export async function pullPeople(cfg: ImmichConfig, signal?: AbortSignal): Promi
   return assetPeople(await listPeople(cfg, signal));
 }
 
+/** How many of the album's photos stand in on a day it has no memory for. */
+export const ALBUM_PICKS = 6;
+
+/** A small, steady number for `text`: the same day deals the same photos all day. */
+function hashOf(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+function albumItem(asset: AlbumAsset): StoredItem {
+  return {
+    id: asset.id, kind: asset.kind, year: Number(asset.takenAt.slice(0, 4)), takenAt: asset.takenAt,
+    people: [], place: null, durationSec: null, w: asset.w, h: asset.h,
+  };
+}
+
+/** Items as years, newest first, as Immich's day is stored. */
+function asYears(items: StoredItem[]): StoredYear[] {
+  const byYear = new Map<number, StoredItem[]>();
+  for (const item of items) byYear.set(item.year, [...(byYear.get(item.year) ?? []), item]);
+  return [...byYear].sort((a, b) => b[0] - a[0]).map(([year, list]) => ({
+    year, count: list.length, videos: list.filter((item) => item.kind === 'video').length, items: list,
+  }));
+}
+
+/**
+ * The album's memories for `day`: every earlier year's photos and videos taken
+ * on that local date. A day with no photo of its own deals ALBUM_PICKS of the
+ * album's photos, the same ones all day, and is marked `album`.
+ */
+export function albumToday(assets: readonly AlbumAsset[], day: string): TodayPayload {
+  const thisYear = Number(day.slice(0, 4));
+  const items = assets.map(albumItem).filter((item) => Number.isInteger(item.year) && item.year > 1900);
+  const library = [...items.reduce((m, item) => m.set(item.year, (m.get(item.year) ?? 0) + 1), new Map<number, number>())]
+    .map(([year, count]) => ({ year, count })).sort((a, b) => b.year - a.year);
+  const onDay = items.filter((item) => item.takenAt.slice(5, 10) === day.slice(5, 10) && item.year < thisYear);
+  if (onDay.some((item) => item.kind === 'image')) {
+    const years = asYears(onDay);
+    return { total: onDay.length, years, library };
+  }
+  const picks = items.filter((item) => item.kind === 'image')
+    .sort((a, b) => hashOf(`${day}:${a.id}`) - hashOf(`${day}:${b.id}`) || a.id.localeCompare(b.id))
+    .slice(0, ALBUM_PICKS);
+  return { total: picks.length, years: asYears(picks), library, album: true };
+}
+
+/** Read the album now and keep today's set from it. */
+export async function pullAlbumToday(cfg: IcloudConfig, day: string, signal?: AbortSignal): Promise<TodayPayload> {
+  return albumToday(await albumAssets(cfg, signal, true), day);
+}
+
 export type SyncOutcome = { result: 'dormant' | 'synced' | 'failed'; day?: string; years?: number; total?: number; people?: number; error?: string };
 
 type Runtime = { timer?: ReturnType<typeof setInterval>; flight?: Promise<SyncOutcome> };
@@ -233,8 +292,22 @@ export function syncPensieve(db: DB, at = Date.now()): Promise<SyncOutcome> {
   if (rt.flight) return rt.flight;
   const flight = (async (): Promise<SyncOutcome> => {
     const cfg = immichConfig();
-    if (!cfg) return { result: 'dormant' };
+    const album = cfg ? null : icloudConfig();
+    if (!cfg && !album) return { result: 'dormant' };
     const day = dayOf(at, tz());
+    if (!cfg && album) {
+      // The album knows no one by name: the people half stays as it is.
+      try {
+        const payload = await pullAlbumToday(album, day);
+        recordGood(db, 'today', day, payload, at);
+        return { result: 'synced', day, years: payload.years.length, total: payload.total, people: 0 };
+      } catch (e) {
+        const message = failureText(e);
+        recordFailure(db, 'today', message, at);
+        return { result: 'failed', day, error: message };
+      }
+    }
+    if (!cfg) return { result: 'dormant' };
     let people: StoredPerson[] | null = null;
     let error: string | undefined;
     try {
@@ -280,8 +353,9 @@ function logOutcome(outcome: SyncOutcome): void {
  * finds the new date, so the set rolls within one poll (C13).
  */
 export function startPensieve(db: DB): void {
-  if (!immichConfig()) {
-    console.log('Pensieve is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set');
+  const album = !immichConfig() && !!icloudConfig();
+  if (!immichConfig() && !album) {
+    console.log('Pensieve is dormant: neither BURROW_IMMICH_URL and BURROW_IMMICH_KEY nor BURROW_ICLOUD_ALBUM_URL is set');
     return;
   }
   const rt = runtime(db);
@@ -306,7 +380,7 @@ export function startPensieve(db: DB): void {
   run();
   rt.timer = setInterval(run, pollMs());
   (rt.timer as unknown as { unref?: () => void }).unref?.();
-  console.log(`Pensieve is reading the house Immich every ${Math.round(pollMs() / 1000)}s`);
+  console.log(`Pensieve is reading ${album ? 'the shared iCloud album' : 'the house Immich'} every ${Math.round(pollMs() / 1000)}s`);
 }
 
 /** Tests only: stop the lane a test started. */

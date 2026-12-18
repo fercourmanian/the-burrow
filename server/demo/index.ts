@@ -76,10 +76,10 @@ export function isCalendarDemo(db?: DB): boolean {
   return true;
 }
 
-/** Pensieve demo mode is active when demo mode is on and no `BURROW_IMMICH_*` credentials or stored sync exist. */
+/** Pensieve demo mode is active when demo mode is on and no `BURROW_IMMICH_*` credentials, shared iCloud album or stored sync exist. */
 export function isPensieveDemo(db?: DB): boolean {
   if (!isDemoMode()) return false;
-  if (hasEnv('BURROW_IMMICH_URL', 'BURROW_IMMICH_KEY')) return false;
+  if (hasEnv('BURROW_IMMICH_URL', 'BURROW_IMMICH_KEY', 'BURROW_ICLOUD_ALBUM_URL')) return false;
   if (db) {
     try {
       const hasSync = db.query<{ one: number }, []>('SELECT 1 AS one FROM pensieve_sync LIMIT 1').get();

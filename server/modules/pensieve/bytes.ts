@@ -22,6 +22,7 @@
 import type { DB } from '../../db.ts';
 import { notFound } from '../../lib/http.ts';
 import { cacheForget, cacheKey, cacheRead, cacheWrite, imageType } from './cache.ts';
+import { albumAssets, albumImage, icloudConfig, type IcloudConfig } from './icloud.ts';
 import { assetImage, assetInfo, immichConfig, personFace, videoPlayback, type ImmichConfig } from './immich.ts';
 import { uuid, visible } from './items.ts';
 import { knownPerson } from './view.ts';
@@ -100,6 +101,8 @@ export async function assetImageResponse(
 ): Promise<Response> {
   const id = uuid(rawId);
   const cfg = immichConfig();
+  const album = cfg ? null : icloudConfig();
+  if (id && album) return albumImageResponse(db, album, id, size, signal, opts);
   if (!id || !cfg) throw notFound('no such photo');
   const verdict = await verdictFor(db, cfg, id, signal, opts.wall ? WALL_VERDICT_GRACE_MS : undefined);
   if (!verdict?.show || (opts.wall && verdict.video)) throw notFound('no such photo');
@@ -119,6 +122,46 @@ export async function assetImageResponse(
   return imageOut(bytes, type, maxAge);
 }
 
+/** Whether the shared album holds this photo now; null when iCloud cannot be asked. Read at most every ten minutes (icloud.ts). */
+async function inAlbum(album: IcloudConfig, id: string, signal?: AbortSignal): Promise<boolean | null> {
+  try {
+    return (await albumAssets(album, signal)).some((asset) => asset.id === id && asset.kind === 'image');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A photo of the shared album, from the cache or from iCloud. A photo taken
+ * out of the album stops at the next read of it (ten minutes at most) and
+ * leaves the cache. While iCloud cannot be asked, a photo already cached is
+ * still shown; its callers have already checked it is one of today's.
+ */
+async function albumImageResponse(
+  db: DB, album: IcloudConfig, id: string, size: 'thumbnail' | 'preview', signal: AbortSignal | undefined, opts: { wall?: boolean },
+): Promise<Response> {
+  const maxAge = opts.wall ? Math.floor(VERDICT_MS / 1000) : FAMILY_MAX_AGE_S;
+  const key = cacheKey(size === 'thumbnail' ? 'thumb' : 'preview', id);
+  const held = await inAlbum(album, id, signal);
+  if (held === false) {
+    cacheForget(db, id);
+    throw notFound('no such photo');
+  }
+  const hit = cacheRead(db, key);
+  if (hit) return imageOut(hit.bytes, hit.type, maxAge);
+  if (held === null) throw notFound('no such photo');
+  let bytes: Uint8Array | null = null;
+  try {
+    bytes = await albumImage(album, id, size, signal);
+  } catch {
+    bytes = null;
+  }
+  const type = bytes ? imageType(bytes) : null;
+  if (!bytes || !type) throw notFound('no such photo');
+  cacheWrite(db, key, bytes, type);
+  return imageOut(bytes, type, maxAge);
+}
+
 /**
  * Whether the wall's login-free route may show this asset as a photo now, by
  * the same answer its preview stands on: visible, not a video, and a last
@@ -127,7 +170,10 @@ export async function assetImageResponse(
  */
 export async function wallShowsPhoto(db: DB, id: string, signal?: AbortSignal): Promise<boolean> {
   const cfg = immichConfig();
-  if (!cfg) return false;
+  if (!cfg) {
+    const album = icloudConfig();
+    return album ? (await inAlbum(album, id, signal)) === true : false;
+  }
   const verdict = await verdictFor(db, cfg, id, signal, WALL_VERDICT_GRACE_MS);
   return !!verdict?.show && !verdict.video;
 }

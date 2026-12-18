@@ -2151,6 +2151,8 @@ export type PensievePanelBlock = {
   status: PensieveStatus;
   asOf: string | null;
   slides: PensieveSlide[];
+  /** The shared album has no photo taken on this date: the slides are a few of its photos instead ("Del álbum"). */
+  album?: true;
   /** Lane C's: the eight family members in family order. */
   people?: WallPerson[];
   /** Lane F's. */

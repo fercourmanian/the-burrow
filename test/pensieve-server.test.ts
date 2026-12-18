@@ -176,11 +176,15 @@ describe('F1 · the Immich door (C9, C10, C11)', () => {
   const dir = resolve(import.meta.dir, '../server/modules/pensieve');
   const sources = () => readdirSync(dir).filter((f) => f.endsWith('.ts')).map((f) => ({ f, src: readFileSync(join(dir, f), 'utf8') }));
 
-  test('C9: immich.ts is the only file in the module that calls fetch, and it reads the two env names', () => {
+  test('C9: immich.ts and icloud.ts are the only files in the module that call fetch, and each reads its own env names', () => {
     const files = sources();
     expect(files.length).toBeGreaterThanOrEqual(6); // audit the audit: the corpus is the real module
-    const callers = files.filter(({ src }) => /\bfetch\s*\(/.test(src)).map(({ f }) => f);
-    expect(callers).toEqual(['immich.ts']);
+    const callers = files.filter(({ src }) => /\bfetch\s*\(/.test(src)).map(({ f }) => f).sort();
+    expect(callers).toEqual(['icloud.ts', 'immich.ts']);
+    const icloud = readFileSync(join(dir, 'icloud.ts'), 'utf8');
+    expect(icloud.match(/\bfetch\s*\(/g)).toHaveLength(1);
+    expect(icloud.match(/process\.env\.[A-Z_]+/g)).toEqual(['process.env.BURROW_ICLOUD_ALBUM_URL']);
+    for (const { f, src } of files) if (f !== 'icloud.ts') expect(/process\.env\.BURROW_ICLOUD/.test(src), f).toBe(false);
     const immich = readFileSync(join(dir, 'immich.ts'), 'utf8');
     expect(immich.match(/\bfetch\s*\(/g)).toHaveLength(1);
     expect(immich).toContain('process.env.BURROW_IMMICH_URL');
@@ -237,7 +241,7 @@ describe('F1 · the Immich door (C9, C10, C11)', () => {
       try {
         startPensieve(h.db);
         expect(log.mock.calls.filter((c) => String(c[0]).startsWith('Pensieve'))).toEqual([[
-          'Pensieve is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set',
+          'Pensieve is dormant: neither BURROW_IMMICH_URL and BURROW_IMMICH_KEY nor BURROW_ICLOUD_ALBUM_URL is set',
         ]]);
         expect(interval).not.toHaveBeenCalled();
         expect((await syncPensieve(h.db)).result).toBe('dormant');
