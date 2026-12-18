@@ -35,11 +35,10 @@ export type KitEntry = {
 };
 
 /**
- * Lane B's lists, drawn in the hand Alex picked on 2026-11-22 ("C · Theatre poster": each task on a
- * footlit stage under an arch, each prize in a gold rosette). The drawing scripts live beside the
- * mockups, never in the repo (`mockups/previews/beats-assets/v2c/gen/kit.py`); re-running them
- * writes these files byte for byte. A task key matches its group in `shared/tasks-pictures.ts`
- * where that list has one; `any` is the fallback in both the tasks and the shop.
+ * The lists' pictures are flat (2026-12-18): filled shapes in the house colours, no outline and
+ * no frame, like the weather and the coin. They were drawn by a script kept with the mockups,
+ * outside the repo. A task key matches its group in `shared/tasks-pictures.ts` where that list has
+ * one; `any` is the fallback in both the tasks and the shop.
  */
 export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
   root: [
@@ -49,42 +48,42 @@ export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
     { key: 'masthead', label: 'El Diario de la Madriguera, el título de la portada', ground: false },
   ],
   task: [
-    { key: 'bed', label: 'Hacer la cama: una cama con una luna en la cabecera', ground: true },
-    { key: 'teeth', label: 'Lavarse los dientes: un diente sonriente y un cepillo', ground: true },
-    { key: 'kitchen', label: 'La cocina: una sartén con un huevo humeante', ground: true },
-    { key: 'dishes', label: 'Platos: un plato, una esponja y burbujas', ground: true },
-    { key: 'bathroom', label: 'El baño: un inodoro brillante', ground: true },
+    { key: 'bed', label: 'Hacer la cama: una cama con su manta', ground: true },
+    { key: 'teeth', label: 'Lavarse los dientes: un diente y un cepillo', ground: true },
+    { key: 'kitchen', label: 'La cocina: una sartén con un huevo', ground: true },
+    { key: 'dishes', label: 'Platos: un plato y burbujas', ground: true },
+    { key: 'bathroom', label: 'El baño: un inodoro que brilla', ground: true },
     { key: 'laundry', label: 'Ropa: un canasto con ropa', ground: true },
-    { key: 'book', label: 'Leer: un libro abierto con estrellas', ground: true },
-    { key: 'piano', label: 'Piano: un piano con notas musicales', ground: true },
-    { key: 'plants', label: 'Regar las plantas: una regadera y una maceta', ground: true },
-    { key: 'toys', label: 'Juguetes: una caja con un oso y un cubo', ground: true },
-    { key: 'shoes', label: 'Zapatos: un par de zapatos', ground: true },
-    { key: 'broom', label: 'Barrer: una escoba y un montón de polvo', ground: true },
-    { key: 'dogs', label: 'Dar de comer a los perros: un perro y un plato lleno', ground: true },
-    { key: 'dressed', label: 'Vestirse: un vestido en una percha', ground: true },
-    { key: 'hair', label: 'Peinarse: un cepillo y un moño', ground: true },
-    { key: 'school', label: 'Tarea del colegio: una pizarra, un lápiz y una manzana', ground: true },
-    { key: 'table', label: 'Poner la mesa: una mesa con platos, un vaso y una vela', ground: true },
+    { key: 'book', label: 'Leer: un libro abierto', ground: true },
+    { key: 'piano', label: 'Piano: un piano', ground: true },
+    { key: 'plants', label: 'Regar las plantas: una planta en su maceta', ground: true },
+    { key: 'toys', label: 'Juguetes: una caja con una pelota y un cubo', ground: true },
+    { key: 'shoes', label: 'Zapatos: una zapatilla', ground: true },
+    { key: 'broom', label: 'Barrer: una escoba', ground: true },
+    { key: 'dogs', label: 'Dar de comer a los perros: un plato lleno y un hueso', ground: true },
+    { key: 'dressed', label: 'Vestirse: una remera en una percha', ground: true },
+    { key: 'hair', label: 'Peinarse: un cepillo de pelo', ground: true },
+    { key: 'school', label: 'Tarea del colegio: un cuaderno y un lápiz', ground: true },
+    { key: 'table', label: 'Poner la mesa: una mesa con un plato y un vaso', ground: true },
     { key: 'fold', label: 'Doblar la ropa: una pila de ropa doblada', ground: true },
-    { key: 'bath', label: 'Hora del baño: una bañera con burbujas y un patito', ground: true },
+    { key: 'bath', label: 'Hora del baño: una bañera con espuma y un patito', ground: true },
     { key: 'wipe', label: 'Limpiar: un rociador y un trapo', ground: true },
     { key: 'trash', label: 'Sacar la basura: un tacho con tapa', ground: true },
     { key: 'any', label: 'Otra tarea: una lista con tildes y una estrella', ground: true },
   ],
   shop: [
     { key: 'dice', label: 'Un juego de mesa: dos dados', ground: true },
-    { key: 'moon', label: 'Quedarse despierto hasta tarde: una luna con sueño y un reloj', ground: true },
-    { key: 'ice-cream', label: 'Helado: un cucurucho de dos bochas con una cereza', ground: true },
+    { key: 'moon', label: 'Quedarse despierto hasta tarde: una luna y un reloj', ground: true },
+    { key: 'ice-cream', label: 'Helado: un cucurucho de dos bochas', ground: true },
     { key: 'popcorn', label: 'Una película: una caja de pochoclos', ground: true },
-    { key: 'cupcake', label: 'Algo dulce: un cupcake con una cereza', ground: true },
+    { key: 'cupcake', label: 'Algo dulce: un cupcake', ground: true },
     { key: 'paint', label: 'Pintar: una paleta y un pincel', ground: true },
     { key: 'pizza', label: 'Elegir la cena: una porción de pizza', ground: true },
-    { key: 'fort', label: 'Noche de fuerte: un fuerte de frazadas con bandera', ground: true },
-    { key: 'campfire', label: 'Un fogón: leños, llamas y un malvavisco', ground: true },
+    { key: 'fort', label: 'Noche de fuerte: un fuerte de frazadas', ground: true },
+    { key: 'campfire', label: 'Un fogón: leños y llamas', ground: true },
     { key: 'gift', label: 'Una sorpresa: un regalo con moño', ground: true },
-    { key: 'kite', label: 'La plaza: un barrilete con cola de moños', ground: true },
-    { key: 'any', label: 'Otra cosa: un boleto dorado con una estrella', ground: true },
+    { key: 'kite', label: 'La plaza: un barrilete', ground: true },
+    { key: 'any', label: 'Otra cosa: un boleto con una estrella', ground: true },
   ],
   wx: [
     { key: 'clear', label: 'Despejado: un sol', ground: true },
@@ -101,7 +100,7 @@ export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
     { key: 'dinner', label: 'Cena: un plato entre un tenedor y un cuchillo', ground: true },
     { key: 'countdown', label: 'Cuenta regresiva: una hoja de calendario con una estrella', ground: true },
     { key: 'timer', label: 'Temporizador: un cronómetro', ground: true },
-    { key: 'note', label: 'La nota: un papel clavado y un lápiz', ground: true },
+    { key: 'note', label: 'La nota: un papel con un alfiler', ground: true },
   ],
 };
 
