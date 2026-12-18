@@ -55,6 +55,8 @@ const NAV_ICON: Record<string, IconName> = {
   '/pensieve': 'basin',
   '/family': 'people',
   '/admin': 'key',
+  '/chicos': 'people',
+  '/casa': 'bulb',
 };
 
 export function navIcon(href: string): IconName {
@@ -78,3 +80,20 @@ export const BAR_LABELS: Record<(typeof MOBILE_PINNED_HREFS)[number], string> = 
   '/tasks': 'Tareas',
   '/owlery': 'Cartas',
 };
+
+/**
+ * THE PARENTS' BAR (2026-12-18): a parent runs the house from the phone, so the four places are
+ * the day, the children, the shopping and the house; the rest (calendar, review, letters, the
+ * family and the wall's settings) waits in More. A child keeps the bar above.
+ */
+export const PARENT_PINNED_HREFS = ['/', '/chicos', '/grocery', '/casa'] as const;
+
+export const PARENT_BAR_LABELS: Record<(typeof PARENT_PINNED_HREFS)[number], string> = {
+  '/': 'Hoy',
+  '/chicos': 'Chicos',
+  '/grocery': 'Compras',
+  '/casa': 'Casa',
+};
+
+/** The parents' own places that the server's list does not carry; the bar draws them for an admin only. */
+export const PARENT_PLACES: Record<'/chicos' | '/casa', string> = { '/chicos': 'Chicos', '/casa': 'La casa' };

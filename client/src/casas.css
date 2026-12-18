@@ -408,3 +408,14 @@
 :root[data-theme="base"] .wmf-scroll-end { display: none; }
 :root[data-theme="base"] .wmf-scroll b { font-style: normal; }
 :root[data-theme="base"] .wmf-label b { font-weight: 700; letter-spacing: .04em; }
+
+/* The phone bar, flat (2026-12-18): white, the page you are on in a yellow pill, words in sentence case */
+@media (max-width: 1099px) {
+  :root[data-theme="base"] .family-mobile-nav { background-color: var(--bg); border-top: 1px solid var(--surface-2); }
+  :root[data-theme="base"] .family-mobile-nav .family-mobile-nav-item { color: var(--disabled-ink); font-family: var(--body); }
+  :root[data-theme="base"] .family-mobile-nav .family-mobile-nav-item.on { color: var(--ink); font-weight: 700; }
+  :root[data-theme="base"] .family-mobile-nav .family-mobile-nav-item.on::before { display: none; }
+  :root[data-theme="base"] .family-mobile-nav svg.ico { box-sizing: content-box; padding: 4px 15px; border-radius: 999px; }
+  :root[data-theme="base"] .family-mobile-nav .family-mobile-nav-item.on svg.ico { background-color: var(--house-yellow); color: var(--on-house); }
+  :root[data-theme="base"] .family-mobile-nav .nm { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+}

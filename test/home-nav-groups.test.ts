@@ -7,6 +7,8 @@ import { MobileNavigation, SideGroup, mobileNavigationModel, navHrefIsActive } f
 import type { NavItem } from '../client/src/api.ts';
 import {
   BAR_LABELS,
+  PARENT_BAR_LABELS,
+  PARENT_PINNED_HREFS,
   KEEPER_HREF,
   MOBILE_PINNED_HREFS,
   NAV_GROUPS,
@@ -80,7 +82,7 @@ describe('ISC-18 the desk sidebar, grouped', () => {
   });
 });
 
-describe('ISC-19 the phone bar: five slots, short words, the same for everyone', () => {
+describe('ISC-19 the phone bar: five slots, short words; a parent gets the house bar', () => {
   test('Today, Anki, Tasks, Letters and More', () => {
     expect([...MOBILE_PINNED_HREFS]).toEqual(['/', '/remembrall', '/tasks', '/owlery']);
     expect(MOBILE_PINNED_HREFS.map((href) => BAR_LABELS[href])).toEqual(['Hoy', 'Repaso', 'Tareas', 'Cartas']);
@@ -98,6 +100,20 @@ describe('ISC-19 the phone bar: five slots, short words, the same for everyone',
     expect(app).not.toContain('pinnedHrefsFor');
     expect(app).not.toContain('isSchoolStudent={');
     expect(mobileNavigationModel(ADMIN_NAV).pinned.map(({ href }) => href)).toEqual([...MOBILE_PINNED_HREFS]);
+  });
+
+  test('a parent (admin) runs the house: Hoy, Chicos, Compras, Casa and More; a child keeps the old bar', () => {
+    expect(mobileNavigationModel(ADMIN_NAV, 'admin').pinned.map(({ href }) => href)).toEqual([...PARENT_PINNED_HREFS]);
+    expect(mobileNavigationModel(MEMBER_NAV, 'member').pinned.map(({ href }) => href)).toEqual([...MOBILE_PINNED_HREFS]);
+    const html = renderToStaticMarkup(createElement(MobileNavigation, {
+      nav: ADMIN_NAV, path: '/chicos', role: 'admin', open: false, onOpenChange: () => undefined, onNavigate: () => undefined,
+    }));
+    expect([...html.matchAll(/<span class="nm">([^<]*)<\/span>/g)].map((m) => m[1])).toEqual(['Hoy', 'Chicos', 'Compras', 'Casa', 'Más']);
+    expect(html).toContain('href="/chicos" class="family-mobile-nav-item on" aria-current="page"');
+    expect(Math.max(...Object.values(PARENT_BAR_LABELS).map((l) => l.length))).toBeLessThanOrEqual(7);
+    const app = source('client/src/App.tsx');
+    expect(app).toContain("path === '/chicos' && me.role === 'admin'");
+    expect(app).toContain("path === '/casa' && me.role === 'admin'");
   });
 
   test('no label can be cut short at 320px: a static bound, checked again on real glass (ISC-24)', () => {

@@ -16,6 +16,9 @@ import { install, push, popped, ownReturn, back, restamp, showingAlready } from 
 import { regionRef, PageMark, EarlierCopyLine } from './page-region.tsx';
 import {
   BAR_LABELS,
+  PARENT_BAR_LABELS,
+  PARENT_PINNED_HREFS,
+  PARENT_PLACES,
   MOBILE_PINNED_HREFS,
   groupNavigation,
   navIcon,
@@ -110,14 +113,21 @@ export function doorwayNeedsHardNavigation(href: string): boolean {
  * The phone bar: four pinned places and More, the same five slots for everyone.
  * A place this person cannot see is simply not pinned.
  */
-export function mobileNavigationModel(nav: NavItem[]) {
+export function mobileNavigationModel(nav: NavItem[], role?: Person['role']) {
   const byHref = new globalThis.Map(nav.map((item) => [item.href, item]));
-  const pinned = MOBILE_PINNED_HREFS.flatMap((href) => {
-    const item = byHref.get(href);
+  const parent = role === 'admin';
+  const hrefs: readonly string[] = parent ? PARENT_PINNED_HREFS : MOBILE_PINNED_HREFS;
+  const pinned = hrefs.flatMap((href) => {
+    const item = byHref.get(href) ?? (parent && href in PARENT_PLACES
+      ? { href, label: PARENT_PLACES[href as keyof typeof PARENT_PLACES] } as NavItem
+      : undefined);
     if (!item) return [];
-    return [{ ...item, barLabel: BAR_LABELS[href] }];
+    const barLabel = parent
+      ? PARENT_BAR_LABELS[href as keyof typeof PARENT_BAR_LABELS]
+      : BAR_LABELS[href as keyof typeof BAR_LABELS];
+    return [{ ...item, barLabel }];
   });
-  const pinnedHrefSet = new globalThis.Set<string>(MOBILE_PINNED_HREFS);
+  const pinnedHrefSet = new globalThis.Set<string>(hrefs);
   return {
     pinned,
     sheet: nav,
@@ -442,6 +452,10 @@ export function App() {
       <Music key={me.id} me={me} go={go} />
     ) : path === '/pensieve' && me.role !== 'guest' ? (
       <Pensieve key={me.id} />
+    ) : path === '/chicos' && me.role === 'admin' ? (
+      <TasksFamily key={me.id} go={go} />
+    ) : path === '/casa' && me.role === 'admin' ? (
+      <Map />
     ) : path === '/tasks/family' && me.role === 'admin' ? (
       <TasksFamily key={me.id} go={go} />
     ) : path === '/tasks/keeper' && me.role === 'admin' ? (
@@ -530,6 +544,7 @@ export function App() {
       <MobileNavigation
         nav={visibleNav}
         path={path}
+        role={me.role}
         open={moreOpen}
         onOpenChange={setMoreOpen}
         onNavigate={(next) => {
@@ -587,17 +602,19 @@ export function SideGroup({
 export function MobileNavigation({
   nav,
   path,
+  role,
   open,
   onOpenChange,
   onNavigate,
 }: {
   nav: NavItem[];
   path: string;
+  role?: Person['role'];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onNavigate: (href: string) => void;
 }) {
-  const model = mobileNavigationModel(nav);
+  const model = mobileNavigationModel(nav, role);
   const sheet = groupNavigation(model.sheet);
   const swipeStart = useRef<number | null>(null);
   const sheetRef = useRef<HTMLElement | null>(null);
