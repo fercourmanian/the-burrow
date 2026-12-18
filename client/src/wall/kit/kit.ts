@@ -43,8 +43,8 @@ export type KitEntry = {
  */
 export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
   root: [
-    { key: 'koin', label: 'Galeones: una moneda de oro', ground: true },
-    { key: 'koin-small', label: 'Galeones, chico: una moneda de oro', ground: true },
+    { key: 'koin', label: 'Galeones: una moneda amarilla con una C', ground: true },
+    { key: 'koin-small', label: 'Galeones, chico: una moneda amarilla con una C', ground: true },
     { key: 'family', label: 'Toda la familia: ocho figuras bajo la luna', ground: false },
     { key: 'masthead', label: 'El Diario de la Madriguera, el título de la portada', ground: false },
   ],
@@ -87,7 +87,7 @@ export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
     { key: 'any', label: 'Otra cosa: un boleto dorado con una estrella', ground: true },
   ],
   wx: [
-    { key: 'clear', label: 'Despejado: un sol sonriente', ground: true },
+    { key: 'clear', label: 'Despejado: un sol', ground: true },
     { key: 'clear-night', label: 'Noche despejada: una luna creciente y estrellas', ground: true },
     { key: 'partly-cloudy', label: 'Parcialmente nublado: un sol detrás de una nube', ground: true },
     { key: 'cloudy', label: 'Nublado: dos nubes', ground: true },
@@ -95,7 +95,7 @@ export const KIT: Readonly<Record<KitPlace, readonly KitEntry[]>> = {
     { key: 'storm', label: 'Tormenta: una nube oscura con rayos', ground: true },
     { key: 'snow', label: 'Nieve: una nube con copos', ground: true },
     { key: 'fog', label: 'Niebla: una nube sobre tres franjas de bruma', ground: true },
-    { key: 'wind', label: 'Viento: ráfagas y una hoja volando', ground: true },
+    { key: 'wind', label: 'Viento: tres ráfagas', ground: true },
   ],
   mark: [
     { key: 'dinner', label: 'Cena: un plato entre un tenedor y un cuchillo', ground: true },

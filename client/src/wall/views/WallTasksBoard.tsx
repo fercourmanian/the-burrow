@@ -71,7 +71,7 @@ function Kid({ person, current, rows, onFace }: { person: BoardPerson; current: 
         <span className="twb-count"><b>{done}</b> de {total}</span>
         <span className="twb-bar" aria-hidden="true"><i style={{ width: `${total ? Math.round((done / total) * 100) : 0}%` }} /></span>
         {hidden ? <span className="twb-more">{hidden === 1 ? '1 más' : `${hidden} más`} · tocá mi cara</span> : null}
-        {typeof koin === 'number' ? <span className="twb-coin" aria-label={`${koin} monedas`}><i aria-hidden="true">K</i>{koin}</span> : null}
+        {typeof koin === 'number' ? <span className="twb-coin" aria-label={`${koin} monedas`}><i aria-hidden="true">C</i>{koin}</span> : null}
       </button>
       {total === 0 ? (
         <div className="twb-alldone is-empty"><div><b>Hoy no tenés nada en la lista.</b></div></div>
