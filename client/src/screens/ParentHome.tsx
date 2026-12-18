@@ -9,7 +9,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api, call, isRefusal, type CalendarDayView, type MapWeather, type Person, type TasksFamilyPayload } from '../api.ts';
 import { greeting, homeDateLine } from '../home-plan.ts';
 import { currentWeather } from '../wall/weather/sky.ts';
-import { readKoinFamily, sendAnswer, type KoinAsk } from './wall-settings/koin/koin-client.ts';
+import { readKoinFamily, sendAnswer, type AnswerReply, type KoinAsk } from './wall-settings/koin/koin-client.ts';
 import './parent.css';
 
 type Props = { me: Person; go: (href: string) => void };
@@ -44,6 +44,12 @@ export function waitingLines(asks: readonly KoinAsk[], family: TasksFamilyPayloa
     lines.push({ key: 'letters', title: letters === 1 ? 'Tenés 1 carta sin leer' : `Tenés ${letters} cartas sin leer`, detail: 'Tocá para abrir las cartas', href: '/owlery' });
   }
   return lines;
+}
+
+/** A parent's yes or no to a shop ask, said back in a line. */
+export function answerWords(reply: AnswerReply, ask: KoinAsk, yes: boolean): string {
+  if (reply.state === 'done') return yes ? `Listo: ${ask.name} tiene ${ask.item_name}.` : `Le devolvimos las monedas a ${ask.name}.`;
+  return `${reply.by ?? 'Otro padre'} ya respondió este pedido.`;
 }
 
 type WaitingLine = { key: string; title: string; detail: string; ask?: KoinAsk; href?: string };
@@ -99,9 +105,7 @@ export function ParentHome({ me, go }: Props) {
   async function answer(ask: KoinAsk, yes: boolean) {
     try {
       const reply = await sendAnswer(ask.seq, yes);
-      setSaid(reply.state === 'done'
-        ? (yes ? `Listo: ${ask.name} tiene ${ask.item_name}.` : `Le devolvimos las monedas a ${ask.name}.`)
-        : `${reply.by ?? 'Otro padre'} ya respondió este pedido.`);
+      setSaid(answerWords(reply, ask, yes));
     } catch {
       setSaid('No se pudo responder. Probá de nuevo.');
     }

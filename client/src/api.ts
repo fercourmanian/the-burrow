@@ -82,6 +82,8 @@ export type WellnessDay = {
 /** The complete `/api/people` row; session and picker people are intentionally smaller. */
 export type FamilyPerson = Person & {
   slug: string;
+  /** One of the four person colours (shared/person-colors.ts); the server sends it with the roster. */
+  color?: PersonColor;
   birthday: string | null;
   blurb: string | null;
   sort: number;

@@ -27,6 +27,7 @@ import {
 } from './nav.ts';
 import { LAST_HOUSE_NAME, SignIn } from './screens/SignIn.tsx';
 import { ParentHome } from './screens/ParentHome.tsx';
+import { ParentKids } from './screens/ParentKids.tsx';
 import { Home } from './screens/Home.tsx';
 import { Owlery } from './screens/Owlery.tsx';
 import { Review } from './screens/Review.tsx';
@@ -454,7 +455,7 @@ export function App() {
     ) : path === '/pensieve' && me.role !== 'guest' ? (
       <Pensieve key={me.id} />
     ) : path === '/chicos' && me.role === 'admin' ? (
-      <TasksFamily key={me.id} go={go} />
+      <ParentKids key={me.id} me={me} go={go} />
     ) : path === '/casa' && me.role === 'admin' ? (
       <Map />
     ) : path === '/tasks/family' && me.role === 'admin' ? (
