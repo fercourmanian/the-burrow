@@ -31,6 +31,7 @@
  */
 
 import { seasonOn } from '../../../shared/seasons.ts';
+import { personColorAt } from '../../../shared/person-colors.ts';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { audit } from '../../audit.ts';
@@ -228,12 +229,15 @@ export const calendar: BurrowModule = {
     // BURROW_SEASON_DAY (YYYY-MM-DD) shows the house as it will look on that day: a preview, colours only.
     const preview = process.env.BURROW_SEASON_DAY?.trim();
     const day = preview && /^\d{4}-\d{2}-\d{2}$/.test(preview) ? preview : dayOf(today.getTime(), tz());
-    const people = db.query<{ id: string; name: string; birthday: string }, []>(
+    const people = db.query<{ id: string; name: string; birthday: string | null; color: string | null }, []>(
       // guests: filtered by helper: SQL role clause; every name handed out goes through nameFor for the wall
-      "SELECT id, name, birthday FROM users WHERE role <> 'guest' AND disabled_at IS NULL AND birthday IS NOT NULL ORDER BY sort, name",
-    ).all().map((row) => ({ name: nameFor(db, row.id, row.name, null), birthday: row.birthday }));
+      "SELECT id, name, birthday, color FROM users WHERE role <> 'guest' AND disabled_at IS NULL ORDER BY sort, name",
+    ).all().flatMap((row, index) => row.birthday
+      // A person's colour as the wall paints them: their own, else the next in family order (shared/person-colors.ts).
+      ? [{ name: nameFor(db, row.id, row.name, null), birthday: row.birthday, color: personColorAt(row.color, index) }]
+      : []);
     const season = seasonOn(day, people);
-    return { name: season.name, look: 'base', words: season.words, mark: season.mark };
+    return { name: season.name, look: 'base', words: season.words, mark: season.mark, ...(season.color ? { color: season.color } : {}) };
   },
   migrations: [
     {

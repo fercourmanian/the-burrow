@@ -75,7 +75,8 @@ export type SeasonCtx = { db: DB; userId: string | null; family: boolean; today:
  * A module's answer: the season's name, and this viewer's theme in it when it is not the name.
  * `words` and `mark` are the wall header's greeting and its picture (shared/seasons.ts), when the season has them.
  */
-export type SeasonAnswer = { name: string; look?: string; words?: string; mark?: string };
+/** `color`: a person colour (shared/person-colors.ts) the header's greeting is painted in, on a birthday. */
+export type SeasonAnswer = { name: string; look?: string; words?: string; mark?: string; color?: string };
 
 /**
  * A module is one of two shapes, and the compiler holds it to one (#131):

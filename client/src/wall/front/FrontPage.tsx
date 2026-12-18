@@ -25,7 +25,7 @@ import { FrontPageView } from './FrontPageView.tsx';
 import { CLIP_RETRY_AFTER_MS, clipMayTry, refusedClips } from './clip.ts';
 import { FrontTimerHoldsGate, useFrontTimerHolds } from './timers-read.ts';
 import {
-  FRONT_CHECK_MS, FRONT_LET_GO_MS, LEAD_TURN_MS, TURN_MS, anyHold, frontDrawn, frontStart, frontStep, inNightHours, leadOrder, restHours,
+  FRONT_CHECK_MS, FRONT_LET_GO_MS, LEAD_TURN_MS, TURN_MS, anyHold, frontDrawn, frontStart, frontStep, inNightHours, leadOrder, leadOrStills, restHours,
   type FrontHolds, type FrontInput, type FrontState,
 } from './front.ts';
 
@@ -136,7 +136,8 @@ function FrontPageLayer({ panel, now, lost, patActive, openPhoto }: WallFrontPag
   const [, bumpClips] = useState(0);
   const liveEntries = panel?.blocks.pensieve?.front?.live;
   const onClipFailed = useCallback(() => bumpClips((n) => n + 1), []);
-  const order = leadOrder(wallSlides(panel?.blocks.pensieve), panel?.blocks.pensieve?.front);
+  // Without a playable Live Photo the page leads with the day's still photos (front.ts leadOrStills).
+  const order = leadOrStills(leadOrder(wallSlides(panel?.blocks.pensieve), panel?.blocks.pensieve?.front), wallSlides(panel?.blocks.pensieve));
   useEffect(() => {
     if (!liveEntries?.length) return undefined;
     const nowMs = Date.now();

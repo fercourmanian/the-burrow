@@ -660,7 +660,7 @@ describe('what it says', () => {
     expect(turning).toContain(`src="${SLIDES[1]!.src}"`);
   });
 
-  test('still-only day: opens with the day\'s news and the empty Live Photo frame, never showing a still', async () => {
+  test('still-only day: opens with the day\'s news and leads with the day\'s still photo, held still (no video)', async () => {
     const intervals = new Map<number, { run: () => void; ms: number }>();
     let next = 1;
     const dom = installTinyDom({
@@ -687,13 +687,12 @@ describe('what it says', () => {
       const tick = [...intervals.values()].find((entry) => entry.ms === 1_000)!;
       await act(() => { tick.run(); });
       expect(dom.container.findAll('data-front', 'layer')).toHaveLength(1);
-      const nophoto = dom.container.findAll('data-front-nophoto');
-      expect(nophoto).toHaveLength(1);
-      expect(nophoto[0]!.textContent).toContain('No hay fotos en movimiento de este día en otros años');
-      expect(dom.container.findAll('data-front-lead')).toHaveLength(0);
-      // Zero photo <img> elements (only the masthead / kit marks may exist, never a pensieve asset img).
+      // 2026-12-18: a day with no Live Photo (the shared Apple album has none) leads with its still photos.
+      expect(dom.container.findAll('data-front-nophoto')).toHaveLength(0);
+      expect(dom.container.findAll('data-front-lead')).toHaveLength(1);
       const photoImgs = dom.container.findAll('src').filter((el) => el.tagName.toLowerCase() === 'img' && (el.getAttribute('src') ?? '').includes('/pensieve/asset/'));
-      expect(photoImgs).toHaveLength(0);
+      expect(photoImgs.length).toBeGreaterThan(0);
+      expect(dom.container.findAll('src').filter((el) => el.tagName.toLowerCase() === 'video')).toHaveLength(0);
       // The day's news is still printed.
       expect(dom.container.textContent).toContain("Cora's piano lesson");
       await act(() => { root.unmount(); });
@@ -703,7 +702,7 @@ describe('what it says', () => {
     }
   });
 
-  test('failed Live Photo clips are dropped immediately until none remain, then shows the empty Live Photo frame', async () => {
+  test('failed Live Photo clips are dropped immediately until none remain, then the day\'s stills lead, held still', async () => {
     const intervals = new Map<number, { run: () => void; ms: number }>();
     let next = 1;
     class TestVideo extends TinyElement {
@@ -780,13 +779,13 @@ describe('what it says', () => {
       expect(dom.container.findAll('data-front-lead')).toHaveLength(1);
       expect(videos[videos.length - 1]!.getAttribute('src')).toBe(clipTwo);
 
-      // Second clip also fails: FrontPage drops it and renders the empty Live Photo frame, never a still.
+      // Second clip also fails: FrontPage drops it and leads with the day's still photos instead, with no video.
+      const before = videos.length;
       await act(() => { videos[videos.length - 1]!.fire('error'); });
       expect(refusedClips.has(clipTwo)).toBe(true);
-      expect(dom.container.findAll('data-front-lead')).toHaveLength(0);
-      const nophoto = dom.container.findAll('data-front-nophoto');
-      expect(nophoto).toHaveLength(1);
-      expect(nophoto[0]!.textContent).toContain('No hay fotos en movimiento de este día en otros años');
+      expect(dom.container.findAll('data-front-lead')).toHaveLength(1);
+      expect(dom.container.findAll('data-front-nophoto')).toHaveLength(0);
+      expect(videos.length).toBe(before);
 
       await act(() => { root.unmount(); });
     } finally {

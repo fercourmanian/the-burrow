@@ -156,9 +156,9 @@ export function dinnersAhead(db: DB, today: string): GroceryDinner[] {
     const anyRow = db.query<{ one: number }, []>('SELECT 1 AS one FROM grocery_dinners LIMIT 1').get();
     if (!anyRow) {
       return [
-        { day: today, dish: 'Crispy beef tacos with cilantro lime rice' },
-        { day: addDays(today, 1), dish: 'Wood-fired margherita pizza night' },
-        { day: addDays(today, 2), dish: 'Lemon herb roast chicken and potatoes' },
+        { day: today, dish: 'Tacos de carne con arroz al limón' },
+        { day: addDays(today, 1), dish: 'Noche de pizza a la piedra' },
+        { day: addDays(today, 2), dish: 'Pollo al horno con papas' },
       ];
     }
   }

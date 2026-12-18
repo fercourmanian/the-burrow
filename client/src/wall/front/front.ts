@@ -247,6 +247,26 @@ export function leadOrder(
   return out;
 }
 
+/**
+ * When the day has no playable Live Photo, the page leads with its still
+ * photos instead (the shared album has no Live Photos at all): the same
+ * slides the home card shows, held still. A page with Live Photos keeps
+ * leading with them alone, as `leadOrder` decides.
+ */
+export function leadOrStills(
+  live: { slide: PensieveSlide; motion: string }[],
+  slides: readonly PensieveSlide[],
+): { slide: PensieveSlide; motion: string | null }[] {
+  if (live.length) return live;
+  return slides.filter((slide) => pensieveSrc(slide.src)?.startsWith('/api/panel/m/pensieve/')).map((slide) => ({ slide, motion: null }));
+}
+
+/** A still from the shared album's few (not taken on this date): its caption names its year, never today's date. */
+export function albumCaption(slide: PensieveSlide): { who: string | null; when: string } {
+  const who = slide.people.length ? inWords(slide.people) : null;
+  return { who, when: [String(slide.year), slide.ago, slide.place].filter(Boolean).join(' · ') };
+}
+
 // ---------------------------------------------------------------- the news
 
 export type AheadRow = Pick<TodayRow, 'id' | 'kind' | 'time' | 'title' | 'flag'>;

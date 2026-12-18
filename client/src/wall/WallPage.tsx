@@ -31,7 +31,7 @@ import './wall.css';
 /** A view the stage shows under everything: the home board or a door, never the memories viewer. */
 type WallBaseView = Exclude<WallView, 'memories'>;
 /** The memories viewer while it is open: the photo that was tapped, and the slides the wall held then. */
-type WallMemoriesOpen = { opened: PensieveSlide; slides: PensieveSlide[] };
+type WallMemoriesOpen = { opened: PensieveSlide; slides: PensieveSlide[]; album: boolean };
 
 /** The tab's note of the last reload step a fresh-reload made, and when (ISC-96); per tab, never shared. */
 const RELOADED_FOR = 'burrow-wall-reloaded-for';
@@ -240,11 +240,12 @@ function WallStage() {
   }, []);
   /** A tap on a wall photo: open the viewer on it, with the slides the wall holds at that moment. */
   const openMemories = useCallback((src: string) => {
-    const slides = wallOpenableSlides(panelNow.current?.blocks.pensieve);
+    const block = panelNow.current?.blocks.pensieve;
+    const slides = wallOpenableSlides(block);
     const opened = slides.find((slide) => slide.src === src);
     if (!opened) return;
     viewNow.current = 'memories';
-    setMemories({ opened, slides });
+    setMemories({ opened, slides, album: block?.album === true });
   }, []);
   /** CLOSE: back to the view the viewer was opened over, as it was. */
   const closeMemories = useCallback(() => {
@@ -370,7 +371,7 @@ function WallStage() {
         {/* What Pat just added by voice, with Undo (lane H, H3): read with the panel the moment her turn ends. Its z-index
             (108) sets it over Pat (50) and under the timers' cards (110, 120), so it mounts here and the timers' layer stays last. */}
         <VoiceUndoLayer panel={panel} reload={reload} />
-        {memories && <WallMemories opened={memories.opened} slides={memories.slides} onClose={closeMemories} />}
+        {memories && <WallMemories opened={memories.opened} slides={memories.slides} album={memories.album} onClose={closeMemories} />}
         <PatLayer />
         <TimersLayer home={view === 'home'} />
       </div>

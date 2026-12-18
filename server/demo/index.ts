@@ -500,32 +500,32 @@ export function demoImageResponse(path: string): Response {
 // ---------------------------------------------------------------------------
 
 const DEMO_TRACKS = [
-  { id: 'spotify:track:1111111111111111111111', title: 'Sunday Morning Jazz', artist: 'Warm Hearth Trio', album: 'Coffee & Sunlight', duration: 214 },
-  { id: 'spotify:track:2222222222222222222222', title: 'Fireside Waltz', artist: 'Warm Hearth Trio', album: 'Coffee & Sunlight', duration: 198 },
-  { id: 'spotify:track:3333333333333333333333', title: 'Maple Leaf Stroll', artist: 'Acoustic Pines', album: 'Autumn Trails', duration: 185 },
-  { id: 'spotify:track:4444444444444444444444', title: 'Starlight Lullaby', artist: 'Evening Strings', album: 'Quiet Harbor', duration: 240 },
+  { id: 'spotify:track:1111111111111111111111', title: 'Jazz de domingo', artist: 'Trío del Fogón', album: 'Café y sol', duration: 214 },
+  { id: 'spotify:track:2222222222222222222222', title: 'Vals junto al fuego', artist: 'Trío del Fogón', album: 'Café y sol', duration: 198 },
+  { id: 'spotify:track:3333333333333333333333', title: 'Paseo de otoño', artist: 'Pinos Acústicos', album: 'Senderos', duration: 185 },
+  { id: 'spotify:track:4444444444444444444444', title: 'Canción de cuna', artist: 'Cuerdas de la Tarde', album: 'Puerto tranquilo', duration: 240 },
 ] as const;
 
 export const DEMO_MUSIC_PLAYLISTS: readonly MusicItem[] = [
   {
     id: 'spotify:playlist:1111111111111111111111',
     type: 'playlist',
-    title: 'Saturday Pancake Morning',
-    subtitle: 'Warm Hearth Trio',
+    title: 'Sábado de panqueques',
+    subtitle: 'Trío del Fogón',
     art: null,
   },
   {
     id: 'spotify:playlist:2222222222222222222222',
     type: 'playlist',
-    title: 'Evening Acoustic',
-    subtitle: 'Acoustic Pines',
+    title: 'Acústico de la tarde',
+    subtitle: 'Pinos Acústicos',
     art: null,
   },
   {
     id: 'spotify:playlist:3333333333333333333333',
     type: 'playlist',
-    title: 'Road Trip Singalong',
-    subtitle: 'The Burrow Family',
+    title: 'Para cantar en el auto',
+    subtitle: 'La familia',
     art: null,
   },
 ];
@@ -1024,7 +1024,7 @@ class InMemoryDemoHomeAssistant {
           {
             uri: 'spotify:artist:1111111111111111111111',
             media_type: 'artist',
-            name: 'Warm Hearth Trio',
+            name: 'Trío del Fogón',
             image: null,
           },
         ],
@@ -1034,7 +1034,7 @@ class InMemoryDemoHomeAssistant {
             media_type: 'album',
             name: 'Coffee & Sunlight',
             image: null,
-            artists: [{ name: 'Warm Hearth Trio', uri: 'spotify:artist:1111111111111111111111' }],
+            artists: [{ name: 'Trío del Fogón', uri: 'spotify:artist:1111111111111111111111' }],
           },
         ],
         playlists,

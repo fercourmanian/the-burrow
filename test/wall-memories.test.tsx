@@ -497,7 +497,7 @@ describe('F3 · the wall\'s rules (ISC-14, ISC-15, ISC-16, ISC-19, ISC-33, ISC-3
     expect(wallMayReload('memories', quietPat, quietTimers)).toBe(false);
     const shell = source('client/src/wall/WallPage.tsx');
     // What the rule reads is set as the viewer opens and closes, before the next render.
-    expect(shell).toMatch(/const openMemories = useCallback\(\(src: string\) => \{[\s\S]*?viewNow\.current = 'memories';[\s\S]*?setMemories\(\{ opened, slides \}\);/);
+    expect(shell).toMatch(/const openMemories = useCallback\(\(src: string\) => \{[\s\S]*?viewNow\.current = 'memories';[\s\S]*?setMemories\(\{ opened, slides(?:, album: [^}]+)? \}\);/);
     expect(shell).toMatch(/const closeMemories = useCallback\(\(\) => \{\s*viewNow\.current = baseNow\.current;\s*setMemories\(null\);/);
     expect(shell).toContain('wallMayReload(viewNow.current, patNow(), timersNow(), hold.held())');
   });
@@ -505,7 +505,7 @@ describe('F3 · the wall\'s rules (ISC-14, ISC-15, ISC-16, ISC-19, ISC-33, ISC-3
   test('close returns: the view beneath stays mounted, inert and unpainted, so closing shows it as it was', () => {
     const shell = source('client/src/wall/WallPage.tsx');
     expect(count(shell, 'under={memories !== null}')).toBe(2);
-    expect(shell).toContain('{memories && <WallMemories opened={memories.opened} slides={memories.slides} onClose={closeMemories} />}');
+    expect(shell).toContain('{memories && <WallMemories opened={memories.opened} slides={memories.slides} album={memories.album} onClose={closeMemories} />}');
     // The viewer is a sibling of the view, never in its place: the view is still rendered while it is open.
     expect(shell.indexOf('<WallViewHost')).toBeLessThan(shell.indexOf('{memories && <WallMemories'));
     expect(shell.indexOf('{memories && <WallMemories')).toBeLessThan(shell.indexOf('<PatLayer />'));
@@ -815,5 +815,19 @@ describe('the whole day of a year (ISC-31)', () => {
     } finally {
       dom.restore();
     }
+  });
+});
+
+describe('the shared album\'s stand-in photos ("Del álbum")', () => {
+  test('a day read marked album, and slides opened from an album card, are titled "DEL ÁLBUM", not "UN DÍA COMO HOY"', () => {
+    const album = daySet({ ...DAY, album: true });
+    expect(album.album).toBe(true);
+    const html = view(album, null);
+    expect(html).toContain('DEL ÁLBUM');
+    expect(html).toContain('fotos del álbum de la familia');
+    expect(html).not.toContain('UN DÍA COMO HOY');
+    expect(view(daySet(DAY), null)).toContain('UN DÍA COMO HOY');
+    expect(slidesSet([], true).album).toBe(true);
+    expect(slidesSet([]).album).toBeUndefined();
   });
 });

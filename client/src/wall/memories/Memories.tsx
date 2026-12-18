@@ -75,8 +75,8 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
       </button>
       <div className="wall-view-name">
         <div>
-          <h1>UN DÍA COMO HOY</h1>
-          <p>{date ? `${date} · de El Pensadero` : 'de El Pensadero'}</p>
+          <h1>{set.album ? 'DEL ÁLBUM' : 'UN DÍA COMO HOY'}</h1>
+          <p>{set.album ? 'fotos del álbum de la familia' : date ? `${date} · de El Pensadero` : 'de El Pensadero'}</p>
         </div>
       </div>
       {current ? (
@@ -90,7 +90,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
 
   if (!current) {
     return (
-      <section className="wall-memories" role="dialog" aria-modal="true" aria-label="Un día como hoy: las fotos del día" data-wall-memories={set.source}>
+      <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'Del álbum: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
         {bar}
         <p className="wall-mem-empty" role="status">Todavía no hay fotos de este día.</p>
       </section>
@@ -128,7 +128,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
   const fetching = moreState?.get(year.year);
 
   return (
-    <section className="wall-memories" role="dialog" aria-modal="true" aria-label="Un día como hoy: las fotos del día" data-wall-memories={set.source}>
+    <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'Del álbum: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
       {bar}
 
       <nav className="wall-mem-years" aria-label="Años con fotos de este día">
@@ -277,6 +277,8 @@ export type WallMemoriesProps = {
   opened: PensieveSlide;
   /** The slides the wall held at that moment: what shows at once, and all that shows when the day read is refused. */
   slides: readonly PensieveSlide[];
+  /** The slides are a few of the shared album's photos, not this date's. */
+  album?: boolean;
   onClose: () => void;
   /** The day read. The wall's own by default; a test hands in its own. */
   load?: () => Promise<PensieveWallDay>;
@@ -284,9 +286,9 @@ export type WallMemoriesProps = {
   loadYear?: (year: number) => Promise<PensieveWallYearDay>;
 };
 
-export function WallMemories({ opened, slides, onClose, load = api.panelPensieveMemories, loadYear = api.panelPensieveMemoriesYear }: WallMemoriesProps) {
+export function WallMemories({ opened, slides, album = false, onClose, load = api.panelPensieveMemories, loadYear = api.panelPensieveMemoriesYear }: WallMemoriesProps) {
   const first = useMemo(() => slidePhoto(opened), [opened]);
-  const [set, setSet] = useState<MemorySet>(() => withPhoto(slidesSet(slides), first));
+  const [set, setSet] = useState<MemorySet>(() => withPhoto(slidesSet(slides, album), first));
   const [currentId, setCurrentId] = useState<string | null>(() => first?.id ?? null);
   const [sizes, setSizes] = useState<ReadonlyMap<string, PhotoSize>>(() => new Map());
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());

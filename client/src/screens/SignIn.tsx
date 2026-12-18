@@ -9,6 +9,7 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const houseName = useHouseName();
 
   async function attempt() {
     if (busy) return;
@@ -30,7 +31,7 @@ export function SignIn({ onDone }: { onDone: () => void }) {
     <div className="app">
       <div className="weave" />
       <div className="inner touch">
-        <Masthead sub="entrar" />
+        <Masthead title={houseName ?? undefined} sub="entrar" />
         <div className="signin">
           <form
             aria-busy={busy}
@@ -76,4 +77,27 @@ export function SignIn({ onDone }: { onDone: () => void }) {
       </div>
     </div>
   );
+}
+
+/** Where the house's name is kept on this device once someone has signed in on it (App.tsx writes it). */
+export const LAST_HOUSE_NAME = 'burrow:house-name';
+
+/**
+ * The house's own name for the sign-in page. Signed out, the page asks the
+ * network nothing before the form is sent (test/signin-ui.test.ts), and the
+ * server tells no one anything: the name is the one this device kept the last
+ * time someone signed in on it. A device that never has keeps the wordmark.
+ */
+function useHouseName(): string | null {
+  // Read once, on the first render; the tab's title follows the same name.
+  const [name] = useState<string | null>(() => {
+    try {
+      const kept = localStorage.getItem(LAST_HOUSE_NAME)?.trim() || null;
+      if (kept) document.title = kept;
+      return kept;
+    } catch {
+      return null;
+    }
+  });
+  return name;
 }

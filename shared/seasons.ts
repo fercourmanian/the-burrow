@@ -24,10 +24,11 @@ export type HouseSeasonName = (typeof HOUSE_SEASONS)[number];
 export const SEASON_MARKS = ['cake', 'tree', 'egg', 'pumpkin', 'sun-may', 'sun', 'pencil', 'leaf', 'snow', 'flower'] as const;
 export type SeasonMark = (typeof SEASON_MARKS)[number];
 
-export type HouseSeasonDay = { name: HouseSeasonName; words: string; mark: SeasonMark };
+/** `color`: on a birthday, the colour of the first person whose birthday it is (shared/person-colors.ts). */
+export type HouseSeasonDay = { name: HouseSeasonName; words: string; mark: SeasonMark; color?: string };
 
 /** A family member's first name and birthday (YYYY-MM-DD, any year). */
-export type Birthday = { name: string; birthday: string };
+export type Birthday = { name: string; birthday: string; color?: string };
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -82,7 +83,7 @@ function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? name.trim();
 }
 
-function birthdaysOn(day: { m: number; d: number }, people: readonly Birthday[]): string[] {
+function birthdaysOn(day: { m: number; d: number }, people: readonly Birthday[]): Birthday[] {
   const leapDayOffYear = (m: number, d: number) => m === 2 && d === 29;
   return people
     .filter(({ birthday }) => DAY.test(birthday))
@@ -92,7 +93,7 @@ function birthdaysOn(day: { m: number; d: number }, people: readonly Birthday[])
       // Born on 29 February: the 28th in a year without one.
       return leapDayOffYear(m, d) && day.m === 2 && day.d === 28;
     })
-    .map(({ name }) => firstName(name));
+    .map((person) => ({ ...person, name: firstName(person.name) }));
 }
 
 function isLeap(y: number): boolean {
@@ -158,6 +159,9 @@ export function seasonOn(day: string, people: readonly Birthday[] = []): HouseSe
     const p = DAY.exec(birthday);
     return !(p && p[2] === '02' && p[3] === '29' && at.m === 2 && at.d === 28 && isLeap(at.y));
   }));
-  if (born.length) return { name: 'cumple', words: `¡Feliz cumple, ${names(born)}!`, mark: 'cake' };
+  if (born.length) {
+    const color = born[0]!.color;
+    return { name: 'cumple', words: `¡Feliz cumple, ${names(born.map((person) => person.name))}!`, mark: 'cake', ...(color ? { color } : {}) };
+  }
   return holiday(at) ?? timeOfYear(at);
 }

@@ -44,7 +44,7 @@ import { LeadPhoto, type LeadEntry } from './LeadPhoto.tsx';
 import { Masthead } from './Masthead.tsx';
 import {
   aheadHeadline, calendarHeard, captionPeople, countWords, dayAhead, frontClock, frontDate, frontEdition, frontIssue,
-  heardAt, leadCaption, leadHeadline,
+  heardAt, leadCaption, albumCaption, leadHeadline,
 } from './front.ts';
 import './wall-front.css';
 
@@ -236,9 +236,12 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const strokes = readNote(blocks?.owlery?.note)?.strokes ?? [];
   const board = blocks?.tasks;
   const rings = board ? taskRings(board) : [];
+  const album = blocks?.pensieve?.album === true;
+  const title = panel?.branding?.dailyTitle?.trim() || 'El Diario de la Madriguera';
+  const house = panel?.branding?.houseName?.trim() || 'la casa';
   const headline = (
     <div className="wall-front-hl">
-      <span className="wall-front-headline">{lead ? leadHeadline(lead.shown.slide.year, now) : 'Hoy no hay fotos'}</span>
+      <span className="wall-front-headline">{lead ? (album ? 'Del álbum' : leadHeadline(lead.shown.slide.year, now)) : 'Hoy no hay fotos'}</span>
       {lead ? <span className="wall-front-byline">del álbum familiar</span> : null}
     </div>
   );
@@ -247,11 +250,11 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   useOneSize(girlsRef, rings.map((ring) => ring.name).join('|'));
   useWholeRows(aheadRef, ahead.rows.map((row) => `${row.id}:${row.title}`).join('|'));
 
-  const caption = lead ? leadCaption(lead.shown.slide, now) : null;
+  const caption = lead ? (album ? albumCaption(lead.shown.slide) : leadCaption(lead.shown.slide, now)) : null;
   const faces = lead ? captionPeople(lead.shown.slide, people) : [];
 
   return (
-    <div className="wall-front" data-front="layer" data-front-leaving={leaving ? 'true' : undefined} role="region" aria-label="El Diario de la Madriguera">
+    <div className="wall-front" data-front="layer" data-front-leaving={leaving ? 'true' : undefined} role="region" aria-label={title}>
       <div className="wall-front-paper">
         <div className="wall-front-head">
           {weatherHeld ? (
@@ -271,7 +274,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
               {today?.high || today?.low ? <div className="wall-front-s">{[today.high ? `Máx. ${today.high}` : null, today.low ? `Mín. ${today.low}` : null].filter(Boolean).join(' · ')}</div> : null}
             </div>
           )}
-          <Masthead kit={kit} />
+          <Masthead kit={kit} title={title} />
           <div className="wall-front-ear" data-front-ear="clock">
             <div className="wall-front-k">{edition}</div>
             <div className="wall-front-tm">{clock.time}</div>
@@ -295,7 +298,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
               <LeadPhoto shown={lead.shown} coming={lead.coming} held={motionHeld} onOpen={onOpen} onClipFailed={onClipFailed} />
             ) : (
               <div className="wall-front-nophoto" data-front-nophoto="">
-                <p>No hay fotos en movimiento de este día en otros años</p>
+                <p>No hay fotos de este día en otros años</p>
               </div>
             )}
 
@@ -320,7 +323,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
                   <Held
                     head="El calendario no respondió"
                     lines={[
-                      lost ? 'La pared perdió la conexión con la casa, así que no se imprimen los eventos del día.' : `El calendario familiar no llegó a La Madriguera${lastHeard ? ` desde las ${lastHeard}` : ' today'}.`,
+                      lost ? 'La pared perdió la conexión con la casa, así que no se imprimen los eventos del día.' : `El calendario familiar no llegó a ${house}${lastHeard ? ` desde las ${lastHeard}` : ' hoy'}.`,
                       'No se imprime nada viejo en su lugar.',
                     ]}
                     when={lost ?? (lastHeard ? `Última vez a las ${lastHeard}` : null)}
@@ -394,8 +397,8 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
         </div>
 
         <div className="wall-front-foot">
-          <span>{lead ? 'Tocá la foto para abrir el álbum en esta imagen' : 'El álbum familiar no tiene fotos en movimiento para hoy'}</span>
-          <span className="wall-front-mid">El Diario de la Madriguera · Página uno</span>
+          <span>{lead ? 'Tocá la foto para abrir el álbum en esta imagen' : 'El álbum familiar no tiene fotos para hoy'}</span>
+          <span className="wall-front-mid">{title} · Página uno</span>
           <span>Tocá en cualquier otro lado para volver a la pared</span>
         </div>
       </div>

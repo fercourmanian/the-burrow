@@ -7,14 +7,14 @@ export const DEFAULT_MA_ENTRY = 'ma_default_entry';
 export const DEFAULT_MA_PROVIDER = 'spotify--default';
 
 export const DEFAULT_ROOM_NAMES: Readonly<Record<string, string>> = {
-  'media_player.starter_kitchen': 'Kitchen',
-  'media_player.starter_dining_room': 'Dining Room',
-  'media_player.starter_living_room': 'Living Room',
-  'media_player.starter_study': 'Study',
-  'media_player.starter_playroom': 'Playroom',
-  'media_player.starter_primary_bedroom': 'Primary Bedroom',
-  'media_player.starter_kids_room_1': 'Kids Room 1',
-  'media_player.starter_kids_room_2': 'Kids Room 2',
+  'media_player.starter_kitchen': 'Cocina',
+  'media_player.starter_dining_room': 'Comedor',
+  'media_player.starter_living_room': 'Living',
+  'media_player.starter_study': 'Escritorio',
+  'media_player.starter_playroom': 'Cuarto de juegos',
+  'media_player.starter_primary_bedroom': 'Dormitorio principal',
+  'media_player.starter_kids_room_1': 'Cuarto de los chicos 1',
+  'media_player.starter_kids_room_2': 'Cuarto de los chicos 2',
 };
 
 function defaultLabelForEntity(entityId: string): string {

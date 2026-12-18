@@ -440,8 +440,8 @@
       "volume_level": 0.35,
       "is_volume_muted": false,
       "media_content_type": "music",
-      "media_title": "Sunday Morning Jazz",
-      "media_artist": "Warm Hearth Trio",
+      "media_title": "Jazz de domingo",
+      "media_artist": "Trío del Fogón",
       "media_album_name": "Coffee & Sunlight",
       "group_members": [
         "media_player.starter_kitchen"

@@ -110,7 +110,7 @@ for (const enqueue of ['next', 'add'] as const) test(`${enqueue} asks for anothe
       const result = await call('/play', request, 'nora');
       if (type === 'track') expect(result.outcome).toBe('confirmed');
       else {
-        expect(result).toMatchObject({ outcome: 'takeover', question: { action: 'add', requested: 'Jesus Loves', rooms: ['Kitchen'], people: [{ name: 'Leo', title: 'Fixture song' }] } });
+        expect(result).toMatchObject({ outcome: 'takeover', question: { action: 'add', requested: 'Jesus Loves', rooms: ['Cocina'], people: [{ name: 'Leo', title: 'Fixture song' }] } });
         expect(f.calls.filter(c => c.path.endsWith('/play_media'))).toHaveLength(count);
         expect((await call('/play', { ...request, confirmation: result.confirmation }, 'nora')).outcome).toBe('confirmed');
       }
@@ -133,7 +133,7 @@ for (const enqueue of ['next', 'add'] as const) test(`grouped ${enqueue} collect
     expect((await call('/play', { room: rooms[0], item }, 'leo')).outcome).toBe('confirmed'); f.tick();
     const request = { room: rooms[0], item: { ...item, type: 'album', id: 'spotify:album:1234567890123456789012', title: 'Jesus Loves' }, enqueue };
     const prompt = await call('/play', request, 'nora');
-    expect(prompt.question).toMatchObject({ action: 'add', rooms: ['Kitchen', 'Playroom'], people: [{ room: 'Kitchen', name: 'Leo' }, { room: 'Playroom', name: 'Leo' }] });
+    expect(prompt.question).toMatchObject({ action: 'add', rooms: ['Cocina', 'Cuarto de juegos'], people: [{ room: 'Cocina', name: 'Leo' }, { room: 'Cuarto de juegos', name: 'Leo' }] });
     expect(prompt.question.grouped_message).toContain('added'); expect(prompt.question.grouped_message).not.toContain('switch');
     expect((await call('/play', { ...request, confirmation: prompt.confirmation }, 'nora')).outcome).toBe('confirmed');
     expect((await call('/play', { room: rooms[0], item }, 'nora')).question.people.map((p: any) => p.name)).toEqual(['Leo', 'Leo']);

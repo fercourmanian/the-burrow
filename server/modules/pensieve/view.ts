@@ -350,7 +350,7 @@ export function wallFirstName(label: string): string {
 export type PensieveWallPhoto = { id: string; people: string[]; place: string | null; src: string; thumb: string };
 /** One year of this day on the wall. `photos` counts every photo of the year's day, which may be more than `items` holds. */
 export type PensieveWallYear = { year: number; ago: string; photos: number; items: PensieveWallPhoto[] };
-export type PensieveWallDay = { status: PensieveStatus; asOf: string | null; date: string; years: PensieveWallYear[] };
+export type PensieveWallDay = { status: PensieveStatus; asOf: string | null; date: string; years: PensieveWallYear[]; album?: true };
 
 function wallPhoto(item: StoredItem, names: ReadonlyMap<string, string>): PensieveWallPhoto {
   return {
@@ -389,7 +389,7 @@ export function memoriesView(db: DB, at: number): PensieveWallDay {
       items: images.map((item) => wallPhoto(item, names)),
     });
   }
-  return { status: statusOf(stored.asOf, at), asOf: stored.asOf, date: stored.day, years };
+  return { status: statusOf(stored.asOf, at), asOf: stored.asOf, date: stored.day, years, ...(stored.album ? { album: true as const } : {}) };
 }
 
 /** Every photo of one year's day, for the wall: more than the twelve the stored set keeps (wall memories ISA, ISC-31). */

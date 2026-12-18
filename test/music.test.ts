@@ -177,7 +177,7 @@ test('takeover names the owner, first confirm survives autofill, own/paused/idle
     expect((await call('/play', play)).outcome).toBe('confirmed'); f.tick();
     const count = f.calls.filter(c => c.path.endsWith('/play_media')).length;
     const prompt = await call('/play', play, 'leo');
-    expect(prompt).toMatchObject({ outcome: 'takeover', question: { people: [{ room: 'Kitchen', name: 'Nora', title: 'Fixture song', tv: false }] } });
+    expect(prompt).toMatchObject({ outcome: 'takeover', question: { people: [{ room: 'Cocina', name: 'Nora', title: 'Fixture song', tv: false }] } });
     expect(f.calls.filter(c => c.path.endsWith('/play_media'))).toHaveLength(count);
     // Cancel is local: ignoring the confirmation produces no command.
     f.queue.items++;
@@ -195,7 +195,7 @@ test('grouped takeover checks every member, names all rooms, and enqueue updates
     const group = [f.sonos[0]!, f.sonos[4]!]; for (const id of group) f.states.get(id)!.attributes.group_members = group;
     f.states.get(f.sonos[4]!)!.state = 'playing'; f.states.get(f.sonos[4]!)!.attributes.media_title = 'Outside track';
     const prompt = await call('/play', { room: group[0], item });
-    expect(prompt.question.rooms).toEqual(['Kitchen', 'Playroom']);
+    expect(prompt.question.rooms).toEqual(['Cocina', 'Cuarto de juegos']);
     expect(prompt.question.people[0].name).toBe('someone');
     expect((await call('/play', { room: group[0], item, confirmation: prompt.confirmation })).outcome).toBe('confirmed');
     for (const enqueue of ['next', 'add']) { f.tick(); expect((await call('/play', { room: group[0], item, enqueue })).outcome).toBe('confirmed'); }
@@ -253,7 +253,7 @@ test('all eight rooms are honest, a parent sets the home speaker, last room wins
   const { app, call } = musicApp(); const second = musicApp();
   try {
     const rooms = await call('/rooms');
-    expect(rooms.rooms.map((r: any) => r.name)).toEqual(['Kitchen', 'Dining Room', 'Living Room', 'Study', 'Playroom', 'Primary Bedroom', 'Kids Room 1', 'Kids Room 2']);
+    expect(rooms.rooms.map((r: any) => r.name)).toEqual(['Cocina', 'Comedor', 'Living', 'Escritorio', 'Cuarto de juegos', 'Dormitorio principal', 'Cuarto de los chicos 1', 'Cuarto de los chicos 2']);
     expect(rooms.rooms[6]).toMatchObject({ state: 'Offline', playable: false, player: null });
     await call('/home-speaker', { user_id: userId('nora'), room: f.sonos[0] }, 'nora', 403);
     await call('/home-speaker', { user_id: userId('nora'), room: f.sonos[0] }, 'alex');

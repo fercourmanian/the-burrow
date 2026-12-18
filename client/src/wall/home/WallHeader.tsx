@@ -19,7 +19,7 @@ export type WallHeaderProps = {
   houseName?: string;
   subtitle?: string;
   /** The house season's greeting and its picture (shared/seasons.ts), shown under the name when the line is free. */
-  season?: { words?: string; mark?: string };
+  season?: { words?: string; mark?: string; color?: string };
 };
 
 /**
@@ -70,7 +70,7 @@ function WallHeaderRow({ now, lost, weather, places = [], houseName = 'La Madrig
           ? <small className="wall-lost" role="alert"><span className="wall-lost-mark" aria-hidden="true">!</span>{lost}</small>
           : dateUnder || !season?.words
             ? <small>{dateUnder ? clock.date : subtitle}</small>
-            : <small className="wall-season" data-season-mark={season.mark}><SeasonMark mark={season.mark} />{season.words}</small>}
+            : <small className="wall-season" data-season-mark={season.mark} data-person-color={season.color}><SeasonMark mark={season.mark} />{season.words}</small>}
       </div>
       {timers ? <TimerPills /> : null}
       {places.includes('timer') ? <div className="wall-place" data-place="timer"><TimerControl /></div> : null}

@@ -81,7 +81,7 @@ function Photo({ view, onOpen, onError }: {
   );
   if (!onOpen) return photo;
   return (
-    <button type="button" className="wall-photo-open" data-photo-open="" aria-label={`${view.caption}, ${view.ago}. Abrí las fotos de este día.`} disabled={!loaded} onClick={() => onOpen(view.src)}>
+    <button type="button" className="wall-photo-open" data-photo-open="" aria-label={`${view.caption}, ${view.ago}. Abrí las fotos${view.caption === "Del álbum" ? "" : " de este día"}.`} disabled={!loaded} onClick={() => onOpen(view.src)}>
       {photo}
     </button>
   );

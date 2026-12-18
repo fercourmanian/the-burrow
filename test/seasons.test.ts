@@ -113,3 +113,14 @@ describe('the season reaches the house', () => {
     expect(ask(one('x'.repeat(61), 'Sun Mark'))).toEqual({ name: 'verano', theme: 'base' });
   });
 });
+
+test('a birthday carries the colour of the first person whose birthday it is', () => {
+  const day = seasonOn('2026-05-01', [
+    { name: 'Ana Pérez', birthday: '2015-05-01', color: 'oak' },
+    { name: 'Beto', birthday: '2012-05-01', color: 'sage' },
+    { name: 'Caro', birthday: '2010-06-01', color: 'lemon' },
+  ]);
+  expect(day).toEqual({ name: 'cumple', words: '¡Feliz cumple, Ana y Beto!', mark: 'cake', color: 'oak' });
+  expect(seasonOn('2026-05-01', [{ name: 'Ana', birthday: '2015-05-01' }]).color).toBeUndefined();
+  expect(seasonOn('2026-07-15', [{ name: 'Ana', birthday: '2015-05-01', color: 'oak' }]).color).toBeUndefined();
+});

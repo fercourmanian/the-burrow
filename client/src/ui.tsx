@@ -26,7 +26,7 @@ export function Masthead({ title, sub, small }: { title?: ReactNode; sub?: strin
       <p className="wordmark" style={small ? { fontSize: 15 } : undefined}>
         {title ?? (
           <>
-            The <span className="drop">Burrow</span>
+            La <span className="drop">Madriguera</span>
           </>
         )}
       </p>

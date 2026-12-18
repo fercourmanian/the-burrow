@@ -22,7 +22,7 @@ import {
   navLabel,
   type NavGroup,
 } from './nav.ts';
-import { SignIn } from './screens/SignIn.tsx';
+import { LAST_HOUSE_NAME, SignIn } from './screens/SignIn.tsx';
 import { Home } from './screens/Home.tsx';
 import { Owlery } from './screens/Owlery.tsx';
 import { Review } from './screens/Review.tsx';
@@ -253,6 +253,14 @@ export function App() {
   const [me, setMe] = useState<Person | null | undefined>(undefined);
   const [nav, setNav] = useState<NavItem[]>([]);
   const [branding, setBranding] = useState<HouseBranding | undefined>(undefined);
+  // The tab is named for the house, once the session says which house it is.
+  useEffect(() => {
+    const name = branding?.houseName?.trim();
+    if (!name) return;
+    document.title = name;
+    // Kept on this device for the sign-in page, which asks the network nothing (SignIn.tsx).
+    try { localStorage.setItem(LAST_HOUSE_NAME, name); } catch { /* private mode: the wordmark stays */ }
+  }, [branding?.houseName]);
   const [impersonating, setImpersonating] = useState<SessionPayload['impersonating']>(undefined);
   const [perch, setPerch] = useState<PerchState | null>(null);
   const [perchOpen, setPerchOpen] = useState(false);

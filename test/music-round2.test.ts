@@ -95,7 +95,7 @@ for (const change of ['current', 'next', 'reset', 'regroup', 'outside'] as const
     if (change === 'reset') f.queue.current_index = 0;
     if (change === 'regroup') f.states.get(tv)!.attributes.group_members = [tv, f.sonos[4]!];
     if (change === 'outside') Object.assign(f.states.get(f.ma[1]!)!.attributes, { app_id: 'Spotify', active_queue: null });
-    expect((await call('/play', body, 'nora')).question.people.find((p: { room: string }) => p.room === 'Dining Room').name).toBe('someone');
+    expect((await call('/play', body, 'nora')).question.people.find((p: { room: string }) => p.room === 'Comedor').name).toBe('someone');
     Object.assign(f.queue, oldQueue); f.states.get(tv)!.attributes.group_members = oldMembers;
     Object.assign(f.states.get(f.ma[1]!)!.attributes, { app_id: 'music_assistant', active_queue: 'RINCON_FIXTURE' });
     expect((await call('/play', body, 'nora')).question.people[0].name).toBe('someone');

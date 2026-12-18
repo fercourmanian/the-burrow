@@ -29,7 +29,8 @@ export type LookId = Look['id'];
 export const DEFAULT_LOOK: LookId = 'fireside';
 
 /** The house season (shared/seasons.ts names it); `words` and `mark` are the wall header's greeting. */
-export type SeasonPayload = { name: SeasonName | HouseSeasonName; theme: ThemeName; words?: string; mark?: string };
+/** `color`: on a birthday, the person colour the header's greeting is painted in. */
+export type SeasonPayload = { name: SeasonName | HouseSeasonName; theme: ThemeName; words?: string; mark?: string; color?: string };
 
 export const BASE_SEASON: SeasonPayload = { name: 'base', theme: 'base' };
 
