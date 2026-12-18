@@ -105,7 +105,7 @@
 
 /* ---------- the rest of the wall, flat (2026-12-17) ---------- */
 /* words in sentence case, close-set: no letterspaced caps anywhere on the wall */
-:root[data-theme="base"] :is(.wall-ts-button b, .wall-dinner-word, .wall-note-slip-label, .wall-door-words b, .wall-pat-door-words b) {
+:root[data-theme="base"] :is(.wall-ts-button b, .wall-dinner-word, .wall-door-words b, .wall-pat-door-words b) {
   letter-spacing: -.01em; text-transform: none;
 }
 :root[data-theme="base"] .wall-ts-button b { font-weight: 700; }
@@ -118,13 +118,7 @@
 :root[data-theme="base"] .wall-ctl-big { border: 0; background: var(--house-red); }
 :root[data-theme="base"] .wall-ctl-big svg { fill: var(--on-house); }
 
-/* the note: a yellow block, set at its old slant; the photo keeps its slant too, with rounder corners */
-:root[data-theme="base"] .wall-note-slip { background: var(--house-yellow); border: 0; border-radius: 32px; box-shadow: none; }
-:root[data-theme="base"] .wall-note-slip-pin { display: none; }
-:root[data-theme="base"] .wall-note-slip-label { color: var(--on-house-yellow, var(--on-house)); font-weight: 700; }
-:root[data-theme="base"] .wall-note-slip-sheet { background: transparent; border: 0; box-shadow: none; }
-:root[data-theme="base"] .wall-note-slip-foot { color: var(--on-house-yellow, var(--on-house)); font-weight: 700; }
-:root[data-theme="base"] .wall-note-slip-foot .wall-note-mark { stroke: var(--on-house-yellow, var(--on-house)); }
+/* the note keeps its cream paper slip, gold pin and slant; the photo keeps its slant too, with rounder corners */
 :root[data-theme="base"] .wall-pic { border-radius: 22px; }
 :root[data-theme="base"] .wall-photo-word { border: 0; background: var(--surface-3); }
 
