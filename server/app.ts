@@ -64,7 +64,7 @@ import { encodeStatic } from './lib/static-encoding.ts';
 import type { BurrowModule, Ctx, SeasonCtx } from './module.ts';
 
 /** What every surface paints: the season's name and the `data-theme` word. */
-export type HouseSeason = { name: string; theme: string };
+export type HouseSeason = { name: string; theme: string; words?: string; mark?: string };
 
 /** Everyday, when no registered module answers a season. */
 export const EVERYDAY: HouseSeason = { name: 'base', theme: 'base' };
@@ -91,7 +91,11 @@ export function houseSeason(
       console.error(`[burrow] module ${m.id} answered a season that is not a theme word`, answer);
       return EVERYDAY;
     }
-    return { name: answer.name, theme };
+    const out: HouseSeason = { name: answer.name, theme };
+    // The greeting is shown as text, never markup: a short single line, or nothing.
+    if (typeof answer.words === 'string' && answer.words.length <= 60 && !/[\u0000-\u001f<>]/.test(answer.words)) out.words = answer.words;
+    if (typeof answer.mark === 'string' && THEME_WORD.test(answer.mark)) out.mark = answer.mark;
+    return out;
   }
   return EVERYDAY;
 }

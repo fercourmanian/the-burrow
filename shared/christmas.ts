@@ -5,6 +5,8 @@
  * works without the seasonal Christmas module.
  */
 
+import type { HouseSeasonName } from './seasons.ts';
+
 export const SEASON_NAMES = ['base', 'halloween', 'christmas'] as const;
 export type SeasonName = (typeof SEASON_NAMES)[number];
 export const SEASON_THEMES = SEASON_NAMES;
@@ -26,7 +28,8 @@ export type LookId = Look['id'];
 
 export const DEFAULT_LOOK: LookId = 'fireside';
 
-export type SeasonPayload = { name: SeasonName; theme: ThemeName };
+/** The house season (shared/seasons.ts names it); `words` and `mark` are the wall header's greeting. */
+export type SeasonPayload = { name: SeasonName | HouseSeasonName; theme: ThemeName; words?: string; mark?: string };
 
 export const BASE_SEASON: SeasonPayload = { name: 'base', theme: 'base' };
 

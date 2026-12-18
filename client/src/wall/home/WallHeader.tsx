@@ -6,6 +6,7 @@ import type { WallPlaceId } from './places.ts';
 import { HeaderWeather } from '../weather/HeaderWeather.tsx';
 import { HeaderRoomGate, useHeaderRoom } from '../weather/HeaderRoom.tsx';
 import { TimerControl } from '../timer-start/TimerControl.tsx';
+import { SeasonMark } from './SeasonMark.tsx';
 
 export type WallHeaderProps = {
   now: Date;
@@ -17,6 +18,8 @@ export type WallHeaderProps = {
   /** The house's own name and the line under it, from the family profile. */
   houseName?: string;
   subtitle?: string;
+  /** The house season's greeting and its picture (shared/seasons.ts), shown under the name when the line is free. */
+  season?: { words?: string; mark?: string };
 };
 
 /**
@@ -53,7 +56,7 @@ export function WallHeader(props: WallHeaderProps) {
   return <HeaderRoomGate><WallHeaderRow {...props} /></HeaderRoomGate>;
 }
 
-function WallHeaderRow({ now, lost, weather, places = [], houseName = 'La Madriguera', subtitle = 'Nuestra casa' }: WallHeaderProps) {
+function WallHeaderRow({ now, lost, weather, places = [], houseName = 'La Madriguera', subtitle = 'Nuestra casa', season }: WallHeaderProps) {
   const clock = houseClock(now);
   const room = useHeaderRoom();
   const timers = room.timers;
@@ -65,7 +68,9 @@ function WallHeaderRow({ now, lost, weather, places = [], houseName = 'La Madrig
         {houseName}
         {lost
           ? <small className="wall-lost" role="alert"><span className="wall-lost-mark" aria-hidden="true">!</span>{lost}</small>
-          : <small>{dateUnder ? clock.date : subtitle}</small>}
+          : dateUnder || !season?.words
+            ? <small>{dateUnder ? clock.date : subtitle}</small>
+            : <small className="wall-season" data-season-mark={season.mark}><SeasonMark mark={season.mark} />{season.words}</small>}
       </div>
       {timers ? <TimerPills /> : null}
       {places.includes('timer') ? <div className="wall-place" data-place="timer"><TimerControl /></div> : null}

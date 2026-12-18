@@ -170,6 +170,12 @@
   --on-charcoal-2: rgba(255,255,255,.80);
   --house-veil:   rgba(255,255,255,.22);  /* an icon's tile on a door fill */
   --house-lip:    rgba(45,44,43,.0);      /* flat: no pressed lip */
+  /* each person's colour, fixed all year (shared/person-colors.ts): seasons repaint the doors, never people */
+  --person-charcoal: #2d2c2b; --on-person-charcoal: #ffffff;
+  --person-oak:      #ff7300; --on-person-oak:      #2d2c2b;
+  --person-sage:     #0061ef; --on-person-sage:     #ffffff;
+  --person-lemon:    #ffce00; --on-person-lemon:    #2d2c2b;
+  --person-charcoal-soft: #e5e3e0; --person-oak-soft: #ffe3cc; --person-sage-soft: #d6e5fd; --person-lemon-soft: #fff3c2;
   --frame:        #d9d2ca;   /* a soft warm grey: the whole family's mark, and a disc's hairline */
 
   /* the wall's fixed light and shade: flat */
@@ -240,6 +246,141 @@
   --candle-halo: rgba(255,206,0,.28);
   --wash:        rgba(255,206,0,.14);
   --parch-stain: rgba(122,111,86,.08);
+}
+
+/* ---------------- THE HOUSE SEASONS (2026-12-17) ----------------
+   shared/seasons.ts decides the season; the house keeps the everyday look
+   (data-theme="base") and a season changes only the four fills, the ink on
+   each fill, and sometimes the ground's tint. A person's colour never
+   changes with the season: people read --person-*, not --house-*.
+   The fill order is the dock's: --house-blue El día (and the greeting
+   pill), --house-red Familia, --house-yellow La casa and the note,
+   --house-green Pat. Ink on each fill is whichever of white and the
+   near-black reads better (all 4.3:1 or more, and every fill word is
+   large text). */
+/* Navidad, 8/12 to 6/1: red, holly green, gold */
+:root[data-season="navidad"],
+[data-season="navidad"] {
+  --house-blue: #d7372c;
+  --house-red: #0e7a4b;
+  --house-yellow: #ffc43d;
+  --house-green: #2d2c2b;
+  --on-house-blue: #ffffff;
+  --on-house-red: #ffffff;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+}
+/* Pascuas, Palm Sunday to Easter: lavender, mint, pink */
+:root[data-season="pascuas"],
+[data-season="pascuas"] {
+  --house-blue: #6b57df;
+  --house-red: #3fbf9b;
+  --house-yellow: #ffb3c8;
+  --house-green: #2d2c2b;
+  --on-house-blue: #ffffff;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+}
+/* Halloween, 25 to 31/10: purple, pumpkin, amber, night */
+:root[data-season="halloween"],
+[data-season="halloween"] {
+  --house-blue: #6b3fa0;
+  --house-red: #ff6a00;
+  --house-yellow: #ffb238;
+  --house-green: #1e1b1f;
+  --on-house-blue: #ffffff;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+}
+/* Fechas patrias (25/5, 20/6, 9/7): celeste, white, the May sun */
+:root[data-season="patrias"],
+[data-season="patrias"] {
+  --house-blue: #4b92db;
+  --house-red: #ffffff;
+  --house-yellow: #f6b40e;
+  --house-green: #2d2c2b;
+  --on-house-blue: #2d2c2b;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+  --bg: #f3f8fd;
+}
+/* Verano, 7/1 to 15/2: sea, coral, sun */
+:root[data-season="verano"],
+[data-season="verano"] {
+  --house-blue: #00a6c8;
+  --house-red: #ff6b4a;
+  --house-yellow: #ffd23f;
+  --house-green: #0b4f6c;
+  --on-house-blue: #2d2c2b;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+  --bg: #fffbf2;
+}
+/* Vuelta al cole, 16/2 to 15/3: school blue, chalkboard green, pencil yellow */
+:root[data-season="cole"],
+[data-season="cole"] {
+  --house-blue: #2f5bea;
+  --house-red: #2e7d5b;
+  --house-yellow: #ffc20e;
+  --house-green: #2d2c2b;
+  --on-house-blue: #ffffff;
+  --on-house-red: #ffffff;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+}
+/* Otoño, 16/3 to 20/6: rust, mustard, sand, bark */
+:root[data-season="otono"],
+[data-season="otono"] {
+  --house-blue: #b9471b;
+  --house-red: #e0a526;
+  --house-yellow: #f2c9a0;
+  --house-green: #5a3a24;
+  --on-house-blue: #ffffff;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+  --bg: #fff8f1;
+}
+/* Invierno, 21/6 to 20/9: navy, ice, frost */
+:root[data-season="invierno"],
+[data-season="invierno"] {
+  --house-blue: #1f3a93;
+  --house-red: #8ec9f2;
+  --house-yellow: #dde7f3;
+  --house-green: #1b2440;
+  --on-house-blue: #ffffff;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+  --bg: #f7fafd;
+}
+/* Primavera, 21/9 to 7/12: leaf green, blossom pink, yellow */
+:root[data-season="primavera"],
+[data-season="primavera"] {
+  --house-blue: #2fa84f;
+  --house-red: #ff7aa8;
+  --house-yellow: #ffd84d;
+  --house-green: #2d2c2b;
+  --on-house-blue: #2d2c2b;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
+}
+/* Cumpleaños: the base fills with a party pink; the badge wears the birthday person's colour */
+:root[data-season="cumple"],
+[data-season="cumple"] {
+  --house-blue: #0061ef;
+  --house-red: #ff8fb1;
+  --house-yellow: #ffce00;
+  --house-green: #2d2c2b;
+  --on-house-blue: #ffffff;
+  --on-house-red: #2d2c2b;
+  --on-house-yellow: #2d2c2b;
+  --on-charcoal: #ffffff;
 }
 
 /* ---------------- HALLOWEEN ---------------- */

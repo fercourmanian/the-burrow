@@ -199,6 +199,12 @@ function WallStage() {
     onHeard: setHeardAt,
   }), []);
   const reload = useCallback(() => reader.read(), [reader]);
+  // The season's fills reach the letterbox around the stage too, not only the stage.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (season.name === 'base') delete document.documentElement.dataset.season;
+    else document.documentElement.dataset.season = season.name;
+  }, [season.name]);
   // A sheet over the home board that holds work in progress (hold.ts): the wall does not reload under it.
   const [hold] = useState(createWallHold);
 

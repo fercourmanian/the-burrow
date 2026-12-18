@@ -32,7 +32,9 @@ const MEMBER_NAV = [
   { label: 'Familia', glyph: '🃏', href: '/family', order: 90 },
 ];
 
-const EVERYDAY_SEASON = { name: 'base', theme: 'base' };
+// The house season follows the calendar (shared/seasons.ts), so its name and
+// greeting change with the day; every season keeps the everyday look.
+const EVERYDAY_SEASON = expect.objectContaining({ name: expect.any(String), theme: 'base' });
 const BRANDING = {
   houseName: 'La Madriguera',
   wallSubtitle: 'Nuestra casa',

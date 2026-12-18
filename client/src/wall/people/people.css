@@ -55,10 +55,10 @@
    door fills, one per person (charcoal near-black, oak orange, sage blue,
    lemon yellow in the everyday look). --pc fills, --pc-soft tints
    an event, --pc-on is the letter on the fill. */
-[data-person-color="charcoal"] { --pc: var(--house-green); --pc-soft: var(--house-green-soft); --pc-on: var(--on-charcoal, var(--on-house)); }
-[data-person-color="oak"] { --pc: var(--house-red); --pc-soft: var(--house-red-soft); --pc-on: var(--on-house); }
-[data-person-color="sage"] { --pc: var(--house-blue); --pc-soft: var(--house-blue-soft); --pc-on: var(--on-house-blue, var(--on-house)); }
-[data-person-color="lemon"] { --pc: var(--house-yellow); --pc-soft: var(--house-yellow-soft); --pc-on: var(--on-house); }
+[data-person-color="charcoal"] { --pc: var(--person-charcoal, var(--house-green)); --pc-soft: var(--person-charcoal-soft, var(--house-green-soft)); --pc-on: var(--on-person-charcoal, var(--on-charcoal, var(--on-house))); }
+[data-person-color="oak"] { --pc: var(--person-oak, var(--house-red)); --pc-soft: var(--person-oak-soft, var(--house-red-soft)); --pc-on: var(--on-person-oak, var(--on-house)); }
+[data-person-color="sage"] { --pc: var(--person-sage, var(--house-blue)); --pc-soft: var(--person-sage-soft, var(--house-blue-soft)); --pc-on: var(--on-person-sage, var(--on-house)); }
+[data-person-color="lemon"] { --pc: var(--person-lemon, var(--house-yellow)); --pc-soft: var(--person-lemon-soft, var(--house-yellow-soft)); --pc-on: var(--on-person-lemon, var(--on-house)); }
 
 /* A letter in a person's colour: in an event's ring, and in a progress ring. */
 .wall-kring[data-person-color][data-face="letter"] { background: var(--frame, var(--ink)); padding: 2px; box-shadow: var(--shadow-sm); }

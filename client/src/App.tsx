@@ -51,7 +51,7 @@ import { Music } from './screens/Music.tsx';
 import { Pensieve } from './screens/Pensieve.tsx';
 import './grocery.css';
 import './calendar.css';
-import { BASE_SEASON, SEASON_THEMES, type SeasonPayload, type SeasonTheme } from '../../shared/christmas.ts';
+import { BASE_SEASON, SEASON_THEMES, isSeasonTheme, type SeasonPayload, type SeasonTheme } from '../../shared/christmas.ts';
 
 export function seasonFromDocument(): SeasonPayload {
   if (typeof document === 'undefined') return BASE_SEASON;
@@ -67,7 +67,10 @@ export function usePaintedSeason(season: SeasonPayload | null): void {
   useEffect(() => {
     if (!season || typeof document === 'undefined') return;
     document.documentElement.dataset.theme = season.theme;
-  }, [season?.theme]);
+    // The house season's fills (design/tokens.css, [data-season]) ride on the everyday look.
+    if (season.name === 'base') delete document.documentElement.dataset.season;
+    else document.documentElement.dataset.season = season.name;
+  }, [season?.theme, season?.name]);
 }
 
 type LegacyLocation = Pick<Location, 'pathname' | 'search' | 'hash'>;
@@ -387,7 +390,8 @@ export function App() {
     push('/', () => {
       setPath('/');
       setMe(null);
-      setSeason((was) => ({ name: was.name, theme: was.name }));
+      // A house season (shared/seasons.ts) is worn on the everyday look; only the old seasons are themes of their own.
+      setSeason((was) => ({ ...was, theme: isSeasonTheme(was.name) ? was.name : 'base' }));
       setMoreOpen(false);
     });
   }

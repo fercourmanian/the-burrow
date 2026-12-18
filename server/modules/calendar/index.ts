@@ -30,9 +30,11 @@
  * only calendar files an export may ever hold are the ones those lanes name.
  */
 
+import { seasonOn } from '../../../shared/seasons.ts';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { audit } from '../../audit.ts';
+import { nameFor } from '../../lib/guests.ts';
 import { actorPerson } from '../../actor.ts';
 import type { DB } from '../../db.ts';
 import { badRequest, notFound } from '../../lib/http.ts';
@@ -219,6 +221,20 @@ export const calendar: BurrowModule = {
   id: 'calendar',
   title: 'The Calendar',
   nav: { label: 'El Calendario', glyph: '🗓', href: '/calendar', order: 18 },
+  // The house's season (shared/seasons.ts): a family birthday, a holiday or the
+  // time of year, for the house day in the house zone. Every season keeps the
+  // everyday look; only its four fills and the header's greeting change.
+  season: ({ db, today }) => {
+    // BURROW_SEASON_DAY (YYYY-MM-DD) shows the house as it will look on that day: a preview, colours only.
+    const preview = process.env.BURROW_SEASON_DAY?.trim();
+    const day = preview && /^\d{4}-\d{2}-\d{2}$/.test(preview) ? preview : dayOf(today.getTime(), tz());
+    const people = db.query<{ id: string; name: string; birthday: string }, []>(
+      // guests: filtered by helper: SQL role clause; every name handed out goes through nameFor for the wall
+      "SELECT id, name, birthday FROM users WHERE role <> 'guest' AND disabled_at IS NULL AND birthday IS NOT NULL ORDER BY sort, name",
+    ).all().map((row) => ({ name: nameFor(db, row.id, row.name, null), birthday: row.birthday }));
+    const season = seasonOn(day, people);
+    return { name: season.name, look: 'base', words: season.words, mark: season.mark };
+  },
   migrations: [
     {
       name: 'calendar/001_schema.sql',

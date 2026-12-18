@@ -71,8 +71,11 @@ export type ProvidedHabit = { id: `provided:${string}`; name: string; picture: s
 /** What the season hook is asked with. `today` is the app's reading of the wall clock. */
 export type SeasonCtx = { db: DB; userId: string | null; family: boolean; today: Date };
 
-/** A module's answer: the season's name, and this viewer's theme in it when it is not the name. */
-export type SeasonAnswer = { name: string; look?: string };
+/**
+ * A module's answer: the season's name, and this viewer's theme in it when it is not the name.
+ * `words` and `mark` are the wall header's greeting and its picture (shared/seasons.ts), when the season has them.
+ */
+export type SeasonAnswer = { name: string; look?: string; words?: string; mark?: string };
 
 /**
  * A module is one of two shapes, and the compiler holds it to one (#131):
