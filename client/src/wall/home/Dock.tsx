@@ -9,8 +9,8 @@ const ICONS: Record<WallDoor, ReactNode> = {
 
 /**
  * The dock: four big doors, left to right, each with a word label (ISC-28).
- * The third is Pat's own button, which the pat lane draws; the dock gives it
- * its slot and its wider share of the row.
+ * The last is Pat's own button, which the pat lane draws; the dock gives it
+ * its slot, the same size as the others.
  */
 export function Dock({ onDoor, pat }: { onDoor: (door: WallDoor) => void; pat: ReactNode }) {
   return (

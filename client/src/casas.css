@@ -63,9 +63,9 @@
   color: var(--on-house);
   box-shadow: none;
 }
-:root[data-theme="base"] .wall-door-slot:nth-child(1) .wall-door { background: var(--house-blue); color: var(--on-house-blue); }
-:root[data-theme="base"] .wall-door-slot:nth-child(2) .wall-door { background: var(--house-red); color: var(--on-house-red, var(--on-house)); }
-:root[data-theme="base"] .wall-door-slot:nth-child(4) .wall-door { background: var(--house-yellow); color: var(--on-house-yellow, var(--on-house)); }
+:root[data-theme="base"] .wall-door[data-wall-door="day"] { background: var(--house-blue); color: var(--on-house-blue); }
+:root[data-theme="base"] .wall-door[data-wall-door="family"] { background: var(--house-red); color: var(--on-house-red, var(--on-house)); }
+:root[data-theme="base"] .wall-door[data-wall-door="house"] { background: var(--house-yellow); color: var(--on-house-yellow, var(--on-house)); }
 :root[data-theme="base"] .wall-pat-door { background: var(--house-green); color: var(--on-charcoal); }
 :root[data-theme="base"] .wall-door svg { stroke: currentColor; }
 :root[data-theme="base"] :is(.wall-door-words, .wall-pat-door-words) b { letter-spacing: -.02em; font-weight: 700; text-transform: none; }
@@ -139,7 +139,7 @@
 }
 :root[data-theme="base"] .wall-season-mark { flex: none; width: 32px; height: 32px; color: var(--house-yellow); pointer-events: none; }
 /* the white door of the national days keeps an edge in the flag's blue */
-[data-season="patrias"] .wall-door-slot:nth-child(2) .wall-door { box-shadow: inset 0 0 0 3px var(--house-blue); }
+[data-season="patrias"] .wall-door[data-wall-door="family"] { box-shadow: inset 0 0 0 3px var(--house-blue); }
 /* ...and on white, the house's dot and the play button take the sun and the sky instead */
 [data-season="patrias"] .wall-word::before { background: var(--house-yellow); }
 [data-season="patrias"] .wall-ctl-big { background: var(--house-blue); }
