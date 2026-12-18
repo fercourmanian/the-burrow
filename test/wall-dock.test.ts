@@ -281,7 +281,7 @@ describe('ISC-29 and ISC-30 each door opens a full-stage view with one Home cont
         const homes = html.match(/<button[^>]*data-wall-home=""[^>]*>/g) ?? [];
         expect(homes).toHaveLength(1);
         expect(homes[0]).toContain('type="button"');
-        expect(html).toContain('INICIO</span>');
+        expect(html).toContain('Inicio</span>');
       }
     });
   }
@@ -561,8 +561,10 @@ describe('ISC-2 behind FAMILY: whole rows, the rest counted in words or paged', 
   test('on the wall the board counts what it hides; on phones and desks the board is as it was', () => {
     const wall = renderToStaticMarkup(createElement(TasksWall, { initial: BOARD, hosted: true }));
     expect(wall).toMatch(/aria-label="Tablero de tareas" data-wall-fit=""/);
-    // Before a measure has run, nothing is hidden yet: the button reads as it always has.
-    expect(wall).toContain('Tocá mi cara para abrir ›');
+    // The wall board (WallTasksBoard.tsx) counts in budget, not by measure: each child's face opens her list, and a
+    // part with more rows than its card holds says how many more under it.
+    expect(wall).toMatch(/aria-label="Abrir la lista de [^"]+ con un PIN"/);
+    expect(wall).not.toContain('Tocá mi cara para abrir ›');
     const desk = renderToStaticMarkup(createElement(TasksWall, { initial: BOARD }));
     expect(desk).not.toContain('data-wall-fit');
     expect(desk).toMatch(/class="tasks-board-items" tabindex="0"/);

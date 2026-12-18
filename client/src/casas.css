@@ -162,3 +162,77 @@
 [data-season="patrias"] .wall-word::before { background: var(--house-yellow); }
 [data-season="patrias"] .wall-ctl-big { background: var(--house-blue); }
 [data-season="patrias"] .wall-ctl-big svg { fill: var(--on-house-blue); }
+
+/* The doors' bar in the flat look (mockup var/mockup-familia-eldia-2026-12-18.html): pills for Home and the pages, the
+   page showing filled near-black (a filled shape, not colour alone), the door's name large and plain, no rule under it. */
+:root[data-theme="base"] .wall-view-bar { gap: 32px; height: 92px; }
+:root[data-theme="base"] .wall-view-bar::after { display: none; }
+:root[data-theme="base"] .wall-home-btn,
+:root[data-theme="base"] .wall-page-btn {
+  min-height: 64px; height: 64px; padding: 0 28px; border: 0; border-radius: 999px;
+  background-color: var(--surface); box-shadow: none; color: var(--ink);
+}
+:root[data-theme="base"] .wall-home-btn { gap: 10px; min-width: 0; font-size: 26px; letter-spacing: 0; }
+:root[data-theme="base"] .wall-home-btn .wall-door-icon { width: 30px; height: 30px; stroke: currentColor; }
+:root[data-theme="base"] .wall-view-name .wall-door-icon { display: none; }
+:root[data-theme="base"] .wall-view-name h1 { color: var(--ink); font-family: inherit; font-size: 52px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
+:root[data-theme="base"] .wall-view-name p { color: var(--ink-2); font-size: 22px; letter-spacing: 0; }
+:root[data-theme="base"] .wall-view-pages { gap: 4px; padding: 4px; border-radius: 999px; background-color: var(--surface); }
+:root[data-theme="base"] .wall-page-btn { height: 64px; min-height: 64px; min-width: 0; background: transparent; }
+:root[data-theme="base"] .wall-page-btn span { font-size: 24px; letter-spacing: 0; color: var(--ink-2); }
+:root[data-theme="base"] .wall-page-btn small { display: none; }
+:root[data-theme="base"] .wall-page-btn.is-on { border: 0; background-color: var(--house-green); }
+:root[data-theme="base"] .wall-page-btn.is-on span { color: var(--on-charcoal); text-decoration: none; }
+
+/* THE DAY's month in the flat look (mockup var/mockup-familia-eldia-2026-12-18.html): round arrows and the month's
+   name plain; cream days with 22 px corners and no hatch; days gone by on white with a hairline; today near-black with
+   a yellow "hoy"; the whole family's events in the neutral grey of --frame, all-day ones as soft pills. */
+:root[data-theme="base"] .wall-month,
+:root[data-theme="base"] .wall-month-body { --cal-family: var(--frame); --on-cal-family: var(--frame); }
+:root[data-theme="base"] .wall-month-nav { gap: 16px; }
+:root[data-theme="base"] .wall-month-step,
+:root[data-theme="base"] .wall-month-title { border: 0; box-shadow: none; background-color: var(--surface); color: var(--ink); }
+:root[data-theme="base"] .wall-month-step { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 0; border-radius: 50%; }
+:root[data-theme="base"] .wall-month-step > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root[data-theme="base"] .wall-month-step .wall-month-ico { width: 30px; height: 30px; stroke: currentColor; stroke-width: 3.5; }
+:root[data-theme="base"] .wall-month-title { min-width: 330px; height: 64px; min-height: 64px; border-radius: 999px; background-color: transparent; }
+:root[data-theme="base"] .wall-month-title b { color: var(--ink); font-family: inherit; font-size: 40px; font-weight: 700; letter-spacing: 0; }
+:root[data-theme="base"] .wall-month-title small { display: none; }
+:root[data-theme="base"] .wall-month-dow span { padding-left: 16px; text-align: left; color: var(--ink-2); letter-spacing: 0; }
+:root[data-theme="base"] .wall-month-dow span.is-now { color: var(--accent-ink); text-decoration: none; }
+:root[data-theme="base"] .wall-month-week { column-gap: 10px; }
+:root[data-theme="base"] .wall-month-weeks { row-gap: 10px; }
+:root[data-theme="base"] .wall-month-cell { border-radius: 22px; background-color: var(--surface); box-shadow: none; }
+:root[data-theme="base"] .wall-month-cell.is-past { background-color: var(--bg); background-image: none; box-shadow: inset 0 0 0 2px var(--line-soft); }
+:root[data-theme="base"] .wall-month-cell.is-other { background-color: var(--surface); box-shadow: none; }
+:root[data-theme="base"] .wall-month-cell.is-other.is-past { background-color: var(--bg); box-shadow: inset 0 0 0 2px var(--line-soft); }
+:root[data-theme="base"] .wall-month-cell.is-today { background-color: var(--house-green); box-shadow: none; }
+:root[data-theme="base"] .wall-month-num { padding: 6px 14px 0; }
+:root[data-theme="base"] .wall-month-num > b { font-family: inherit; font-size: 28px; font-weight: 700; }
+:root[data-theme="base"] .wall-month-num.is-other > b, :root[data-theme="base"] .wall-month-num.is-other > i { color: var(--ink-2); }
+:root[data-theme="base"] .wall-month-num > i { color: var(--ink-2); font-size: 20px; font-weight: 500; letter-spacing: 0; }
+:root[data-theme="base"] .wall-month-num.is-today > b { width: auto; height: auto; border-radius: 0; background: transparent; color: var(--on-charcoal); font-size: 28px; }
+:root[data-theme="base"] .wall-month-num.is-today .wall-month-today-word {
+  margin-left: auto; padding: 3px 12px; border-radius: 999px; background-color: var(--gold); color: var(--ink);
+  font-size: 18px; font-weight: 700; letter-spacing: 0;
+}
+:root[data-theme="base"] .wall-month-list { padding: 2px 14px 8px; gap: 6px; }
+:root[data-theme="base"] .wall-month-chip { font-size: 20px; line-height: 1.22; }
+:root[data-theme="base"] .wall-month-chip::before { width: 4px; }
+:root[data-theme="base"] .wall-month-chip time { color: inherit; font-size: 20px; }
+:root[data-theme="base"] .wall-month-list.is-today .wall-month-chip { color: var(--on-charcoal); font-size: 20px; }
+:root[data-theme="base"] .wall-month-list.is-today .wall-month-chip time { font-size: 20px; }
+:root[data-theme="base"] .wall-month-list.is-other .wall-month-chip { color: var(--ink); }
+:root[data-theme="base"] .wall-month-list.is-other .wall-month-chip time { color: inherit; }
+:root[data-theme="base"] .wall-month-list.is-other .wall-month-more { color: var(--accent-ink); }
+:root[data-theme="base"] .wall-month-bar { margin: 2px 12px 3px; padding: 3px 12px; border-radius: 999px; font-size: 20px; color: var(--ink); }
+:root[data-theme="base"] .wall-month-bar.is-family { background-color: var(--surface-2); }
+:root[data-theme="base"] .wall-month-bar.is-past { background-color: var(--line-soft); box-shadow: none; color: var(--ink-2); }
+:root[data-theme="base"] .wall-month-bar.runs-in { margin-left: 0; }
+:root[data-theme="base"] .wall-month-bar.runs-on { margin-right: 0; }
+:root[data-theme="base"] .wall-month-quiet { border-radius: 22px; box-shadow: none; }
+:root[data-theme="base"] .wall-month-foot { height: 52px; color: var(--ink-2); }
+:root[data-theme="base"] .wall-month-key-family { width: 6px; }
+:root[data-theme="base"] .wall-month-key-bar { width: 56px; height: 26px; border-radius: 999px; background-color: var(--surface-2); }
+:root[data-theme="base"] .wall-month-sync { color: var(--ink-2); }
+:root[data-theme="base"] .wall-month-num.is-today { align-self: stretch; padding-right: 14px; }

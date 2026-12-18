@@ -210,7 +210,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
       </div>
 
       <aside className="wall-card wall-mem-side" aria-label="Sobre esta foto">
-        <p className="wall-label">El Pensadero</p>
+        <p className="wall-label">{set.album ? 'FOTÓN' : 'El Pensadero'}</p>
         <p className="wall-mem-yr">{current.year}</p>
         <p className="wall-mem-ago">{current.ago}</p>
         {who ? <p className="wall-mem-who" data-mem-who="" style={{ WebkitLineClamp: nameLines }}>{who}</p> : null}
@@ -222,7 +222,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
         ) : null}
         <div className="wall-mem-rule" />
         <p className="wall-mem-set">
-          <b>Este día en {current.year}</b>
+          <b>{set.album ? `Del álbum, ${current.year}` : `Este día en ${current.year}`}</b>
           <span>{year.items.length < 100 ? 'foto ' : ''}{place} de {year.items.length}</span>
         </p>
         {more > 0 && onMore ? (
@@ -231,7 +231,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
           </button>
         ) : more > 0 ? (
           <p className="wall-mem-more" data-mem-more={more}>
-            {more === 1 ? 'Hay 1 foto más de este día' : `Hay ${more} fotos más de este día`} en la página de El Pensadero.
+            {set.album ? (more === 1 ? 'Hay 1 foto más de ese año' : `Hay ${more} fotos más de ese año`) : more === 1 ? 'Hay 1 foto más de este día' : `Hay ${more} fotos más de este día`} en la página de El Pensadero.
           </p>
         ) : null}
         <div className="wall-mem-thumbs">

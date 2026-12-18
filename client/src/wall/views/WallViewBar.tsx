@@ -48,7 +48,7 @@ export function WallViewBar({
     <header className={extra ? 'wall-view-bar has-extra' : 'wall-view-bar'}>
       <button type="button" className="wall-home-btn" data-wall-home="" aria-label="Inicio: volver a la pared" onClick={onHome}>
         <WallDoorIcon door="home" />
-        <span>INICIO</span>
+        <span>Inicio</span>
       </button>
       <div className="wall-view-name">
         <WallDoorIcon door={door} />

@@ -211,7 +211,7 @@ function Week({ week, model, shown, longName, onOpen, showQuiet, weather, now }:
             <span className={`wall-month-num ${state}`.trim()} aria-hidden="true">
               <b>{cell.date}</b>
               {cell.monthLabel ? <i>{cell.monthLabel}</i> : null}
-              {cell.today ? <i className="wall-month-today-word">HOY</i> : null}
+              {cell.today ? <i className="wall-month-today-word">hoy</i> : null}
               {cell.kept === 'before' ? <em>no se guarda</em> : cell.kept === 'after' ? <em>todavía no</em> : cell.kept === 'unread' ? <em>no sabemos</em> : null}
               {/* A day gone by is never in the forecast; a day the wall does not keep shows none. */}
               {cell.past || cell.kept === 'before' || cell.kept === 'after' ? null : (

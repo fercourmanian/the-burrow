@@ -97,10 +97,10 @@ export function PensieveWallPane({ block, index, now = new Date(), onOpen, loade
           </button>
         ) : <div className="pv-one">{photos}</div>}
         <div className="pv-capside" aria-live="off">
-          <p className="pv-eyebrow">El Pensadero · un día como hoy</p>
+          <p className="pv-eyebrow">{block.album ? 'FOTÓN · del álbum de la familia' : 'El Pensadero · un día como hoy'}</p>
           <div className="pv-yr">{current.year}</div>
           <div className="pv-k">{current.ago}</div>
-          <div className="pv-t">{who || 'The Family'}</div>
+          {who ? <div className="pv-t">{who}</div> : block.album ? null : <div className="pv-t">La familia</div>}
           {current.place ? <div className="pv-s">{current.place}</div> : null}
           {stale ? <div className="pv-wall-asof">{stale}</div> : null}
         </div>

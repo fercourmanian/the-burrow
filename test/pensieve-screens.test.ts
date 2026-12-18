@@ -263,7 +263,7 @@ describe('C30 the wall: one memory at a time, turning every 30 s (mockup A)', ()
 
   test('the next turn shows the next memory, and the turn wraps around', () => {
     expect(wall(1)).toContain('<div class="pv-yr">2025</div>');
-    expect(wall(1)).toContain('<div class="pv-t">The Family</div>');
+    expect(wall(1)).toContain('<div class="pv-t">La familia</div>');
     expect(wall(4)).toContain('<div class="pv-yr">2025</div>');
     expect(wall(2)).toContain('<li class="on" aria-current="true">2012</li>');
   });

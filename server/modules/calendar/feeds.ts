@@ -286,7 +286,10 @@ export function boundPerson(
 }
 
 function labelFor(db: DB, config: FeedConfig): string {
-  return config.id === 'family' ? 'Familia' : `${workLabel(db)} · trabajo`;
+  if (config.id === 'family') return 'Familia';
+  // With no one bound to it, the work calendar is just "Trabajo", never "Trabajo · trabajo".
+  const named = config.labelOverride || boundPerson(db, config)?.name;
+  return named ? `${named} · trabajo` : 'Trabajo';
 }
 
 function personOf(db: DB, row: FeedRow): { id: string; name: string } | null {

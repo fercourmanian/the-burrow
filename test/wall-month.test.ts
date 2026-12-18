@@ -731,7 +731,7 @@ describe('marks: today, the past, several days and the two calendars, never by c
   test('marks: today carries the word TODAY and a filled circle, its weekday is underlined, and its label says today', () => {
     expect(cells(m).find((c) => c.today)!.day).toBe('2026-11-21');
     expect(m.todayColumn).toBe(6);
-    expect(html).toContain('<i class="wall-month-today-word">HOY</i>');
+    expect(html).toContain('<i class="wall-month-today-word">hoy</i>');
     expect(html).toContain('aria-label="Sábado 21 de noviembre, hoy: 3 cosas"');
     expect(html).toContain('<span class="is-now">SÁB</span>');
     expect(CSS()).toMatch(/\.wall-month-num\.is-today > b \{[^}]*border-radius: 50%/);
