@@ -26,6 +26,7 @@ import {
   type NavGroup,
 } from './nav.ts';
 import { LAST_HOUSE_NAME, SignIn } from './screens/SignIn.tsx';
+import { ParentHome } from './screens/ParentHome.tsx';
 import { Home } from './screens/Home.tsx';
 import { Owlery } from './screens/Owlery.tsx';
 import { Review } from './screens/Review.tsx';
@@ -484,7 +485,7 @@ export function App() {
 
   const screen = routed ?? (
     <HomeDoor path={path} land={() => { window.history.replaceState({}, '', '/'); setPath('/'); }}>
-      <Home key={`${me.id}:${me.anki ?? 'off'}`} me={me} go={go} />
+      {me.role === 'admin' ? <ParentHome key={me.id} me={me} go={go} /> : <Home key={`${me.id}:${me.anki ?? 'off'}`} me={me} go={go} />}
     </HomeDoor>
   );
   const screenKey = `${me.id}|${impersonating?.real.id ?? '-'}|${impersonating?.as.id ?? '-'}|${me.role}|${screenGen}`;
@@ -533,13 +534,15 @@ export function App() {
         <PageMark visit={currentVisit()} />
       </div>
 
-      <PerchBell
-        data={perch}
-        open={perchOpen}
-        onToggle={togglePerch}
-        onLetters={() => { setPerchOpen(false); go('/owlery'); }}
-        className="perch-touch touch-only"
-      />
+      {me.role === 'admin' ? null : (
+        <PerchBell
+          data={perch}
+          open={perchOpen}
+          onToggle={togglePerch}
+          onLetters={() => { setPerchOpen(false); go('/owlery'); }}
+          className="perch-touch touch-only"
+        />
+      )}
 
       <MobileNavigation
         nav={visibleNav}

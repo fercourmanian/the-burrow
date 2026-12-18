@@ -1,0 +1,38 @@
+/* The parents' Today on the phone (ParentHome.tsx): flat, the house's yellow band, cream cards, pills. */
+.ph { display: block; max-width: 560px; margin: 0 auto; padding: 0 18px 120px; font-family: var(--body); color: var(--ink); }
+.ph-band { margin: 0 -18px 14px; padding: 18px 18px 20px; border-radius: 0 0 32px 32px; background-color: var(--house-yellow); color: var(--on-house); }
+.ph-kick { margin: 0; font-size: 15px; font-weight: 600; }
+.ph h1 { margin: 2px 0 10px; font-family: var(--body); font-size: 32px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.ph-wx { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px 6px 8px; border-radius: var(--radius-pill); background-color: var(--bg); color: var(--ink); font-size: 16px; }
+.ph-wx b { font-size: 20px; }
+.ph-card { margin: 0 0 10px; padding: 14px 16px; border-radius: 24px; background-color: var(--surface); }
+.ph-lbl { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.ph-dish { margin: 2px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.15; }
+.ph-dinner { background-color: var(--house-yellow-soft); }
+.ph-hint { margin: 0 0 10px; font-size: 15px; color: var(--ink-2); }
+.ph-add { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 5px 0 16px; border-radius: var(--radius-pill); background-color: var(--bg); }
+.ph-add input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 17px; color: var(--ink); outline: none; }
+.ph-plus { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background-color: var(--house-green); color: var(--on-charcoal); font-size: 26px; line-height: 1; cursor: pointer; }
+.ph-plus { display: grid; place-items: center; }
+.ph-plus svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.ph-plus:disabled { opacity: .4; cursor: default; }
+.ph-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill); background-color: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.ph-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.ph-dark { background-color: var(--house-green); color: var(--on-charcoal); }
+.ph-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+.ph-quick a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; border-radius: 20px; background-color: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.ph-said { margin: 12px 0 0; padding: 10px 16px; border-radius: 16px; background-color: var(--house-green); color: var(--on-charcoal); font-size: 15px; }
+.ph-h2 { display: flex; align-items: center; gap: 8px; margin: 20px 0 8px; font-family: var(--body); font-size: 20px; font-weight: 800; }
+.ph-h2 em { padding: 1px 9px; border-radius: var(--radius-pill); background-color: var(--house-red); color: var(--on-house); font-size: 14px; font-style: normal; }
+.ph-ask b, .ph-calm b { display: block; font-size: 17px; }
+.ph-ask span, .ph-calm span { display: block; font-size: 15px; color: var(--ink-2); }
+.ph-row2 { display: flex; gap: 8px; margin-top: 10px; }
+.ph-row2 .ph-pill { flex: 1; }
+.ph-ev { display: flex; gap: 12px; margin: 0; padding: 6px 0; font-size: 17px; }
+.ph-ev b { flex: none; min-width: 56px; }
+.ph-link { display: block; color: var(--ink); text-decoration: none; }
+/* The parents' phone has no perch: the band runs up under the status bar. */
+@media (max-width: 1099px) {
+  .perch-clearance:has(> .ph) { padding-top: 0; }
+  .ph-band { padding-top: calc(18px + env(safe-area-inset-top)); }
+}

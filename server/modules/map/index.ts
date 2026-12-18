@@ -1677,7 +1677,9 @@ export const map: BurrowModule = {
         mine(ctx);
         const house = await homeAssistant();
         const dinner = dinnerControl(ctx, house);
-        return { ...state(ctx.db, house, new Date(), isAdmin(ctx.actor)), ...(dinner ? { dinner } : {}) };
+        // The parents' Today (2026-12-18) reads the same weather the wall shows; absent while there is none.
+        const sky = weather.panelWeather(ctx.db, house, new Date());
+        return { ...state(ctx.db, house, new Date(), isAdmin(ctx.actor)), ...(dinner ? { dinner } : {}), ...(sky ? { weather: sky } : {}) };
       },
     },
     {

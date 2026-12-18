@@ -760,7 +760,7 @@ export type MapLiveState = {
   spells: MapSpell[];
   spellZones: MapSpellZone[];
 };
-export type MapState = MapLiveState & { dinner?: { ready: boolean } };
+export type MapState = MapLiveState & { dinner?: { ready: boolean }; weather?: MapWeather };
 export type MapControls = {
   version: 1;
   server_time: string;
