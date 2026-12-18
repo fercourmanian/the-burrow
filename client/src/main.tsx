@@ -5,6 +5,7 @@ import { documentRetired, onRetired, takeDown, watchDocument } from './kept.ts';
 import { personActed } from './kept.ts';
 import '@fontsource-variable/figtree/wght.css';
 import '@fontsource-variable/figtree/wght-italic.css';
+import '@fontsource/permanent-marker/latin-400.css';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';

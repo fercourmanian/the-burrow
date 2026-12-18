@@ -89,7 +89,7 @@ export function PensieveWallPane({ block, index, now = new Date(), onOpen, loade
             className="pv-one pv-open"
             data-pensieve-open=""
             disabled={!ready}
-            aria-label={block.album ? `Del álbum, ${current.year}, ${current.ago}. Abrir las fotos.` : `Un día como hoy, ${current.year}, ${current.ago}. Abrir las fotos del día.`}
+            aria-label={block.album ? `FOTÓN, ${current.year}, ${current.ago}. Abrir las fotos.` : `Un día como hoy, ${current.year}, ${current.ago}. Abrir las fotos del día.`}
             onClick={() => onOpen(current.src)}
           >
             {photos}

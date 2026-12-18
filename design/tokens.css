@@ -177,6 +177,11 @@
   --person-lemon:    #ffce00; --on-person-lemon:    #2d2c2b;
   --person-charcoal-soft: #e5e3e0; --person-oak-soft: #ffe3cc; --person-sage-soft: #d6e5fd; --person-lemon-soft: #fff3c2;
   --frame:        #d9d2ca;   /* a soft warm grey: the whole family's mark, and a disc's hairline */
+  /* the photo card is a Polaroid: white all year, a hairline and a little lift, marker ink (casas.css) */
+  --polaroid:       #ffffff;
+  --polaroid-ink:   #1f1d1b;
+  --polaroid-edge:  rgba(40,30,20,.10);
+  --polaroid-shade: rgba(40,30,20,.35);
 
   /* the wall's fixed light and shade: flat */
   --wall-foil:    #0061ef;

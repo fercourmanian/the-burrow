@@ -11,7 +11,7 @@
  * Without Immich, a shared Apple Photos album (`icloud.ts`) stands in: the
  * same poll reads the album and keeps every earlier year's photos on today's
  * date; a day the album has none of keeps a handful of its photos instead,
- * marked `album`, so the wall shows "Del álbum" rather than nothing.
+ * marked `album`, so the wall shows "FOTÓN" rather than nothing.
  *
  * Reads never reach Immich from here. The home row, the wall and `/today`
  * render the stored set, so a slow or absent Immich cannot slow them down.

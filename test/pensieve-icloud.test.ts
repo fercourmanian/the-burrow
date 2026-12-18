@@ -191,7 +191,7 @@ describe('the wall, end to end', () => {
     return { fake, app, get };
   }
 
-  test('the album\'s photos reach the wall as "Del álbum", their pictures through the house server, and nothing of the owner leaves it', async () => {
+  test('the album\'s photos reach the wall as "FOTÓN", their pictures through the house server, and nothing of the owner leaves it', async () => {
     const today = localToday();
     const photos: Photo[] = [
       { id: uuid(1), at: '2019-03-03T15:00:00Z' }, { id: uuid(2), at: '2020-04-04T15:00:00Z' }, { id: uuid(3), at: '2021-05-05T15:00:00Z', kind: 'video' },

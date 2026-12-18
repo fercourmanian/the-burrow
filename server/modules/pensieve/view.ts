@@ -43,7 +43,7 @@ type StoredView = {
   years: { year: number; ago: string; count: number; videos: number; items: StoredItem[]; live?: StoredItem[] }[];
   total: number;
   library: LibraryYear[];
-  /** No photo of the album was taken on this date: these are a few of its photos instead ("Del álbum"). */
+  /** No photo of the album was taken on this date: these are a few of its photos instead ("FOTÓN"). */
   album?: true;
 };
 

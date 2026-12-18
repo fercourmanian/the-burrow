@@ -818,12 +818,12 @@ describe('the whole day of a year (ISC-31)', () => {
   });
 });
 
-describe('the shared album\'s stand-in photos ("Del álbum")', () => {
-  test('a day read marked album, and slides opened from an album card, are titled "DEL ÁLBUM", not "UN DÍA COMO HOY"', () => {
+describe('the shared album\'s stand-in photos ("FOTÓN")', () => {
+  test('a day read marked album, and slides opened from an album card, are titled "FOTÓN", not "UN DÍA COMO HOY"', () => {
     const album = daySet({ ...DAY, album: true });
     expect(album.album).toBe(true);
     const html = view(album, null);
-    expect(html).toContain('DEL ÁLBUM');
+    expect(html).toContain('FOTÓN');
     expect(html).toContain('fotos del álbum de la familia');
     expect(html).not.toContain('UN DÍA COMO HOY');
     expect(view(daySet(DAY), null)).toContain('UN DÍA COMO HOY');

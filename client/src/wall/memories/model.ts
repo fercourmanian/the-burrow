@@ -26,7 +26,7 @@ export type MemoryPhoto = {
 /** One year of the day. `photos` is every photo of that year's day, which may be more than `items` holds. */
 export type MemoryYear = { year: number; ago: string; photos: number; items: MemoryPhoto[] };
 /** What the viewer holds: the day's stored photos, or, until that read lands or when it is refused, the wall's own slides. */
-/** `album`: the shared album has no photo of this date, so these are a few of its photos ("Del álbum"). */
+/** `album`: the shared album has no photo of this date, so these are a few of its photos ("FOTÓN"). */
 export type MemorySet = { source: 'day' | 'slides'; date: string | null; years: MemoryYear[]; album?: boolean };
 
 const WALL_PHOTO = /^\/api\/panel\/m\/pensieve\/asset\/([0-9a-f-]{36})\/(?:preview|thumb)$/i;

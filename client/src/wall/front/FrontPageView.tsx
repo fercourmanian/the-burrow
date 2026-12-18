@@ -241,7 +241,7 @@ export function FrontPageView({ panel, now, lost, lead, timers, leaving = false,
   const house = panel?.branding?.houseName?.trim() || 'la casa';
   const headline = (
     <div className="wall-front-hl">
-      <span className="wall-front-headline">{lead ? (album ? 'Del álbum' : leadHeadline(lead.shown.slide.year, now)) : 'Hoy no hay fotos'}</span>
+      <span className="wall-front-headline">{lead ? (album ? 'FOTÓN' : leadHeadline(lead.shown.slide.year, now)) : 'Hoy no hay fotos'}</span>
       {lead ? <span className="wall-front-byline">del álbum familiar</span> : null}
     </div>
   );

@@ -2151,7 +2151,7 @@ export type PensievePanelBlock = {
   status: PensieveStatus;
   asOf: string | null;
   slides: PensieveSlide[];
-  /** The shared album has no photo taken on this date: the slides are a few of its photos instead ("Del álbum"). */
+  /** The shared album has no photo taken on this date: the slides are a few of its photos instead ("FOTÓN"). */
   album?: true;
   /** Lane C's: the eight family members in family order. */
   people?: WallPerson[];
@@ -2162,7 +2162,7 @@ export type PensievePanelBlock = {
 export type PensieveWallPhoto = { id: string; people: string[]; place: string | null; src: string; thumb: string };
 /** One year of this day on the wall. `photos` counts every photo of the year's day, which may be more than `items` holds. */
 export type PensieveWallYear = { year: number; ago: string; photos: number; items: PensieveWallPhoto[] };
-export type PensieveWallDay = { status: PensieveStatus; asOf: string | null; date: string; years: PensieveWallYear[]; /** A few of the shared album's photos, not this date's ("Del álbum"). */ album?: true };
+export type PensieveWallDay = { status: PensieveStatus; asOf: string | null; date: string; years: PensieveWallYear[]; /** A few of the shared album's photos, not this date's ("FOTÓN"). */ album?: true };
 /** Every photo of one year's day, for the wall's "+N more". */
 export type PensieveWallYearDay = { status: PensieveStatus; date: string; year: number; ago: string; items: PensieveWallPhoto[] };
 

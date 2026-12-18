@@ -75,7 +75,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
       </button>
       <div className="wall-view-name">
         <div>
-          <h1>{set.album ? 'DEL ÁLBUM' : 'UN DÍA COMO HOY'}</h1>
+          <h1>{set.album ? 'FOTÓN' : 'UN DÍA COMO HOY'}</h1>
           <p>{set.album ? 'fotos del álbum de la familia' : date ? `${date} · de El Pensadero` : 'de El Pensadero'}</p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
 
   if (!current) {
     return (
-      <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'Del álbum: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
+      <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'FOTÓN: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
         {bar}
         <p className="wall-mem-empty" role="status">Todavía no hay fotos de este día.</p>
       </section>
@@ -128,7 +128,7 @@ export function WallMemoriesView({ set, currentId, sizes, failed, onClose, onSho
   const fetching = moreState?.get(year.year);
 
   return (
-    <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'Del álbum: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
+    <section className="wall-memories" role="dialog" aria-modal="true" aria-label={set.album ? 'FOTÓN: fotos del álbum de la familia' : 'Un día como hoy: las fotos del día'} data-wall-memories={set.source}>
       {bar}
 
       <nav className="wall-mem-years" aria-label="Años con fotos de este día">

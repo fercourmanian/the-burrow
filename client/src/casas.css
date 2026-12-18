@@ -120,6 +120,22 @@
 
 /* the note keeps its cream paper slip, gold pin and slant; the photo keeps its slant too, with rounder corners */
 :root[data-theme="base"] .wall-pic { border-radius: 22px; }
+/* The home photo is a Polaroid (mockup var/mockup-polaroid-2026-12-18.html, option A): a white frame with straight
+   edges, the photo square-cornered, and its caption written underneath in marker. It keeps its slant. */
+:root[data-theme="base"] .wall .wall-photo {
+  background: var(--polaroid); border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--polaroid-edge), 0 6px 14px -8px var(--polaroid-shade);
+}
+:root[data-theme="base"] .wall .wall-photo .wall-pic { border-radius: 0; }
+:root[data-theme="base"] .wall .wall-photo .wall-cap { color: var(--polaroid-ink); transform: rotate(-1.2deg); }
+:root[data-theme="base"] .wall .wall-photo .wall-cap b,
+:root[data-theme="base"] .wall .wall-photo .wall-cap span {
+  font-family: 'Permanent Marker', 'Figtree Variable', sans-serif;
+  font-weight: 400; color: var(--polaroid-ink); letter-spacing: .2px;
+}
+:root[data-theme="base"] .wall .wall-photo .wall-cap b { font-size: 34px; }
+:root[data-theme="base"] .wall .wall-photo .wall-cap span { font-size: 21px; opacity: .8; }
+:root[data-theme="base"] .wall[data-places~="note"] .wall-photo .wall-photo-word { bottom: 100px; }
 :root[data-theme="base"] .wall-photo-word { border: 0; background: var(--surface-3); }
 
 /* the verse: upright and heavy, as the mock */
