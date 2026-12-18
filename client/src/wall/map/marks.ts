@@ -10,6 +10,7 @@
  * where ox, oy centre the house in the box when its aspect is not the house's. Every length that
  * leaves this file is a stage pixel inside the floor box.
  */
+import { roomWord } from './words-es.ts';
 import type { MapDevice, MapPanelBlock, MapRoom } from '../../api.ts';
 import { MAP_HOUSE_BOX } from '../../screens/map-house.ts';
 import { MAP_PLAN } from '../../../../server/modules/map/plan.ts';
@@ -874,7 +875,8 @@ export function roomLabels(rooms: readonly MapRoom[], g: FloorGeometry, avoid: r
     const fitting: { label: RoomLabel; score: number }[] = [];
     let last: { label: RoomLabel; score: number } | null = null;
     for (const [size, count, hand, rotate] of configs) {
-      const text = hand ? room.label : room.label.toUpperCase();
+      const said = roomWord(room.label);
+      const text = hand ? said : said.toUpperCase();
       const words = text.split(' ');
       const lines = count === 2 && words.length > 1 ? [words[0]!, words.slice(1).join(' ')] : [text];
       const lineH = LABEL_PX[size] * 1.05;

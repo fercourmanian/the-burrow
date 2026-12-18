@@ -651,8 +651,8 @@ describe('footprints (ISC-7): only where someone is, never a name', () => {
     const markup = renderToStaticMarkup(WallMapFloor(props(house(), 1)));
     // the name on its ribbon (ISC-15), the degrees straight after the ribbon's right end, whether
     // that end is a tail or cut square (a tail is never drawn over a mark or another room's name)
-    expect(markup).toMatch(/(PANTRY|Pantry)<\/span><\/b>(?:<svg class="wmf-scroll-end is-right"[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg>)?<\/span><em>65°/);
-    expect(markup).toMatch(/G(?:UEST|uest)[\s\S]*?65°/);
+    expect(markup).toMatch(/(DESPENSA|Despensa)<\/span><\/b>(?:<svg class="wmf-scroll-end is-right"[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg>)?<\/span><em>65°/);
+    expect(markup).toMatch(/B(?:AÑO DE|año de)[\s\S]*?65°/);
     expect(renderToStaticMarkup(WallMapFloor(props(house(), 2)))).toContain('72°');
   });
 });
@@ -923,7 +923,8 @@ describe('ISC-15 look: a flat, hand-inked map on parchment, room names on ink ri
     const inside = name.x > room.x && name.x < room.x + room.w && name.y > room.y && name.y < room.y + room.h;
     expect(inside, 'the guest bath name inside the room').toBe(false);
     const apart = Math.hypot(Math.max(room.x - box.x1, 0, box.x0 - room.x - room.w), Math.max(room.y - box.y1, 0, box.y0 - room.y - room.h));
-    expect(apart).toBeLessThanOrEqual(15);
+    // 20, not 15: the Spanish name (words-es.ts) is a longer box, set a few px further out
+    expect(apart).toBeLessThanOrEqual(20);
     // with both tails, clear of every mark and of every other name and its tails
     const tails = ribbonTails(name, layout.labels, layout.marks);
     expect(tails).toEqual({ left: true, right: true });

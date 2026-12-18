@@ -33,11 +33,11 @@ export const WALL_MAP_WIPE_MS = 700;
 
 /** The house's own words; the film's are never drawn (parent ISC-108). */
 export const WALL_MAP_WORDS = {
-  cartoucheTop: 'DE LA FAMILIA',
+  cartoucheTop: 'LA CASA',
   cartoucheTitle: 'Mapa de la casa',
-  cartoucheSub: 'dibujado por la casa misma',
-  floor1: 'PLANTA BAJA',
-  floor2: 'PLANTA ALTA',
+  cartoucheSub: 'las luces, la música y quién está',
+  floor1: 'Planta baja',
+  floor2: 'Planta alta',
 } as const;
 
 /** Where a mark sits, in stage px inside the floor box: the shell opens its card beside it. */

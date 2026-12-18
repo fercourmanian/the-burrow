@@ -367,3 +367,44 @@
 :root[data-theme="base"] .wall-week-nowtag b { color: var(--ink); }
 /* A person's event keeps their colour: their soft tint with a bar in their colour. */
 :root[data-theme="base"] .wall-week-blk[data-person-color] { background-color: var(--pc-soft); box-shadow: inset 6px 0 0 var(--pc), 0 0 0 1.5px var(--pc); }
+
+/* ── The Map, flat (mockup var/mockup-mapa-2026-12-18.html, option A, approved 2026-12-18) ──
+   No parchment, no crease, no ink wobble: the side panel on the white ground, each floor on a cream card with
+   32 px corners, the plan in near-black lines on white rooms, the house's sans for every word. */
+:root[data-theme="base"] .wall-map { --map-serif: var(--body); }
+:root[data-theme="base"] .wall-map-panel,
+:root[data-theme="base"] .wall-map-tab { background-image: none; background-color: var(--bg); box-shadow: none; border-radius: 0; }
+:root[data-theme="base"] .wall-map-floor-panel { background-color: var(--surface); border-radius: 32px; box-shadow: inset 0 0 0 0 transparent; }
+:root[data-theme="base"] .wall-map-floor-1 { left: 576px; width: 648px; }
+:root[data-theme="base"] .wall-map-floor-2 { left: 1240px; width: 648px; }
+:root[data-theme="base"] .wall-map-crease { display: none; }
+:root[data-theme="base"] .wall-map-frame { display: none; }
+:root[data-theme="base"] .wall-map-cart { border-radius: 32px; background-color: var(--surface); }
+:root[data-theme="base"] .wall-map-l2 { font-family: var(--body); font-style: normal; font-weight: 800; letter-spacing: -.01em; }
+:root[data-theme="base"] .wall-map-l1,
+:root[data-theme="base"] .wall-map-l3 { font-family: var(--body); font-style: normal; letter-spacing: .02em; }
+:root[data-theme="base"] .wall-map-fhead,
+:root[data-theme="base"] .wall-map-side-head { font-family: var(--body); letter-spacing: 0; text-transform: none; font-weight: 700; }
+:root[data-theme="base"] .wall-map-fhead em,
+:root[data-theme="base"] .wall-map-side-head em { font-style: normal; font-weight: 500; color: var(--ink-2); }
+:root[data-theme="base"] .wall-map-sec h3 { font-family: var(--body); color: var(--ink); letter-spacing: 0; }
+:root[data-theme="base"] .wall-map-sec h3 em { font-style: normal; color: var(--ink-2); }
+/* Scenes: big pills, the first near-black, the rest cream */
+:root[data-theme="base"] .wall-map-spell { border: 0; border-radius: 999px; background-color: var(--surface); box-shadow: none; }
+:root[data-theme="base"] .wall-map-spell:first-of-type { background-color: var(--house-green); color: var(--on-charcoal); }
+:root[data-theme="base"] .wall-map-spell:first-of-type i { color: var(--on-charcoal); }
+:root[data-theme="base"] .wall-map-spell i { font-style: normal; font-weight: 600; }
+:root[data-theme="base"] .wall-map-spell.is-casting { border: 0; background-color: var(--house-yellow); color: var(--on-house); }
+:root[data-theme="base"] .wall-map-replay,
+:root[data-theme="base"] .wall-map-fold { border: 0; border-radius: 999px; background-color: var(--surface); box-shadow: none; }
+/* the plan: no wobble, near-black walls */
+:root[data-theme="base"] .wmf-plan,
+:root[data-theme="base"] .wmf-plan img,
+:root[data-theme="base"] .wmf-plan svg { filter: none; }
+:root[data-theme="base"] .wmf-label { font-family: var(--body); font-style: normal; }
+:root[data-theme="base"] .wall-map-fhead em { margin-left: 8px; }
+/* room names: a small white pill instead of an ink ribbon */
+:root[data-theme="base"] .wmf-scroll { padding: 2px 12px; border: 0; border-radius: 999px; background-color: var(--bg); }
+:root[data-theme="base"] .wmf-scroll-end { display: none; }
+:root[data-theme="base"] .wmf-scroll b { font-style: normal; }
+:root[data-theme="base"] .wmf-label b { font-weight: 700; letter-spacing: .04em; }
