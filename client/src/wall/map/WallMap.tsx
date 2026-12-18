@@ -181,16 +181,15 @@ function Written({ text, start, step }: { text: string; start: number; step: num
 const STAR = 'M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6l-6.2 4.1 2-7.2L2 8.9l7.4-.3z';
 const PRINT = 'M4.5 0.8c1.8 0 3 1.7 3 3.9 0 1.7-.9 2.8-1.6 3.4-.5.5-.9 1-.9 1.9h-1c0-.9-.4-1.4-.9-1.9C2.4 7.5 1.5 6.4 1.5 4.7c0-2.2 1.2-3.9 3-3.9zM3.4 11.2h2.2c.5 0 .9.4.9 1s-.6 2-2 2-2-1.4-2-2 .4-1 .9-1z';
 
-/** The key's candle in each of its three states, told by shape: a flame and rays, a snuffed wick, a dashed outline. */
+/** The key's bulb in each of its three states, told by shape: rays and a filled glass, an empty glass, a dashed outline. */
 function KeyCandle({ state }: { state: 'on' | 'off' | 'na' }) {
   return (
-    <svg className={`wall-map-key-candle is-${state}`} viewBox="-6 -24 58 82" width="38" height="46" aria-hidden="true">
-      {state === 'on' ? <><circle className="halo" cx="23" cy="2" r="24" /><path className="line" d="M23 -18v-5M8 -8l-5-4M38 -8l5-4" /></> : null}
-      <ellipse className="dish" cx="23" cy="50" rx="19" ry="5.5" />
-      <rect className="stick" x="14" y="16" width="18" height="34" rx="2.5" />
-      <path className="line" d="M23 16v-6" />
-      {state === 'on' ? <path className="flame" d="M23 -13C27 -6 32 -1 32 5a9 9 0 0 1-18 0C14 -1 19 -6 23 -13z" /> : null}
-      {state === 'off' ? <path className="line" d="M17 8l12 -6" /> : null}
+    <svg className={`wall-map-key-candle is-${state}`} viewBox="-10 -22 66 78" width="38" height="46" aria-hidden="true">
+      {state === 'on' ? <><circle className="halo" cx="23" cy="20" r="26" /><path className="line" d="M23 -12v-7M3 -1l-5-4M43 -1l5-4M-3 17h-6M49 17h6" /></> : null}
+      <path className={state === 'on' ? 'glass is-lit' : 'glass'} d="M23 3a17 17 0 0 1 10.5 30.4c-2.6 2.2-3.5 4.6-3.5 7.6H16c0-3-.9-5.4-3.5-7.6A17 17 0 0 1 23 3z" />
+      <path className="line" d="M18 30l2.5-9 2.5 6 2.5-6 2.5 9" />
+      <rect className="stick" x="15.5" y="41" width="15" height="11" rx="2.5" />
+      <path className="line" d="M16 46.5h14" />
     </svg>
   );
 }

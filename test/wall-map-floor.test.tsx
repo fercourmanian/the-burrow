@@ -224,10 +224,13 @@ describe('devices (ISC-3): every shown light, switch, speaker and camera is one 
     expect(litRooms).toEqual(['kitchen', 'living', 'study']); // guest bath and pantry are asleep
   });
 
-  test('state is told by shape: lit flame, snuffed wick, shut eye, moving notes', () => {
+  test('state is told by shape: a lit bulb has rays, an off one none, shut eye, moving notes', () => {
     const markup = renderToStaticMarkup(WallMapFloor(props(house({ busyState: { 'media_player.starter_living_tv': 'playing' } }), 1)));
-    expect(markup).toContain('wmf-flame');
-    expect(markup).toContain('wmf-snuff');
+    expect(markup).toMatch(/wmf-candle is-on"[\s\S]*?wmf-rays/);
+    const off = markup.match(/wmf-candle is-off"(?:(?!<\/svg>)[\s\S])*<\/svg>/)?.[0];
+    expect(off, 'an off bulb').toBeTruthy();
+    expect(off).toContain('wmf-glass');
+    expect(off).not.toContain('wmf-rays');
     expect(markup).toContain('wmf-shut'); // the kitchen camera is unavailable
     expect(markup).toContain('wmf-lid'); // the porch camera is not
     expect(markup).toContain('wmf-note');
@@ -1109,13 +1112,9 @@ describe('ISC-17 detail: the traced ink drawing reads first, the marks sit light
     expect(px(rule('.wmf-halo'), 'width')).toBeLessThanOrEqual(BEFORE.halo * .6);
     expect(px(rule('.wmf-eye'), 'width')).toBeLessThanOrEqual(BEFORE.eye * .6);
     expect(px(rule('.wmf-gramophone'), 'width')).toBeLessThanOrEqual(BEFORE.gramophone * .6);
-    // the flame sits on the smaller wick
+    // a lit bulb draws its rays above the glass, inside the same small glyph box
     const lit = renderToStaticMarkup(WallMapFloor(props(house(), 1)));
-    const flame = lit.match(/class="wmf-flame" style="left:([\d.]+)px;top:(-?[\d.]+)px"/);
-    expect(flame, 'a lit candle draws its flame').not.toBeNull();
-    expect(Number(flame![2])).toBeGreaterThan(-10); // was -14 over the 56 px candle
-    expect(Number(flame![1]) * 2 + px(rule('.wmf-flame'), 'width')).toBeCloseTo(px(rule('.wmf-gl'), 'width'), 3); // centred on the wick
-    expect(px(rule('.wmf-flame'), 'width')).toBeLessThanOrEqual(20 * .6);
+    expect(lit, 'a lit bulb draws its rays').toMatch(/wmf-candle is-on"[\s\S]*?class="wmf-rays"/);
     // the press target does not shrink: an invisible 64 px button round each glyph
     const mark = rule('.wmf-mark');
     expect(px(mark, 'width')).toBe(64);

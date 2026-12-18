@@ -1,7 +1,7 @@
 /**
  * The wall Map's hand-drawn marks, from the approved mockup (mockups/previews/wall-map-v1.html,
  * Alex's yes 2026-11-21). Every state is told by SHAPE, never by colour alone (Alex is
- * colourblind): a lit candle has a flame and rays, a sleeping one a snuffed wick; a shut eye
+ * colourblind): a lit bulb has rays and a filled glass, an off one an empty glass; a shut eye
  * has lashes and no iris; resting dogs lie down with a "z", awake ones sit up.
  * No colour lives here: every fill and stroke is a class the floor's CSS gives a token.
  */
@@ -12,40 +12,21 @@ export const PRINT_PATH = 'M4.5 0.8c1.8 0 3 1.7 3 3.9 0 1.7-.9 2.8-1.6 3.4-.5.5-
 
 export type CandleState = 'on' | 'off' | 'na';
 
-function Flame({ left, top }: { left: number; top: number }): ReactElement {
-  return (
-    <span className="wmf-flame" style={{ left, top }} aria-hidden="true">
-      <svg viewBox="0 0 20 30">
-        <path className="wmf-flame-outer" d="M10 1C14 8 19 13 19 19a9 9 0 0 1-18 0C1 13 6 8 10 1z" />
-        <path className="wmf-flame-inner" d="M10 13c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z" />
-      </svg>
-    </span>
-  );
-}
+/** The bulb's glass, threads and filament, in the 46 x 56 box every mark shares. */
+const GLASS = 'M23 3a17 17 0 0 1 10.5 30.4c-2.6 2.2-3.5 4.6-3.5 7.6H16c0-3-.9-5.4-3.5-7.6A17 17 0 0 1 23 3z';
 
-function Smoke({ left }: { left: number }): ReactElement {
-  return (
-    <span className="wmf-smoke" style={{ left }} aria-hidden="true">
-      <svg viewBox="0 0 22 36"><path d="M11 34c-6-6 6-10 0-16s6-10 0-16" /></svg>
-    </span>
-  );
-}
-
-/** One lamp: a candle. Lit = flame and rays; asleep = snuffed wick and a puff of smoke; out of reach = dashed. */
+/** One lamp: a light bulb. Lit = rays and a filled glass; off = an empty glass; out of reach = dashed. */
 export function CandleGlyph({ state }: { state: CandleState }): ReactElement {
   return (
     <span className={`wmf-gl wmf-candle is-${state}`} aria-hidden="true">
       <span className="wmf-halo" />
       <svg viewBox="0 0 46 56">
-        {state === 'on' ? <path className="wmf-rays" d="M23 -16v-6M8 -6l-5-4M38 -6l5-4M3 8h-6M43 8h6" /> : null}
-        <ellipse className="wmf-dish" cx="23" cy="50" rx="19" ry="5.5" />
-        <rect className="wmf-stick" x="14" y="16" width="18" height="34" rx="2.5" />
-        <path className="wmf-wick" d="M23 16v-6" />
-        {state === 'off' ? <path className="wmf-snuff" d="M17 8l12 -6" /> : null}
+        {state === 'on' ? <path className="wmf-rays" d="M23 -12v-7M3 -1l-5-4M43 -1l5-4M-3 17h-6M49 17h6" /> : null}
+        <path className="wmf-glass" d={GLASS} />
+        <path className="wmf-filament" d="M18 30l2.5-9 2.5 6 2.5-6 2.5 9" />
+        <rect className="wmf-base" x="15.5" y="41" width="15" height="11" rx="2.5" />
+        <path className="wmf-thread" d="M16 46.5h14" />
       </svg>
-      {/* centred on the wick of the 18 x 22 candle (wall-map-floor.css .wmf-gl, .wmf-flame 8 px, .wmf-smoke 10 px; ISC-18) */}
-      {state === 'on' ? <Flame left={5} top={-6} /> : null}
-      {state === 'off' ? <Smoke left={4} /> : null}
     </span>
   );
 }

@@ -142,26 +142,14 @@
 }
 .wmf-gl.is-on > .wmf-halo { opacity: 1; animation: wmf-halo 3.2s ease-in-out infinite; }
 @keyframes wmf-halo { 50% { opacity: .62; } }
-.wmf-stick { fill: var(--surface); stroke: var(--ink); stroke-width: 3.7; }
-.wmf-dish { fill: var(--gold); stroke: var(--ink); stroke-width: 3.4; }
-.wmf-wick, .wmf-rays { fill: none; stroke: var(--ink); stroke-width: 3.7; stroke-linecap: round; }
-.wmf-snuff { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
-.wmf-flame { position: absolute; width: 8px; height: 12px; transform-origin: 50% 100%; animation: wmf-flick 1.9s ease-in-out infinite; }
-.wmf-flame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.wmf-flame-outer { fill: var(--candle); stroke: var(--ink); stroke-width: 3; }
-.wmf-flame-inner { fill: var(--surface); }
-@keyframes wmf-flick {
-  0%, 100% { transform: scale(1) rotate(0); }
-  25% { transform: scale(.94, 1.06) rotate(-4deg); }
-  55% { transform: scale(1.05, .95) rotate(3deg); }
-  80% { transform: scale(.97, 1.04) rotate(-2deg); }
-}
-.wmf-smoke { position: absolute; top: -16px; width: 10px; height: 17px; opacity: 0; animation: wmf-puff 1.4s ease-out both; }
-.wmf-smoke svg { width: 100%; height: 100%; overflow: visible; }
-.wmf-smoke path { fill: none; stroke: var(--ink-2); stroke-width: 4.2; stroke-linecap: round; }
-@keyframes wmf-puff { 0% { opacity: 0; transform: translateY(2px); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-11px) scale(1.2); } }
+.wmf-glass { fill: var(--surface); stroke: var(--ink); stroke-width: 3.7; stroke-linejoin: round; }
+.wmf-candle.is-on .wmf-glass { fill: var(--candle); }
+.wmf-filament { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wmf-base { fill: var(--gold); stroke: var(--ink); stroke-width: 3.4; }
+.wmf-thread { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.wmf-rays { fill: none; stroke: var(--ink); stroke-width: 3.7; stroke-linecap: round; }
 .wmf-candle.is-na { opacity: .6; }
-.wmf-candle.is-na .wmf-stick, .wmf-candle.is-na .wmf-dish { fill: none; stroke-dasharray: 7 5.5; }
+.wmf-candle.is-na .wmf-glass, .wmf-candle.is-na .wmf-base { fill: none; stroke-dasharray: 7 5.5; }
 
 /* a switch that is not a lamp: lever up = on, lever down = off */
 .wmf-plate { fill: var(--surface); stroke: var(--ink); stroke-width: 3.7; }

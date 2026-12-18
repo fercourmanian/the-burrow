@@ -262,10 +262,10 @@
 .wall-map-key-candle { overflow: visible; }
 .wall-map-key-candle .line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
 .wall-map-key-candle .halo { fill: var(--candle-halo); }
-.wall-map-key-candle .flame { fill: var(--candle); stroke: var(--ink); stroke-width: 2; }
-.wall-map-key-candle .dish { fill: var(--gold); stroke: var(--ink); stroke-width: 2.4; }
-.wall-map-key-candle .stick { fill: var(--surface); stroke: var(--ink); stroke-width: 2.4; }
-.wall-map-key-candle.is-na .dish,
+.wall-map-key-candle .glass { fill: var(--surface); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.wall-map-key-candle .glass.is-lit { fill: var(--candle); }
+.wall-map-key-candle .stick { fill: var(--gold); stroke: var(--ink); stroke-width: 2.4; }
+.wall-map-key-candle.is-na .glass,
 .wall-map-key-candle.is-na .stick { fill: none; stroke-dasharray: 4 3; }
 .wall-map-key-prints { position: absolute; inset: 0; }
 .wall-map-key-prints svg { position: absolute; }
