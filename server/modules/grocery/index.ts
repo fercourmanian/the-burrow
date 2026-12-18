@@ -171,10 +171,10 @@ function widget(ctx: ViewCtx) {
 }
 
 const DEMO_GROCERY_ITEMS: GroceryPanelItem[] = [
-  { id: 'demo_gri_1', name: 'Organic whole milk', qty_note: '2 gallons' },
-  { id: 'demo_gri_2', name: 'Sourdough loaf', qty_note: '1 loaf' },
-  { id: 'demo_gri_3', name: 'Honeycrisp apples', qty_note: '6' },
-  { id: 'demo_gri_4', name: 'Crispy taco shells', qty_note: '2 boxes' },
+  { id: 'demo_gri_1', name: 'Leche entera', qty_note: '2 litros' },
+  { id: 'demo_gri_2', name: 'Pan de masa madre', qty_note: '1' },
+  { id: 'demo_gri_3', name: 'Manzanas', qty_note: '6' },
+  { id: 'demo_gri_4', name: 'Tapas para tacos', qty_note: '2 paquetes' },
 ];
 
 function panel(ctx: ViewCtx) {

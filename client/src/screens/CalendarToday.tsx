@@ -37,6 +37,16 @@ export function calendarIsConnected(feeds: readonly CalendarFeed[]): boolean {
 }
 
 /**
+ * Whether the pill has anything to say: a work calendar the house never set up
+ * (no feed, or one never connected and never read) is not a doubt about anyone,
+ * so the line is left out rather than saying "no está conectado" every day.
+ */
+export function workPillWanted(feeds: readonly CalendarFeed[]): boolean {
+  const work = feeds.find((feed) => feed.id === 'work');
+  return Boolean(work) && !(work!.state === 'not_connected' && !work!.last_synced_at);
+}
+
+/**
  * All-day events first, then the timed ones in the order the server sent them.
  * The contract already promises this order; the partition is a stable one, so
  * running it again costs nothing and the claim holds whoever is upstream.
@@ -154,7 +164,7 @@ export function CalendarDayBody({
   const events = calendarDayEvents(view.events);
   return (
     <>
-      <CalendarPillLine pill={view.pill} surface={surface} />
+      {workPillWanted(view.feeds) ? <CalendarPillLine pill={view.pill} surface={surface} /> : null}
       {events.length > 0 ? (
         <span className="cal-events">
           {events.map((event) => (

@@ -7,7 +7,7 @@
  * 2026-11-21 15:30; the coming days are pass 2).
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { api, type GroceryPanelState, type OwleryPanelBlock } from '../../api.ts';
+import { api, type CalendarCountdown, type GroceryPanelState, type OwleryPanelBlock } from '../../api.ts';
 import { createAnswerOrder } from '../../answer-order.ts';
 import { CalendarPanelSection } from '../../screens/CalendarToday.tsx';
 import { PensieveWallSection, usePensieveTurn, wallSlides } from '../../screens/PensieveWall.tsx';
@@ -15,6 +15,9 @@ import { BreadPanelSection, GroceryPanelSection, QuillPanelRows, runPanelGrocery
 import { FlyingOwl, LayeredLetter, postDay } from '../../screens/Owlery.tsx';
 import { patFeedWanted, type WallPanel } from '../contract.ts';
 import { todayCard, type TodayView } from '../home/today.ts';
+import { houseClock, houseDay } from '../home/header.ts';
+import { comingCountdowns } from '../countdowns/countdowns.ts';
+import { DayDinner } from '../dinner/DayDinner.tsx';
 import { WallFit } from './WallFit.tsx';
 
 /**
@@ -247,6 +250,26 @@ export function houseListBlocks({ panel, groceries, kiosk }: { panel: WallPanel;
   ];
 }
 
+/** How many countdowns THE DAY's calendar card lists at its foot. */
+export const DAY_COUNTDOWNS = 3;
+
+/** "Falta poco": the nearest countdowns, each its name and the time left in words; nothing when none is coming. */
+export function DayCountdowns({ countdowns, now }: { countdowns: CalendarCountdown[] | undefined; now: Date }) {
+  const list = comingCountdowns(countdowns, houseDay(now)).slice(0, DAY_COUNTDOWNS);
+  if (list.length === 0) return null;
+  return (
+    <section className="wall-day-soon" aria-label="Falta poco">
+      <p className="wall-day-soon-head">Falta poco</p>
+      {list.map((entry) => (
+        <p className="wall-day-soon-row" key={entry.id} data-countdown={entry.id}>
+          <span className="wall-day-soon-name">{entry.label}</span>
+          <b className="wall-day-soon-left">{entry.words}</b>
+        </p>
+      ))}
+    </section>
+  );
+}
+
 export function WallDay({ panel, onMemories }: { panel: WallPanel; onMemories?: (src: string) => void }) {
   const blocks = panel.blocks;
   const turn = usePensieveTurn(wallSlides(blocks.pensieve).length);
@@ -255,12 +278,17 @@ export function WallDay({ panel, onMemories }: { panel: WallPanel; onMemories?: 
   const now = new Date();
   const todays = blocks.calendar ? todayCard(blocks.calendar, now) : null;
   const unsure = todays && blocks.calendar!.events.length === 0 && todays.notices.length > 0 ? todays : null;
+  // The bread has a pane only on a day with a reading plan; without one the photo takes the whole middle.
+  const bread = blocks.devotions ? <BreadPanelSection bread={blocks.devotions} /> : null;
   return (
-    <div className="wall-day">
+    <div className="wall-day" data-bread={bread ? '' : undefined}>
       <WallFit className="wall-day-calendar" label="El calendario de hoy">
+        <h2 className="wall-day-date">{houseClock(now).date}</h2>
         {unsure ? <UnsureCalendar card={unsure} />
           : blocks.calendar ? <CalendarPanelSection block={blocks.calendar} now={now} />
           : <p className="wall-pane-empty">Hoy el calendario no está en la pared.</p>}
+        <DayDinner dinner={blocks.grocery?.dinner} day={houseDay(now)} on="card" />
+        <DayCountdowns countdowns={blocks.calendar?.countdowns} now={now} />
       </WallFit>
       <div className="wall-day-middle">
         <WallFit className="wall-day-photos" label="El Pensadero">
@@ -268,11 +296,7 @@ export function WallDay({ panel, onMemories }: { panel: WallPanel; onMemories?: 
             // A block for today with no photos says so in its own words; a block the wall does not hold (withheld, not read yet) is not that.
             : <p className="wall-pane-empty">Hoy El Pensadero no está en la pared.</p>}
         </WallFit>
-        <WallFit className="wall-day-bread" label="El pan de hoy">
-          {blocks.devotions ? <BreadPanelSection bread={blocks.devotions} />
-            // The house sends null when no plan is on the table; a block the wall does not hold at all (withheld, not read yet) is not that.
-            : <p className="wall-pane-empty">{blocks.devotions === null ? 'Hoy no hay plan de lectura.' : "El pan de hoy no está en la pared."}</p>}
-        </WallFit>
+        {bread ? <WallFit className="wall-day-bread" label="El pan de hoy">{bread}</WallFit> : null}
       </div>
       <WallFit className="wall-day-list" label="La lista de la casa">
         {houseListBlocks({ panel, groceries, kiosk })}
