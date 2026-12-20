@@ -23,6 +23,7 @@ import {
   groupNavigation,
   navIcon,
   navLabel,
+  parentMoreGroups,
   type NavGroup,
 } from './nav.ts';
 import { LAST_HOUSE_NAME, SignIn } from './screens/SignIn.tsx';
@@ -557,6 +558,7 @@ export function App() {
           setMoreOpen(false);
           go(next);
         }}
+        onSignOut={() => { setMoreOpen(false); signOut(); }}
       />
       <EarlierCopyLine />
       {signOutFailed ? <p className="signout-failed" role="alert">La Madriguera no pudo cerrar tu sesión. Seguís adentro.</p> : null}
@@ -612,6 +614,7 @@ export function MobileNavigation({
   open,
   onOpenChange,
   onNavigate,
+  onSignOut,
 }: {
   nav: NavItem[];
   path: string;
@@ -619,6 +622,7 @@ export function MobileNavigation({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onNavigate: (href: string) => void;
+  onSignOut?: () => void;
 }) {
   const model = mobileNavigationModel(nav, role);
   const sheet = groupNavigation(model.sheet);
@@ -733,6 +737,32 @@ export function MobileNavigation({
             >
               <span aria-hidden="true" />
             </button>
+            {role === 'admin' ? (
+              <>
+                <h2 id="family-more-title">Más</h2>
+                <nav className="family-more-nav parent-more" aria-label="Más lugares de la casa">
+                  {parentMoreGroups(nav).map((group) => (
+                    <div className="family-more-group" key={group.id}>
+                      <p className="family-more-group-title">{group.title}</p>
+                      <div className="parent-more-list">
+                        {group.rows.map((row) => {
+                          const isActive = navHrefIsActive(row.href, path);
+                          return (
+                            <a key={row.href} href={row.href} className={isActive ? 'on' : ''} aria-current={isActive ? 'page' : undefined}
+                              onClick={(event) => { event.preventDefault(); onNavigate(row.href); }}>
+                              <Icon name={row.icon} className="i ico" />
+                              <span><b>{row.label}</b>{row.detail ? <small>{row.detail}</small> : null}</span>
+                              <svg className="parent-more-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  {onSignOut ? <button type="button" className="parent-more-out" onClick={onSignOut}>Cerrar sesión</button> : null}
+                </nav>
+              </>
+            ) : (<>
             <h2 id="family-more-title">Toda la Madriguera</h2>
             <nav className="family-more-nav" aria-label="Todos los lugares de la Madriguera">
               {[...sheet.groups, ...(sheet.keeper ? [{ id: 'keeper', title: 'Guardián', items: [sheet.keeper] }] : [])].map((group) => (
@@ -761,6 +791,7 @@ export function MobileNavigation({
                 </div>
               ))}
             </nav>
+            </>)}
           </section>
         </div>
       ) : null}

@@ -115,3 +115,19 @@
 .pc-spk { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
 .pc-spk select { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background-color: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; }
 .pk .ph-said { margin: 0 0 12px; }
+
+/* The parents' More sheet (paso 5): flat, two-line rows, as in the approved mockup. */
+.family-more-sheet:has(.parent-more) { padding: 6px 18px calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 32px 32px 0 0; background-color: var(--bg); background-image: none; box-shadow: none; }
+.family-more-sheet:has(.parent-more) h2 { margin: 0 0 6px; font-family: var(--body); font-size: 26px; font-weight: 800; letter-spacing: 0; text-align: left; }
+.parent-more .family-more-group-title { margin: 16px 0 8px; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.parent-more-list { overflow: clip; border-radius: 24px; background-color: var(--surface); }
+.parent-more-list a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; color: var(--ink); text-decoration: none; }
+.parent-more-list a + a { border-top: 1px solid var(--bg); }
+.parent-more-list a.on { background-color: var(--house-yellow-soft); }
+.parent-more-list a:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.parent-more-list svg.ico { flex: none; width: 24px; height: 24px; }
+.parent-more-list span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.parent-more-list b { font-size: 17px; font-weight: 700; }
+.parent-more-list small { font-size: 14px; color: var(--ink-2); }
+.parent-more-go { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.parent-more-out { width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: var(--radius-pill); background-color: var(--surface); color: var(--ink); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }

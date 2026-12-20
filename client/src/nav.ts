@@ -97,3 +97,43 @@ export const PARENT_BAR_LABELS: Record<(typeof PARENT_PINNED_HREFS)[number], str
 
 /** The parents' own places that the server's list does not carry; the bar draws them for an admin only. */
 export const PARENT_PLACES: Record<'/chicos' | '/casa', string> = { '/chicos': 'Chicos', '/casa': 'La casa' };
+
+/** One row of the parents' More sheet: where it goes, its words and what it holds. */
+export type ParentMoreRow = { href: string; label: string; detail: string; icon: IconName };
+export type ParentMoreGroup = { id: string; title: string; rows: ParentMoreRow[] };
+
+/**
+ * THE PARENTS' MORE (2026-12-18, approved mockup var/mockup-padres-2026-12-18.html): the
+ * everyday places, the house's settings, then every other door the server sent, so More never
+ * loses one. A row is drawn only when the server's list carries its place (or, for the task
+ * lists, the tasks module).
+ */
+export function parentMoreGroups(nav: readonly NavItem[]): ParentMoreGroup[] {
+  const has = new Set(nav.map((item) => item.href));
+  const pick = (rows: (ParentMoreRow & { needs: string })[]) => rows.filter((r) => has.has(r.needs)).map(({ needs: _n, ...row }) => row);
+  const daily = pick([
+    { href: '/calendar', needs: '/calendar', label: 'Calendario', detail: 'Mes y semana de la familia', icon: 'cal' },
+    { href: '/remembrall', needs: '/remembrall', label: 'Repaso', detail: 'Tus versículos y tarjetas', icon: 'orb' },
+    { href: '/owlery', needs: '/owlery', label: 'Cartas', detail: 'Las cartas de la familia', icon: 'letter' },
+  ]);
+  const settings = pick([
+    { href: '/admin', needs: '/admin', label: 'La familia', detail: 'Personas, colores y claves', icon: 'key' },
+    { href: '/tasks/family', needs: '/tasks', label: 'Tareas', detail: 'Las listas y las zonas de cada chico', icon: 'broom' },
+    { href: '/wall-settings', needs: '/wall-settings', label: 'La pared', detail: 'Fotos, cenas, monedas y la tienda', icon: 'tv' },
+  ]);
+  const used = new Set<string>(['/', ...PARENT_PINNED_HREFS, '/calendar', '/remembrall', '/owlery', '/admin', '/tasks', '/wall-settings']);
+  const known: Record<string, { label?: string; detail: string }> = {
+    '/map': { label: 'El mapa', detail: 'El plano de la casa, piso por piso' },
+    '/music': { detail: 'Elegir qué suena y dónde' },
+    '/pensieve': { detail: 'Las fotos de este día' },
+    '/family': { label: 'Perfiles', detail: 'Cumpleaños y cómo está cada uno' },
+  };
+  const others = nav.filter((item) => !used.has(item.href)).map((item) => ({
+    href: item.href, label: known[item.href]?.label ?? navLabel(item), detail: known[item.href]?.detail ?? '', icon: navIcon(item.href),
+  }));
+  return [
+    { id: 'daily', title: 'Todos los días', rows: daily },
+    { id: 'settings', title: 'Ajustes de la casa', rows: settings },
+    { id: 'others', title: 'Otros lugares', rows: others },
+  ].filter((group) => group.rows.length > 0);
+}
