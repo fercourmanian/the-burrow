@@ -14,11 +14,11 @@ export const READY: boolean = true;
 
 /** The wall account's state in words, as a parent reads it. */
 export const WRITER_WORDS: Readonly<Record<CalendarWallState['writer']['state'], string>> = {
-  not_set_up: 'Not set up. The wall cannot add events.',
-  unchecked: 'Set up, not checked yet. Tap Check now.',
-  ready: 'Ready.',
-  refused: 'Refused by Google. The wall cannot add events.',
-  busy: 'Google was busy at the last check. Try Check now in a minute.',
+  not_set_up: 'Sin configurar. La pared no puede agregar eventos.',
+  unchecked: 'Configurada, sin probar todavía. Tocá Probar ahora.',
+  ready: 'Lista.',
+  refused: 'Google la rechazó. La pared no puede agregar eventos.',
+  busy: 'Google estaba ocupado en la última prueba. Tocá Probar ahora en un minuto.',
 };
 
 const BASE = '/api/m/calendar/wall';
@@ -28,7 +28,7 @@ export function CalendarSection(_props: WallSettingsSectionProps) {
   const [busy, setBusy] = useState(false);
   const [words, setWords] = useState('');
   useEffect(() => {
-    call<CalendarWallState>(BASE).then(setView, () => setWords('The Burrow could not be reached. Try again.'));
+    call<CalendarWallState>(BASE).then(setView, () => setWords('No se pudo llegar a la casa. Probá de nuevo.'));
   }, []);
   const run = async (work: () => Promise<CalendarWallState>) => {
     setBusy(true);
@@ -36,30 +36,30 @@ export function CalendarSection(_props: WallSettingsSectionProps) {
     try {
       setView(await work());
     } catch {
-      setWords('That did not go through. Try again.');
+      setWords('No se pudo. Probá de nuevo.');
     } finally {
       setBusy(false);
     }
   };
   return (
-    <section className="card wall-settings-calendar" aria-label="Adding events at the wall">
-      <h1 className="page-title">Adding events at the wall</h1>
-      <p>Anyone with a family PIN can add an event to the family's Google calendar from the kitchen wall. It never writes to the work calendar.</p>
+    <section className="card wall-settings-calendar" aria-label="Agregar eventos desde la pared">
+      <h1 className="page-title">Agregar eventos desde la pared</h1>
+      <p>Cualquiera con un PIN de la familia puede agregar un evento al calendario de Google de la familia desde la pared de la cocina. Nunca escribe en el calendario de trabajo.</p>
       {view ? (
         <>
-          <h2>The wall's Google account</h2>
+          <h2>La cuenta de Google de la pared</h2>
           <p role="status"><b>{WRITER_WORDS[view.writer.state]}</b>{view.writer.reason ? ` ${view.writer.reason}` : ''}</p>
           <button type="button" className="btn btn-quiet" disabled={busy}
-            onClick={() => void run(() => call<CalendarWallState>(`${BASE}/check`, { method: 'POST', body: '{}' }))}>Check now</button>
-          <h2>The wall may add events</h2>
+            onClick={() => void run(() => call<CalendarWallState>(`${BASE}/check`, { method: 'POST', body: '{}' }))}>Probar ahora</button>
+          <h2>La pared puede agregar eventos</h2>
           <p>
-            {view.switch_on ? 'On.' : 'Off.'}{' '}
-            {view.allowed ? `It can add ${view.left_this_hour} more this hour.` : view.switch_on ? view.why_not ?? '' : ''}
+            {view.switch_on ? 'Prendido.' : 'Apagado.'}{' '}
+            {view.allowed ? `Puede agregar ${view.left_this_hour} más en esta hora.` : view.switch_on ? view.why_not ?? '' : ''}
           </p>
-          {view.not_sure > 0 ? <p>{view.not_sure === 1 ? 'One add is' : `${view.not_sure} adds are`} still being checked with Google.</p> : null}
+          {view.not_sure > 0 ? <p>{view.not_sure === 1 ? 'Hay un evento' : `Hay ${view.not_sure} eventos`} que Google todavía está confirmando.</p> : null}
           <button type="button" className="btn" aria-pressed={view.switch_on} disabled={busy}
             onClick={() => void run(() => call<CalendarWallState>(`${BASE}/switch`, { method: 'POST', body: JSON.stringify({ on: !view.switch_on }) }))}>
-            {view.switch_on ? 'Turn it off' : 'Turn it on'}
+            {view.switch_on ? 'Apagar' : 'Prender'}
           </button>
         </>
       ) : null}

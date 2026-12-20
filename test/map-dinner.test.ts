@@ -360,13 +360,13 @@ test.each(['ready', 'unset', 'invalid', 'no house'])(
       if (name === 'Alex' || name === 'Sam') {
         expect(Object.keys(state).sort()).toEqual(['devices', 'dinner', 'dogs', 'floors', 'roomArt', 'spellZones', 'spells']);
         expect(state.dinner).toEqual({ ready: config === 'ready' });
-        expect(markup).toContain('Call dinner</button>');
-        if (config !== 'ready') expect(markup).toContain('Not set up');
+        expect(markup).toContain('Llamar a cenar</button>');
+        if (config !== 'ready') expect(markup).toContain('Sin configurar');
       } else {
         expect(Object.keys(state).sort()).toEqual(['devices', 'dogs', 'floors', 'roomArt', 'spellZones', 'spells']);
         expect(state).not.toHaveProperty('dinner');
         expect(JSON.stringify(state)).not.toContain('dinner');
-        expect(markup).not.toContain('Call dinner');
+        expect(markup).not.toContain('Llamar a cenar');
       }
     }
     const guest = createUser(app.db, { name: 'Dinner view fixture', username: 'dinner.view.fixture',
@@ -379,7 +379,7 @@ test.each(['ready', 'unset', 'invalid', 'no house'])(
     expect(guestView.status).toBe(200);
     const guestState = await guestView.json() as MapState;
     expect(JSON.stringify(guestState)).not.toContain('dinner');
-    expect(renderToStaticMarkup(createElement(MapView, { state: guestState, problem: '' }))).not.toContain('Call dinner');
+    expect(renderToStaticMarkup(createElement(MapView, { state: guestState, problem: '' }))).not.toContain('Llamar a cenar');
     const panel = await app.fetch(new Request('http://burrow.local/api/panel', { headers: { host: 'burrow.local' } }));
     expect(panel.status).toBe(200);
     expect(JSON.stringify((await panel.json()).blocks.map)).not.toContain('dinner');

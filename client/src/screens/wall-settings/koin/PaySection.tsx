@@ -24,27 +24,27 @@ export function PayView({ family, picked, saving, message, actions }: { family: 
     <>
       <GirlPicker girls={family.people} picked={picked} onPick={actions.onPick} note="none" />
       {girl ? (
-        <section className="card koin-card" aria-label={`What ${girl.name}'s jobs pay`}>
+        <section className="card koin-card" aria-label={`Qué pagan las tareas de ${girl.name}`}>
           <button type="button" className="btn btn-quiet koin-switch" aria-pressed={girl.earns} disabled={saving !== null} onClick={() => actions.onEarns(girl.id, !girl.earns)}>
-            <span>{girl.name} earns Koin</span><b className="koin-switch-word">{girl.earns ? 'On' : 'Off'}</b>
+            <span>{girl.name} gana monedas</span><b className="koin-switch-word">{girl.earns ? 'Sí' : 'No'}</b>
           </button>
           {tasks.length ? null : <p className="koin-empty">{girl.name} has no tasks or zones yet.</p>}
           {tasks.map((task) => (
             <div className="koin-pay" key={task.id} data-koin-task={task.id}>
               <div className="koin-pay-text">
-                <b>{/ zone$/i.test(task.name) ? <span className="koin-zone">Zone</span> : null}{task.name}</b>
-                <span>{payWords(task)}{task.who.length > 1 ? ' · the same for everyone who does it' : ''}</span>
+                <b>{/ zone$/i.test(task.name) ? <span className="koin-zone">Zona</span> : null}{task.name}</b>
+                <span>{payWords(task)}{task.who.length > 1 ? ' · lo mismo para todos los que la hacen' : ''}</span>
               </div>
-              <div className="koin-step" role="group" aria-label={`What ${task.name} pays`}>
-                <button type="button" className="btn btn-quiet" aria-label={`Pay less for ${task.name}`} disabled={saving !== null || (task.pays ?? 0) <= 0} onClick={() => actions.onPay(task, stepPay(task.pays, -1))}>Less</button>
+              <div className="koin-step" role="group" aria-label={`Cuánto paga ${task.name}`}>
+                <button type="button" className="btn btn-quiet" aria-label={`Pagar menos por ${task.name}`} disabled={saving !== null || (task.pays ?? 0) <= 0} onClick={() => actions.onPay(task, stepPay(task.pays, -1))}>Menos</button>
                 <span className="koin-value">{task.pays ?? 0}</span>
-                <button type="button" className="btn btn-quiet" aria-label={`Pay more for ${task.name}`} disabled={saving !== null} onClick={() => actions.onPay(task, stepPay(task.pays, 1))}>More</button>
+                <button type="button" className="btn btn-quiet" aria-label={`Pagar más por ${task.name}`} disabled={saving !== null} onClick={() => actions.onPay(task, stepPay(task.pays, 1))}>Más</button>
               </div>
             </div>
           ))}
-          <p className="koin-note">A change pays from their next tick on. What they have already earned stays as it was.</p>
+          <p className="koin-note">Un cambio vale desde la próxima vez que la marquen. Lo que ya ganaron no cambia.</p>
         </section>
-      ) : <p className="koin-empty">Pick a kid to see what their jobs pay.</p>}
+      ) : <p className="koin-empty">Elegí un chico para ver cuánto pagan sus tareas.</p>}
       {message ? <p className="koin-message" role="status">{message}</p> : null}
     </>
   );
@@ -63,20 +63,20 @@ export function PaySection({ go }: WallSettingsSectionProps) {
     setSaving(id); setMessage('');
     try { await work(); await reload(); setMessage(done); }
     // A pay is set, not added, so tapping again sends the same number and never pays twice.
-    catch (error) { setMessage(sendFailureWords(error, 'Tap again to set it: it sends the same number, never more.')); }
+    catch (error) { setMessage(sendFailureWords(error, 'Tocá de nuevo para guardarlo: manda el mismo número, nunca suma.')); }
     finally { sending.current = false; setSaving(null); }
   };
   const shown = picked ?? family?.people[0]?.id ?? null;
   return (
-    <section className="koin-page" aria-label="What jobs pay">
-      <KoinHead title="What jobs pay" sub="in whole Koin" go={go} />
+    <section className="koin-page" aria-label="Qué pagan las tareas">
+      <KoinHead title="Qué pagan las tareas" sub="en monedas enteras" go={go} />
       {family ? (
         <PayView family={family} picked={shown} saving={saving} message={message} actions={{
           onPick: setPicked,
-          onEarns: (girl, earns) => void send(girl, () => sendEarns(girl, earns), earns ? 'Earns Koin now.' : 'They have stopped earning Koin.'),
-          onPay: (task, koin) => void send(task.id, () => sendPay(task.id, koin), koin ? `${task.name} pays ${koin} Koin from the next tick.` : `${task.name} pays nothing now.`),
+          onEarns: (girl, earns) => void send(girl, () => sendEarns(girl, earns), earns ? 'Ahora gana monedas.' : 'Ya no gana monedas.'),
+          onPay: (task, koin) => void send(task.id, () => sendPay(task.id, koin), koin ? `${task.name} paga ${koin} ${koin === 1 ? 'moneda' : 'monedas'} desde la próxima vez.` : `${task.name} ya no paga nada.`),
         }} />
-      ) : <KoinWaiting problem={problem} message={message} opening="Opening what jobs pay…" />}
+      ) : <KoinWaiting problem={problem} message={message} opening="Abriendo qué pagan las tareas…" />}
     </section>
   );
 }

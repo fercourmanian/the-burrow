@@ -37,6 +37,7 @@ import {
 } from './map-pins.ts';
 import { MapMusicModal } from './MapMusic.tsx';
 import { MapDinner } from './MapDinner.tsx';
+import { roomWord, sceneWord } from '../wall/map/words-es.ts';
 import { MAP_PLAN } from '../../../server/modules/map/plan.ts';
 import {
   MAP_HOUSE_BOX,
@@ -274,7 +275,7 @@ export function resolveMapDogTarget(
         ));
       return {
         room: room.id,
-        roomLabel: room.label,
+        roomLabel: roomWord(room.label),
         floor: floor.floor,
         ...position,
         mode: dogs.mode,
@@ -446,7 +447,7 @@ export function groupMapSpells(
   for (const zone of zones) {
     const inZone = spells.filter((spell) => spell.zone === zone.id);
     if (inZone.length) {
-      groups.push({ id: zone.id, label: zone.label, house: false, spells: inZone });
+      groups.push({ id: zone.id, label: roomWord(zone.label), house: false, spells: inZone });
     }
   }
   return groups;
@@ -485,13 +486,13 @@ export function MapSpellsStrip({
                   key={spell.id}
                   type="button"
                   className="map-spell-button"
-                  aria-label={`Lanzar ${spell.display_name}`}
+                  aria-label={`Usar ${sceneWord(spell.display_name)}`}
                   aria-busy={busyEntityId === spell.entity_id}
                   disabled={busyEntityId !== null}
                   onClick={() => onCast(spell, verb)}
                 >
                   <span className="map-spell-glyph" aria-hidden="true">{spell.glyph}</span>
-                  <span>{spell.display_name}</span>
+                  <span>{sceneWord(spell.display_name)}</span>
                 </button>
               );
             })}
@@ -598,7 +599,7 @@ export const MAP_SCRIBBLES: Record<1 | 2, readonly MapScribble[]> = {
     { text: 'coffee', ...scribbleAt(coffeeRun.x + coffeeRun.w / 2 - .225,
       coffeeRun.z + coffeeRun.d / 2 - .4) },
     { text: 'front door', ...scribbleOpening(1, 'front_door', 0, -.45) },
-    { text: 'back door', ...scribbleOpening(1, 'bay_door', 0, .45) },
+    { text: 'puerta de atrás', ...scribbleOpening(1, 'bay_door', 0, .45) },
     { text: 'garage door', ...scribbleOpening(1, 'garage_doorway', -.45, .4), onParch: true },
     { text: 'entry', ...scribbleRoom('entry', -.55, -.15), rotate: -3 },
   ],
@@ -851,7 +852,7 @@ export function MapDeviceControl({
     : isToggle
       ? `${device.display_name}: ${deviceState(device)}. ${active ? 'Apagar' : 'Prender'}`
       : device.kind === 'camera'
-        ? `Look through ${device.display_name}`
+        ? `Mirar por ${device.display_name}`
         : `Abrir lo que suena en ${device.display_name}`;
 
   return (
@@ -1019,7 +1020,7 @@ export function FloorPlan({
         <img
           className="map-floor-art"
           src={assetSources?.[floor.floor] ?? MAP_PLAN.floors[floor.floor].image}
-          alt={`Plano ilustrado: ${floor.floor === 1 ? 'first' : 'second'}. Ambientes: ${floor.rooms.map((room) => room.label).join(', ')}.`}
+          alt={`Plano ilustrado: ${floor.floor === 1 ? 'planta baja' : 'planta alta'}. Ambientes: ${floor.rooms.map((room) => roomWord(room.label)).join(', ')}.`}
           width={canvas.width}
           height={canvas.height}
         />
@@ -1062,9 +1063,9 @@ export function FloorPlan({
                     '--map-label-rotate': `${label?.rotate ?? 0}deg`,
                   } as RoomLabelPosition}
                 >
-                  {label?.lines
+                  {label?.lines && roomWord(room.label) === room.label
                     ? label.lines.map((line) => <span key={line} className="map-room-label-line">{line}</span>)
-                    : room.label}
+                    : roomWord(room.label)}
                 </span>
               );
             })}
@@ -1107,11 +1108,11 @@ export function FloorPlan({
                   textAnchor="middle"
                   dominantBaseline="middle"
                 >
-                  {label?.lines
+                  {label?.lines && roomWord(room.label) === room.label
                     ? label.lines.map((line, index) => (
                       <tspan key={line} x={x} dy={index === 0 ? '-0.55em' : '1.1em'}>{line}</tspan>
                     ))
-                    : room.label}
+                    : roomWord(room.label)}
                 </text>
               );
             })}
@@ -1142,7 +1143,7 @@ export function FloorPlan({
               data-map-room-hotspot={room.id}
               data-map-crop={`${crop.x} ${crop.y} ${crop.w} ${crop.h}`}
               style={mapRoomRegion(crop)}
-              aria-label={`Step into ${room.label}`}
+              aria-label={`Entrar a ${roomWord(room.label)}`}
               onClick={() => onRoomOpen?.(room.id)}
             />
           )];
@@ -1198,7 +1199,7 @@ export function FloorPlan({
                 data-map-crop={`${crop.x} ${crop.y} ${crop.w} ${crop.h}`}
                 style={mapRoomRegion(crop)}
                 role="img"
-                aria-label={`${room.label} temperature: ${temperature} degrees`}
+                aria-label={`${roomWord(room.label)}: ${temperature} grados`}
               >
                 <span className="map-temp-chip" aria-hidden="true">
                   {temperature}°
@@ -1337,7 +1338,7 @@ export function MapCameraModalView({
           <img
             className="map-camera-modal-feed"
             src={source}
-            alt={`${usingSnapshot ? 'Refreshing view' : 'Live stream'} de ${device.display_name}`}
+            alt={`${usingSnapshot ? 'Vista que se actualiza' : 'En vivo'} de ${device.display_name}`}
             onError={usingSnapshot ? undefined : onStreamError}
           />
         ) : (
@@ -1819,7 +1820,7 @@ export function MapRoomFlap({
 
   return (
     <MapRoomFlapShell
-      roomLabel={room.label}
+      roomLabel={roomWord(room.label)}
       art={roomArt.art}
       still={still}
       onClose={onClose}
@@ -2072,10 +2073,10 @@ export function MapPresentation({
       <div className="map-parchment">
         {stickerSpots?.parchment}
         {dinnerControl}
-        <div ref={floorSwitchRef} className="map-floor-switch" role="group" aria-label="Map floor">
+        <div ref={floorSwitchRef} className="map-floor-switch" role="group" aria-label="Piso del mapa">
           <button type="button" aria-pressed={selectedFloor === 1} onClick={() => chooseFloor(1)}>Planta baja</button>
           <span aria-hidden="true">·</span>
-          <button type="button" aria-pressed={selectedFloor === 2} onClick={() => chooseFloor(2)}>Second floor</button>
+          <button type="button" aria-pressed={selectedFloor === 2} onClick={() => chooseFloor(2)}>Planta alta</button>
         </div>
         <div ref={floorsRef} className="map-floors">
           {floors.map((floor) => (
@@ -2105,7 +2106,7 @@ export function MapPresentation({
           ))}
         </div>
         {spellStrip}
-        <div className="map-legend" aria-label="Map symbols">
+        <div className="map-legend" aria-label="Referencias del mapa">
           <span><i className="map-legend-candle-lit" aria-hidden="true" />una vela arde</span>
           <span><i className="map-legend-candle-sleeping" aria-hidden="true" />una vela duerme</span>
           <span><i className="map-legend-eye" aria-hidden="true" />algo vigila</span>
@@ -2418,7 +2419,7 @@ export function Map() {
         <MapCameraModal
           key={activeCamera.entity_id}
           device={activeCamera}
-          roomLabel={activeCameraRoom?.label ?? null}
+          roomLabel={activeCameraRoom ? roomWord(activeCameraRoom.label) : null}
           onClose={() => setActiveCamera(null)}
           onRoomOpen={activeCamera.room ? () => {
               setActiveCamera(null);

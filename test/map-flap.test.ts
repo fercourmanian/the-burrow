@@ -187,7 +187,7 @@ describe("Marauder's Map room flap", () => {
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-labelledby="map-room-flap-title"');
     expect(html).toContain('src="/map/rooms/kitchen.webp"');
-    expect(html).toContain('Step into Kitchen');
+    expect(html).toContain('Entrar a Cocina');
     expect(html).toContain('map-room-flap-still');
   });
 

@@ -271,7 +271,7 @@ function MiniFloor({
   assetSources?: Partial<Record<1 | 2, string>>;
   onExpand: (opener: HTMLButtonElement) => void;
 }) {
-  const floorName = floor.floor === 1 ? 'Planta baja' : 'Second floor';
+  const floorName = floor.floor === 1 ? 'Planta baja' : 'Planta alta';
   const visibleDevices = devices.filter((device) => (
     isMapTopDevice(device) && device.x !== null && device.y !== null
   ));

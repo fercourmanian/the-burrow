@@ -664,7 +664,7 @@ describe("Marauder's Map spells registry", () => {
       onCast: () => undefined,
     }));
     expect(stripHtml).toContain('aria-label="Hechizos de la casa"');
-    expect(stripHtml).toContain('Lanzar Family Movie');
+    expect(stripHtml).toContain('Usar Family Movie');
     expect(stripHtml).toContain('Family Movie');
     expect(stripHtml).toContain('Bedtime');
     expect(stripHtml).toContain('disabled=""');
@@ -905,10 +905,10 @@ describe("Marauder's Map spells registry", () => {
     }));
     expect(familyHtml).toContain('Toda la casa');
     expect(familyHtml).toContain('map-spell-group-house');
-    expect(familyHtml).toContain('>Kitchen</p>');
+    expect(familyHtml).toContain('>Cocina</p>');
     expect(familyHtml).toContain('Master Bedroom');
     expect(familyHtml.indexOf('Toda la casa'))
-      .toBeLessThan(familyHtml.indexOf('>Kitchen</p>'));
+      .toBeLessThan(familyHtml.indexOf('>Cocina</p>'));
 
     const panelHtml = renderToStaticMarkup(createElement(MapSpellsStrip, {
       spells: spells.filter((s) => s.cast_by === 'all'),
